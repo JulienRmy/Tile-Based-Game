@@ -21,14 +21,14 @@ public class Game extends JPanel {
 
     public Game() {
         // Charger les images des tuiles
-        grassTile = new ImageIcon("Grass.png").getImage();
-        VoidTile = new ImageIcon("Void.png").getImage();
-        flowerTile = new ImageIcon("Flower.png").getImage();
-        riverStraight = new ImageIcon("RiverStraight.png").getImage();
-        riverLeftToDown = new ImageIcon("riverLeftToDown.png").getImage();
-        riverRightToDown = new ImageIcon("riverRightToDown.png").getImage();
-        riverUpToLeft = new ImageIcon("riverUpToLeft.png").getImage();
-        riverUpToRight = new ImageIcon("riverUpToRight.png").getImage();
+        grassTile = new ImageIcon("Imports/tiles/Grass.png").getImage();
+        VoidTile = new ImageIcon("Imports/tiles/Void.png").getImage();
+        flowerTile = new ImageIcon("Imports/tiles/Flower.png").getImage();
+        riverStraight = new ImageIcon("Imports/tiles/RiverStraight.png").getImage();
+        riverLeftToDown = new ImageIcon("Imports/tiles/riverLeftToDown.png").getImage();
+        riverRightToDown = new ImageIcon("Imports/tiles/riverRightToDown.png").getImage();
+        riverUpToLeft = new ImageIcon("Imports/tiles/riverUpToLeft.png").getImage();
+        riverUpToRight = new ImageIcon("Imports/tiles/riverUpToRight.png").getImage();
 
         // Initialiser la grille avec des tuiles aléatoires
         tileMap = new int[STAGE_HEIGHT][STAGE_WIDTH];
@@ -51,8 +51,8 @@ public class Game extends JPanel {
         Random rand = new Random();
 
         // Choisir un point de départ aléatoire sur un bord
-        int startX = rand.nextInt(STAGE_WIDTH/3)+STAGE_WIDTH/3;// Commence en haut au millieu
-        int startY = 0; 
+        int startX = rand.nextInt(STAGE_WIDTH / 3) + STAGE_WIDTH / 3;// Commence en haut au millieu
+        int startY = 0;
 
         // Initialiser les coordonnées actuelles
         int currentX = startX;
@@ -61,38 +61,40 @@ public class Game extends JPanel {
         // Longueur maximale de la rivière
         int riverLength = 50;
 
-
         for (int i = 0; i < riverLength; i++) {
-            
 
-            // Déterminer la direction suivante (haut, bas, droite)
-            int direction = rand.nextInt(5); // 0=bas, 1=droite, 2=haut
-if (currentY!=STAGE_HEIGHT-1) {
-    
+            // Déterminer aleatoirement la direction suivante (gauche, bas, droite)
+            int direction = rand.nextInt(5); 
+            if (currentY != STAGE_HEIGHT - 1) {
 
-            switch (direction) {
-                case 0,1,2: // Bas
-                    // Placer une tuile de rivière (par exemple, "2" pour rivière)
-                    tileMap[currentY][currentX] = 2;
-                    if (currentY < STAGE_HEIGHT - 1) currentY++;
-                    break;
-                case 3: // Droite
-                    tileMap[currentY][currentX] = 6;
-                    if (currentX < STAGE_WIDTH - 1) currentX++;
-                    
-                    tileMap[currentY][currentX] = 3;
-                    if (currentY < STAGE_HEIGHT - 1) currentY++;
-                    break;
-                case 4: // Gauche
-                    tileMap[currentY][currentX] = 5;
-                    if (currentX >= 0) currentX--;
-                
-                    tileMap[currentY][currentX] = 4;
-                    if (currentY < STAGE_HEIGHT - 1) currentY++;
-                break;
+                switch (direction) {
+                    case 0, 1, 2: // Bas
+                        // Placer une tuile de rivière (par exemple, "2" pour rivière)
+                        tileMap[currentY][currentX] = 2;
+                        if (currentY < STAGE_HEIGHT - 1)
+                            currentY++;
+                        break;
+                    case 3: // Droite
+                        tileMap[currentY][currentX] = 6;
+                        if (currentX < STAGE_WIDTH - 1)
+                            currentX++;
+
+                        tileMap[currentY][currentX] = 3;
+                        if (currentY < STAGE_HEIGHT - 1)
+                            currentY++;
+                        break;
+                    case 4: // Gauche
+                        tileMap[currentY][currentX] = 5;
+                        if (currentX >= 0)
+                            currentX--;
+
+                        tileMap[currentY][currentX] = 4;
+                        if (currentY < STAGE_HEIGHT - 1)
+                            currentY++;
+                        break;
+                }
             }
         }
-    }
     }
 
     @Override
@@ -127,7 +129,7 @@ if (currentY!=STAGE_HEIGHT-1) {
                         tileImage = riverRightToDown; // Rivière de droite vers le bas
                         break;
                     case 5:
-                        tileImage = riverUpToLeft; // Rivière du haut vers le bas 
+                        tileImage = riverUpToLeft; // Rivière du haut vers le bas
                         break;
                     case 6:
                         tileImage = riverUpToRight; // Rivière duhaut vers la droite
@@ -151,7 +153,7 @@ if (currentY!=STAGE_HEIGHT-1) {
         JFrame frame = new JFrame("Game");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setExtendedState(JFrame.MAXIMIZED_BOTH); // Maximiser la fenêtre pour occuper tout l'écran
-        // frame.setUndecorated(true); // supprimer la barre de titre 
+        // frame.setUndecorated(true); // supprimer la barre de titre
 
         // Ajouter le panneau de jeu
         Game gamePanel = new Game();
