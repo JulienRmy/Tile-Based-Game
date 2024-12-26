@@ -9,48 +9,31 @@ public class Game extends JPanel {
 
     // Grille pour stocker les types de tuiles
     private int[][] tileMap;
+
     // Images des tuiles
-    private Image grassTile;
-    private Image flowerTile;
-    private Image riverStraight;
-    private Image riverLeftToDown;
-    private Image riverRightToDown;
-    private Image riverUpToLeft;
-    private Image riverUpToRight;
-    private Image VoidTile;
-    private Image MerAgite;
-    private Image MerCalme;
-    private Image PlageMer;
-    private Image plage;
-    private Image plageCoquillage;
-    private Image terrePlage;
-    private Image PlageTerreCoquillage;
-    private Image RiverStraightPlage;
+    private Image grassTile = new ImageIcon("Imports/tiles/Grass.png").getImage();
+    private Image flowerTile = new ImageIcon("Imports/tiles/Flower.png").getImage();
+    private Image riverStraight = new ImageIcon("Imports/tiles/RiverStraight.png").getImage();
+    private Image riverLeftToDown = new ImageIcon("Imports/tiles/riverLeftToDown.png").getImage();;
+    private Image riverRightToDown = new ImageIcon("Imports/tiles/riverRightToDown.png").getImage();;
+    private Image riverUpToLeft = new ImageIcon("Imports/tiles/riverUpToLeft.png").getImage();
+    private Image riverUpToRight = new ImageIcon("Imports/tiles/riverUpToRight.png").getImage();
+    private Image VoidTile = new ImageIcon("Imports/tiles/Void.png").getImage();
+    private Image MerAgite = new ImageIcon("Imports/tiles/MerAgite.png").getImage();
+    private Image MerCalme = new ImageIcon("Imports/tiles/MerCalme.png").getImage();
+    private Image PlageMer = new ImageIcon("Imports/tiles/PlageMer.png").getImage();
+    private Image plage = new ImageIcon("Imports/tiles/plage.png").getImage();
+    private Image plageCoquillage = new ImageIcon("Imports/tiles/plageCoquillage.png").getImage();
+    private Image terrePlage = new ImageIcon("Imports/tiles/terrePlage.png").getImage();
+    private Image PlageTerreCoquillage = new ImageIcon("Imports/tiles/PlageTerreCoquillage.png").getImage();
+    private Image RiverStraightPlage = new ImageIcon("Imports/tiles/RiverStraightPlage.png").getImage();
+    private Image riverPlageLeftToDown = new ImageIcon("Imports/tiles/riverPlageLeftToDown.png").getImage();
+    private Image riverPlageRightToDown = new ImageIcon("Imports/tiles/riverPlageRightToDown.png").getImage();
+    private Image riverPlageUpToLeft = new ImageIcon("Imports/tiles/riverPlageUpToLeft.png").getImage();
+    private Image riverPlageUpToRight = new ImageIcon("Imports/tiles/riverPlageUpToRight.png").getImage();
 
     public Game() {
         // Charger les images des tuiles
-        grassTile = new ImageIcon("Imports/tiles/Grass.png").getImage();
-        VoidTile = new ImageIcon("Imports/tiles/Void.png").getImage();
-        flowerTile = new ImageIcon("Imports/tiles/Flower.png").getImage();
-
-        riverStraight = new ImageIcon("Imports/tiles/RiverStraight.png").getImage();
-        riverLeftToDown = new ImageIcon("Imports/tiles/riverLeftToDown.png").getImage();
-        riverRightToDown = new ImageIcon("Imports/tiles/riverRightToDown.png").getImage();
-        riverUpToLeft = new ImageIcon("Imports/tiles/riverUpToLeft.png").getImage();
-        riverUpToRight = new ImageIcon("Imports/tiles/riverUpToRight.png").getImage();
-
-        MerAgite = new ImageIcon("Imports/tiles/MerAgite.png").getImage();
-        MerCalme = new ImageIcon("Imports/tiles/MerCalme.png").getImage();
-
-        PlageMer = new ImageIcon("Imports/tiles/PlageMer.png").getImage();
-
-        plage = new ImageIcon("Imports/tiles/plage.png").getImage();
-        plageCoquillage = new ImageIcon("Imports/tiles/plageCoquillage.png").getImage();
-
-        terrePlage = new ImageIcon("Imports/tiles/terrePlage.png").getImage();
-        PlageTerreCoquillage = new ImageIcon("Imports/tiles/PlageTerreCoquillage.png").getImage();
-
-        RiverStraightPlage = new ImageIcon("Imports/tiles/RiverStraightPlage.png").getImage();
 
         generateFloor();
         generatePlage();
@@ -122,31 +105,49 @@ public class Game extends JPanel {
 
         while (currentY < STAGE_HEIGHT) {
             // Déterminer aleatoirement la direction suivante (gauche, bas, droite)
-            int direction = rand.nextInt(5);
+            int direction = rand.nextInt(3);
 
             switch (direction) {
-                case 0, 1, 2: // Bas
+                case 0: // Bas
                     // Placer une tuile de rivière (par exemple, "2" pour rivière)
-                    tileMap[currentY][currentX] = (currentY>13) ? 14 : 2;
+                    tileMap[currentY][currentX] = (currentY > 13) ? 14 : 2;
                     currentY++;
                     break;
-                case 3: // Droite
-                    tileMap[currentY][currentX] = 6;
+                case 1: // Droite
+                    tileMap[currentY][currentX] = (currentY > 13) ? 18 : 6;
                     if (currentX < STAGE_WIDTH - 1)
                         currentX++;
 
-                    tileMap[currentY][currentX] = 3;
+                    
+                    tileMap[currentY][currentX] = (currentY > 13) ? 15 : 3;
 
                     currentY++;
+
+                    if (currentY < STAGE_HEIGHT - 1){
+                        tileMap[currentY][currentX] = (currentY > 13) ? 14 : 2;
+
+                        currentY++;
+
+                    }
+                    
+
                     break;
-                case 4: // Gauche
-                    tileMap[currentY][currentX] = 5;
+                case 2: // Gauche
+                    tileMap[currentY][currentX] = (currentY > 13) ? 17 : 5;
                     if (currentX >= 0)
                         currentX--;
 
-                    tileMap[currentY][currentX] = 4;
+
+
+                    tileMap[currentY][currentX] = (currentY > 13) ? 16 : 4;
 
                     currentY++;
+
+                    if (currentY < STAGE_HEIGHT - 1){
+                    tileMap[currentY][currentX] = (currentY > 13) ? 14 : 2;
+
+                    currentY++;
+                    }
                     break;
             }
         }
@@ -210,8 +211,20 @@ public class Game extends JPanel {
                     case 13:
                         tileImage = PlageTerreCoquillage; // Rivière duhaut vers la droite
                         break;
-                        case 14:
+                    case 14:
                         tileImage = RiverStraightPlage; // Rivière duhaut vers la droite
+                        break;
+                    case 15:
+                        tileImage = riverPlageLeftToDown; // Rivière duhaut vers la droite
+                        break;
+                    case 16:
+                        tileImage = riverPlageRightToDown; // Rivière duhaut vers la droite
+                        break;
+                    case 17:
+                        tileImage = riverPlageUpToLeft; // Rivière duhaut vers la droite
+                        break;
+                    case 18:
+                        tileImage = riverPlageUpToRight; // Rivière duhaut vers la droite
                         break;
                     default:
                         tileImage = VoidTile; // Par défaut
