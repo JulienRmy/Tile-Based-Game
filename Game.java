@@ -31,14 +31,16 @@ public class Game extends JPanel {
     private Image riverPlageRightToDown = new ImageIcon("Imports/tiles/riverPlageRightToDown.png").getImage();
     private Image riverPlageUpToLeft = new ImageIcon("Imports/tiles/riverPlageUpToLeft.png").getImage();
     private Image riverPlageUpToRight = new ImageIcon("Imports/tiles/riverPlageUpToRight.png").getImage();
+    private Image RiverStraightPlageTerre = new ImageIcon("Imports/tiles/RiverStraightPlageTerre.png").getImage();
+    private Image RiverEnd = new ImageIcon("Imports/tiles/RiverEnd.png").getImage();
 
     public Game() {
         // Charger les images des tuiles
 
         generateFloor();
         generatePlage();
-        generateRiver();
         generateMer();
+        generateRiver();
     }
 
     private void generateFloor() {
@@ -61,17 +63,13 @@ public class Game extends JPanel {
                 tileMap[y][x] = rand.nextInt(5) == 0 ? 7 : 8;
             }
         }
+
+        for (int x = 0; x < STAGE_WIDTH; x++) {
+            tileMap[17][x] = 9;
+        }
     }
 
     private void generatePlage() {
-
-        for (int x = 0; x < STAGE_WIDTH; x++) {
-            tileMap[17][x] = 9;
-        }
-
-        for (int x = 0; x < STAGE_WIDTH; x++) {
-            tileMap[17][x] = 9;
-        }
 
         Random rand = new Random();
         for (int y = 15; y < 17; y++) {
@@ -93,62 +91,62 @@ public class Game extends JPanel {
         Random rand = new Random();
 
         // Choisir un point de départ aléatoire sur un bord
-        int startX = rand.nextInt(STAGE_WIDTH / 3) + STAGE_WIDTH / 3;// Commence en haut au millieu
+        int startX = rand.nextInt(STAGE_WIDTH / 5) + STAGE_WIDTH*2 / 5;// Commence en haut au millieu
         int startY = 0;
 
         // Initialiser les coordonnées actuelles
         int currentX = startX;
         int currentY = startY;
 
-        // Longueur maximale de la rivière
-        int riverLength = 50;
-
-        while (currentY < STAGE_HEIGHT) {
+        while (currentY < STAGE_HEIGHT-1) {
             // Déterminer aleatoirement la direction suivante (gauche, bas, droite)
-            int direction = rand.nextInt(3);
+            int direction = rand.nextInt(4);
 
-            switch (direction) {
-                case 0: // Bas
-                    // Placer une tuile de rivière (par exemple, "2" pour rivière)
-                    tileMap[currentY][currentX] = (currentY > 13) ? 14 : 2;
-                    currentY++;
-                    break;
-                case 1: // Droite
-                    tileMap[currentY][currentX] = (currentY > 13) ? 18 : 6;
-                    if (currentX < STAGE_WIDTH - 1)
-                        currentX++;
+            // pour les tuilles de changement de texture (de la terre au sables / du sable a
+            // la mer) il est plus simple de les determiniser que de devoir refaire 8
+            // nouvelles textures avec des test de partout
 
-                    
-                    tileMap[currentY][currentX] = (currentY > 13) ? 15 : 3;
+            //dans tout le code il ne serra pas necesaire de faire des test sur currentX car il ne pourra jamais etre inferieur a 0 ou superieur STAGE_WIDHT (Tant que stage_height et stage widht reste inchangée)
+            if (currentY == 14) {
+                tileMap[currentY][currentX] = 19;
+                currentY++;
+            } else if (currentY == 17) {
+                tileMap[currentY][currentX] = 20;
+                break;
+            }
 
-                    currentY++;
-
-                    if (currentY < STAGE_HEIGHT - 1){
-                        tileMap[currentY][currentX] = (currentY > 13) ? 14 : 2;
-
+            else {
+                switch (direction) {
+                    case 0, 3: // Bas
+                        // Placer une tuile de rivière (par exemple, "2" pour rivière droite)
+                        tileMap[currentY][currentX] = (currentY > 14) ? 14 : 2;
                         currentY++;
+                        break;
 
-                    }
-                    
+                    case 1: // Droite
+                        tileMap[currentY][currentX] = (currentY > 13) ? 18 : 6;
+                        currentX++;
+                        tileMap[currentY][currentX] = (currentY > 13) ? 15 : 3;
+                        currentY++;
+                        if (currentY == 14 || currentY == 17) break;
+                        else{
+                            tileMap[currentY][currentX] = (currentY > 14) ? 14 : 2;
+                            currentY++;
+                        }
+                        break;
 
-                    break;
-                case 2: // Gauche
-                    tileMap[currentY][currentX] = (currentY > 13) ? 17 : 5;
-                    if (currentX >= 0)
+                    case 2: // Gauche
+                        tileMap[currentY][currentX] = (currentY > 13) ? 17 : 5;
                         currentX--;
-
-
-
-                    tileMap[currentY][currentX] = (currentY > 13) ? 16 : 4;
-
-                    currentY++;
-
-                    if (currentY < STAGE_HEIGHT - 1){
-                    tileMap[currentY][currentX] = (currentY > 13) ? 14 : 2;
-
-                    currentY++;
-                    }
-                    break;
+                        tileMap[currentY][currentX] = (currentY > 13) ? 16 : 4;
+                        currentY++;
+                        if (currentY == 14 || currentY == 17) break;
+                        else{
+                            tileMap[currentY][currentX] = (currentY > 14) ? 14 : 2;
+                            currentY++;
+                        }
+                        break;
+                }
             }
         }
     }
@@ -225,6 +223,12 @@ public class Game extends JPanel {
                         break;
                     case 18:
                         tileImage = riverPlageUpToRight; // Rivière duhaut vers la droite
+                        break;
+                    case 19:
+                        tileImage = RiverStraightPlageTerre; // Rivière duhaut vers la droite
+                        break;
+                    case 20:
+                        tileImage = RiverEnd; // Rivière duhaut vers la droite
                         break;
                     default:
                         tileImage = VoidTile; // Par défaut
