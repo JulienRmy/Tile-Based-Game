@@ -46,6 +46,7 @@ public class EcranAccueil {
                 Save.deleteSaves();
                 Game game = new Game();
                 game.GameStart();
+                frame.setVisible(false);
             }
         });
         panel.add(jouerNewButton);
@@ -60,9 +61,10 @@ public class EcranAccueil {
         jouerButton.setFocusPainted(false);
         jouerButton.addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(ActionEvent e) {
+            public void actionPerformed(ActionEvent e) {    
                 Game game = new Game();
                 game.GameStart();
+                frame.setVisible(false);
             }
         });
         panel.add(jouerButton);
@@ -81,6 +83,7 @@ public class EcranAccueil {
                 /*
                  * Options options = new Options();
                  * options.afficheOption();
+                 * frame.setVisible(false);
                  */
             }
         });

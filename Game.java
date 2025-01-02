@@ -1,10 +1,10 @@
 import javax.swing.*;
 
 import java.awt.*;
-import java.awt.event.KeyAdapter;
+// import java.awt.event.KeyAdapter;
 // import java.awt.event.MouseAdapter;
 // import java.awt.event.MouseEvent;
-import java.awt.event.KeyEvent;
+// import java.awt.event.KeyEvent;
 import java.io.File;
 import java.util.Random;
 
@@ -42,7 +42,11 @@ public class Game extends JPanel {
     private Image RiverStraightPlageTerre = new ImageIcon("Imports/tiles/RiverStraightPlageTerre.png").getImage();
     private Image RiverEnd = new ImageIcon("Imports/tiles/RiverEnd.png").getImage();
 
-    private boolean isInventoryVisible = false;
+    private static boolean isInventoryVisible = false;
+    
+    public static void toggleInventory(){
+            isInventoryVisible = !isInventoryVisible;
+    }
 
     public Game() {
         
@@ -64,17 +68,6 @@ public class Game extends JPanel {
         //Affiche l'inventaire
         setFocusable(true);
         requestFocusInWindow();
-        addKeyListener(new KeyAdapter() {
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if (e.getKeyCode() == KeyEvent.VK_E) {
-                    // Basculer l'état de l'inventaire
-                    isInventoryVisible = !isInventoryVisible;
-                    repaint(); // Redessiner le panneau
-                }
-            }
-        });
-
     }
 
     //genere aléatoirement le sol 
@@ -229,10 +222,6 @@ public class Game extends JPanel {
                     case 20: tileImage = RiverEnd; break;
                     default: tileImage = VoidTile; 
                 }
-
-                // Dessiner le contour noir
-                g.setColor(Color.BLACK);
-                g.fillRect(x * tileWidth, y * tileHeight, tileWidth, tileHeight);
 
                 // Dessiner l'image de la tuile par-dessus
                 g.drawImage(tileImage, x * tileWidth, y * tileHeight, tileWidth, tileHeight, this);
