@@ -1,5 +1,11 @@
 import javax.swing.*;
+
 import java.awt.*;
+import java.awt.event.KeyAdapter;
+// import java.awt.event.MouseAdapter;
+// import java.awt.event.MouseEvent;
+import java.awt.event.KeyEvent;
+import java.io.File;
 import java.util.Random;
 
 public class Game extends JPanel {
@@ -34,18 +40,43 @@ public class Game extends JPanel {
     private Image RiverStraightPlageTerre = new ImageIcon("Imports/tiles/RiverStraightPlageTerre.png").getImage();
     private Image RiverEnd = new ImageIcon("Imports/tiles/RiverEnd.png").getImage();
 
-    public Game() {
-        // Charger les images des tuiles
+    private boolean isInventoryVisible = false;
 
-        generateFloor();
-        generatePlage();
-        generateMer();
-        generateRiver();
+    public Game() {
+        
+        // Initialiser la grille 
+        tileMap = new int[STAGE_HEIGHT][STAGE_WIDTH];
+
+        // Vérifier si une save existe et la charge si c'est le cas genere la map sinon
+        File saveFile = new File("Saves/MapSave.txt");
+        if (!saveFile.exists()) {
+            generateFloor();
+            generatePlage();
+            generateMer();
+            generateRiver();
+        }else{
+            Save.loadMap("Saves/MapSave.txt", tileMap ,STAGE_HEIGHT , STAGE_WIDTH);
+        }
+
+
+        //Affiche l'inventaire
+        setFocusable(true);
+        requestFocusInWindow();
+        addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                if (e.getKeyCode() == KeyEvent.VK_E) {
+                    // Basculer l'état de l'inventaire
+                    isInventoryVisible = !isInventoryVisible;
+                    repaint(); // Redessiner le panneau
+                }
+            }
+        });
+
     }
 
+    //genere aléatoirement le sol 
     private void generateFloor() {
-        // Initialiser la grille avec des tuiles aléatoires
-        tileMap = new int[STAGE_HEIGHT][STAGE_WIDTH];
         Random rand = new Random();
         for (int y = 0; y < STAGE_HEIGHT; y++) {
             for (int x = 0; x < STAGE_WIDTH; x++) {
@@ -55,6 +86,7 @@ public class Game extends JPanel {
         }
     }
 
+    //genere aléatoirement la mer 
     private void generateMer() {
         Random rand = new Random();
         for (int y = 18; y < STAGE_HEIGHT; y++) {
@@ -69,6 +101,7 @@ public class Game extends JPanel {
         }
     }
 
+    //genere aléatoirement la plage 
     private void generatePlage() {
 
         Random rand = new Random();
@@ -85,20 +118,20 @@ public class Game extends JPanel {
     }
 
     /**
-     * Génère une rivière dans la grille.
+     * Génère aléatoirement une rivière dans la grille.
      */
     private void generateRiver() {
         Random rand = new Random();
 
         // Choisir un point de départ aléatoire sur un bord
-        int startX = rand.nextInt(STAGE_WIDTH / 5) + STAGE_WIDTH*2 / 5;// Commence en haut au millieu
+        int startX = rand.nextInt(STAGE_WIDTH / 5) + STAGE_WIDTH * 2 / 5;// Commence en haut au millieu
         int startY = 0;
 
         // Initialiser les coordonnées actuelles
         int currentX = startX;
         int currentY = startY;
 
-        while (currentY < STAGE_HEIGHT-1) {
+        while (currentY < STAGE_HEIGHT - 1) {
             // Déterminer aleatoirement la direction suivante (gauche, bas, droite)
             int direction = rand.nextInt(4);
 
@@ -106,7 +139,9 @@ public class Game extends JPanel {
             // la mer) il est plus simple de les determiniser que de devoir refaire 8
             // nouvelles textures avec des test de partout
 
-            //dans tout le code il ne serra pas necesaire de faire des test sur currentX car il ne pourra jamais etre inferieur a 0 ou superieur STAGE_WIDHT (Tant que stage_height et stage widht reste inchangée)
+            // dans tout le code il ne serra pas necesaire de faire des test sur currentX
+            // car il ne pourra jamais etre inferieur a 0 ou superieur STAGE_WIDHT (Tant que
+            // stage_height et stage widht reste inchangée)
             if (currentY == 14) {
                 tileMap[currentY][currentX] = 19;
                 currentY++;
@@ -128,8 +163,9 @@ public class Game extends JPanel {
                         currentX++;
                         tileMap[currentY][currentX] = (currentY > 13) ? 15 : 3;
                         currentY++;
-                        if (currentY == 14 || currentY == 17) break;
-                        else{
+                        if (currentY == 14 || currentY == 17)
+                            break;
+                        else {
                             tileMap[currentY][currentX] = (currentY > 14) ? 14 : 2;
                             currentY++;
                         }
@@ -140,8 +176,9 @@ public class Game extends JPanel {
                         currentX--;
                         tileMap[currentY][currentX] = (currentY > 13) ? 16 : 4;
                         currentY++;
-                        if (currentY == 14 || currentY == 17) break;
-                        else{
+                        if (currentY == 14 || currentY == 17)
+                            break;
+                        else {
                             tileMap[currentY][currentX] = (currentY > 14) ? 14 : 2;
                             currentY++;
                         }
@@ -167,71 +204,28 @@ public class Game extends JPanel {
 
                 // Sélectionner l'image en fonction du type de tuile
                 switch (tileType) {
-                    case 0:
-                        tileImage = grassTile; // Herbe
-                        break;
-                    case 1:
-                        tileImage = flowerTile; // Herbe avec fleurs
-                        break;
-                    case 2:
-                        tileImage = riverStraight; // Rivière
-                        break;
-                    case 3:
-                        tileImage = riverLeftToDown; // Rivière de gauche vers le bas
-                        break;
-                    case 4:
-                        tileImage = riverRightToDown; // Rivière de droite vers le bas
-                        break;
-                    case 5:
-                        tileImage = riverUpToLeft; // Rivière du haut vers le bas
-                        break;
-                    case 6:
-                        tileImage = riverUpToRight; // Rivière duhaut vers la droite
-                        break;
-                    case 7:
-                        tileImage = MerAgite; // Rivière du haut vers le bas
-                        break;
-                    case 8:
-                        tileImage = MerCalme; // Rivière duhaut vers la droite
-                        break;
-                    case 9:
-                        tileImage = PlageMer; // Rivière duhaut vers la droite
-                        break;
-                    case 10:
-                        tileImage = plage; // Rivière duhaut vers la droite
-                        break;
-                    case 11:
-                        tileImage = plageCoquillage; // Rivière duhaut vers la droite
-                        break;
-                    case 12:
-                        tileImage = terrePlage; // Rivière duhaut vers la droite
-                        break;
-                    case 13:
-                        tileImage = PlageTerreCoquillage; // Rivière duhaut vers la droite
-                        break;
-                    case 14:
-                        tileImage = RiverStraightPlage; // Rivière duhaut vers la droite
-                        break;
-                    case 15:
-                        tileImage = riverPlageLeftToDown; // Rivière duhaut vers la droite
-                        break;
-                    case 16:
-                        tileImage = riverPlageRightToDown; // Rivière duhaut vers la droite
-                        break;
-                    case 17:
-                        tileImage = riverPlageUpToLeft; // Rivière duhaut vers la droite
-                        break;
-                    case 18:
-                        tileImage = riverPlageUpToRight; // Rivière duhaut vers la droite
-                        break;
-                    case 19:
-                        tileImage = RiverStraightPlageTerre; // Rivière duhaut vers la droite
-                        break;
-                    case 20:
-                        tileImage = RiverEnd; // Rivière duhaut vers la droite
-                        break;
-                    default:
-                        tileImage = VoidTile; // Par défaut
+                    case 0: tileImage = grassTile; break;
+                    case 1: tileImage = flowerTile; break;
+                    case 2: tileImage = riverStraight; break;
+                    case 3: tileImage = riverLeftToDown; break;
+                    case 4: tileImage = riverRightToDown; break;
+                    case 5: tileImage = riverUpToLeft; break;
+                    case 6: tileImage = riverUpToRight; break;
+                    case 7: tileImage = MerAgite; break;
+                    case 8: tileImage = MerCalme; break;
+                    case 9: tileImage = PlageMer; break;
+                    case 10: tileImage = plage; break;
+                    case 11: tileImage = plageCoquillage; break;
+                    case 12: tileImage = terrePlage; break;
+                    case 13: tileImage = PlageTerreCoquillage; break;
+                    case 14: tileImage = RiverStraightPlage; break;
+                    case 15: tileImage = riverPlageLeftToDown; break;
+                    case 16: tileImage = riverPlageRightToDown; break;
+                    case 17: tileImage = riverPlageUpToLeft; break;
+                    case 18: tileImage = riverPlageUpToRight; break;
+                    case 19: tileImage = RiverStraightPlageTerre; break;
+                    case 20: tileImage = RiverEnd; break;
+                    default: tileImage = VoidTile; 
                 }
 
                 // Dessiner le contour noir
@@ -240,11 +234,18 @@ public class Game extends JPanel {
 
                 // Dessiner l'image de la tuile par-dessus
                 g.drawImage(tileImage, x * tileWidth, y * tileHeight, tileWidth, tileHeight, this);
+                setFocusable(true);
             }
         }
+        if (isInventoryVisible) {
+            Inventory.generateInventory(g, getWidth(), getHeight()); // Affichage de l'inventaire
+        }
+
+        Save.saveMap("Saves/MapSave.txt", tileMap ,STAGE_HEIGHT , STAGE_WIDTH);
+    
     }
 
-    public static void main(String[] args) {
+    public void GameStart() {
         // Créer la fenêtre
         JFrame frame = new JFrame("Game");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
