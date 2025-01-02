@@ -228,10 +228,6 @@ public class Game extends JPanel {
                     default: tileImage = VoidTile; 
                 }
 
-                // Dessiner le contour noir
-                g.setColor(Color.BLACK);
-                g.fillRect(x * tileWidth, y * tileHeight, tileWidth, tileHeight);
-
                 // Dessiner l'image de la tuile par-dessus
                 g.drawImage(tileImage, x * tileWidth, y * tileHeight, tileWidth, tileHeight, this);
                 setFocusable(true);
