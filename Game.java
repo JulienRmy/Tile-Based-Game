@@ -16,6 +16,8 @@ public class Game extends JPanel {
     // Grille pour stocker les types de tuiles
     private int[][] tileMap;
 
+    private Movement movement;
+
     // Images des tuiles
     private Image grassTile = new ImageIcon("Imports/tiles/Grass.png").getImage();
     private Image flowerTile = new ImageIcon("Imports/tiles/Flower.png").getImage();
@@ -61,8 +63,7 @@ public class Game extends JPanel {
         }else{
             Save.loadMap("Saves/MapSave.txt", tileMap ,STAGE_HEIGHT , STAGE_WIDTH);
         }
-
-        Inventory.attachKeyListenerToComponent(this);
+        movement = new Movement(this); //mouvements personnage
 
         //Affiche l'inventaire
         setFocusable(true);
@@ -227,6 +228,12 @@ public class Game extends JPanel {
                 setFocusable(true);
             }
         }
+
+        int playerX = movement.getPlayerX();   //dessin du personnage aux coordonées (cases) PlayerX;PlayerY
+        int playerY = movement.getPlayerY();
+        Image crab = new ImageIcon("Imports/Entity/crab.png").getImage();
+        g.drawImage(crab, playerX * tileWidth, playerY * tileHeight, tileWidth, tileHeight, this);
+
         if (isInventoryVisible) {
             Inventory.generateInventory(g, getWidth(), getHeight()); // Affichage de l'inventaire
         }
