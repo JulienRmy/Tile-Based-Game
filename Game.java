@@ -63,8 +63,11 @@ public class Game extends JPanel {
         }else{
             Save.loadMap("Saves/MapSave.txt", tileMap ,STAGE_HEIGHT , STAGE_WIDTH);
         }
+        
         movement = new Movement(this); //mouvements personnage
 
+        Inventory.attachKeyListenerToComponent(this);
+        
         //Affiche l'inventaire
         setFocusable(true);
         requestFocusInWindow();
