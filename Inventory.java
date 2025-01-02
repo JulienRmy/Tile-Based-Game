@@ -1,5 +1,7 @@
 import java.awt.*;
 import javax.swing.*;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 
 public class Inventory {
     private static final Image INVENTAIRE = new ImageIcon("Imports/Inventory/Inventaire.png").getImage();
@@ -19,5 +21,18 @@ public class Inventory {
                 g.drawImage(INVENTAIRE, x + decalageX * i, y + decalageY * j, tileWidth, tileHeight, null);
             }
         }
+    }
+
+    public static void attachKeyListenerToComponent(JComponent component) {
+        component.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                if (e.getKeyCode() == KeyEvent.VK_E) {
+                    // Basculer l'état de l'inventaire
+                    Game.toggleInventory(); // Assurez-vous que Game a une méthode statique toggleInventory()
+                    component.repaint(); // Redessiner le panneau
+                }
+            }
+        });
     }
 }

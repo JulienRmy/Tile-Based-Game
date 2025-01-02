@@ -1,10 +1,10 @@
 import javax.swing.*;
 
 import java.awt.*;
-import java.awt.event.KeyAdapter;
+// import java.awt.event.KeyAdapter;
 // import java.awt.event.MouseAdapter;
 // import java.awt.event.MouseEvent;
-import java.awt.event.KeyEvent;
+// import java.awt.event.KeyEvent;
 import java.io.File;
 import java.util.Random;
 
@@ -40,7 +40,11 @@ public class Game extends JPanel {
     private Image RiverStraightPlageTerre = new ImageIcon("Imports/tiles/RiverStraightPlageTerre.png").getImage();
     private Image RiverEnd = new ImageIcon("Imports/tiles/RiverEnd.png").getImage();
 
-    private boolean isInventoryVisible = false;
+    private static boolean isInventoryVisible = false;
+    
+    public static void toggleInventory(){
+            isInventoryVisible = !isInventoryVisible;
+    }
 
     public Game() {
         
@@ -58,21 +62,11 @@ public class Game extends JPanel {
             Save.loadMap("Saves/MapSave.txt", tileMap ,STAGE_HEIGHT , STAGE_WIDTH);
         }
 
+        Inventory.attachKeyListenerToComponent(this);
 
         //Affiche l'inventaire
         setFocusable(true);
         requestFocusInWindow();
-        addKeyListener(new KeyAdapter() {
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if (e.getKeyCode() == KeyEvent.VK_E) {
-                    // Basculer l'état de l'inventaire
-                    isInventoryVisible = !isInventoryVisible;
-                    repaint(); // Redessiner le panneau
-                }
-            }
-        });
-
     }
 
     //genere aléatoirement le sol 
