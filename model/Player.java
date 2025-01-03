@@ -9,6 +9,7 @@ public class Player {
     private int posY;
     private int money;
     private List<Item> inventory;
+    private boolean isallowedtomove = true;
     
     public void setPosX(int posX) {
         this.posX = posX;
@@ -91,5 +92,13 @@ public class Player {
 
     public boolean canMoveRight(boolean[][] tileIsFree) {
         return posX + 1 < tileIsFree[0].length && tileIsFree[posY][posX + 1];
+    }    
+
+    public boolean isAllowedToMove(){
+        return isallowedtomove;
+    }
+
+    public void setIsAllowedToMove(boolean b){
+        this.isallowedtomove = b;
     }
 }
