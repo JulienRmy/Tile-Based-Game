@@ -1,4 +1,9 @@
+package view;
 import javax.swing.*;
+
+import controller.Game;
+import model.Save;
+
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -45,7 +50,7 @@ public class EcranAccueil {
             public void actionPerformed(ActionEvent e) {
                 Save.deleteSaves();
                 Game game = new Game();
-                game.GameStart();
+                game.startGame();
                 frame.setVisible(false);
             }
         });
@@ -63,7 +68,7 @@ public class EcranAccueil {
             @Override
             public void actionPerformed(ActionEvent e) {    
                 Game game = new Game();
-                game.GameStart();
+                game.startGame();
                 frame.setVisible(false);
             }
         });

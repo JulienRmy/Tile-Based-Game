@@ -1,3 +1,4 @@
+package model;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -28,8 +29,7 @@ public class Save {
                 String line = reader.readLine(); // Lire une ligne du fichier
                 String[] values = line.split(" "); // Diviser la ligne en valeurs
                 for (int x = 0; x < STAGE_WIDTH; x++) {
-                    tileMap[y][x] = Integer.parseInt(values[x]); // Convertir chaque valeur en entier et l'affecter à
-                                                                 // tileMap
+                    tileMap[y][x] = Integer.parseInt(values[x]); // Convertir chaque valeur en entier et l'affecter à tileMap
                 }
             }
             System.out.println("Map loaded successfully.");

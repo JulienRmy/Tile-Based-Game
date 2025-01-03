@@ -1,0 +1,88 @@
+package controller;
+
+import javax.swing.*;
+
+import model.Cat;
+import model.Map;
+import model.Player;
+import model.Save;
+import view.GameView;
+
+import java.awt.Point;
+import java.io.File;
+import java.util.Arrays;
+
+public class Game {
+
+    private static final int STAGE_WIDTH = 36;
+    private static final int STAGE_HEIGHT = 20;
+
+    private int[][] tileMap;
+    public static boolean[][] tileIsFree;
+
+    private Player player;
+    private Cat cat;
+    private GameView gameView;
+
+    public Game() {
+        // Initialisation de la carte et des autres éléments
+        tileMap = new int[STAGE_HEIGHT][STAGE_WIDTH];
+        tileIsFree = new boolean[STAGE_HEIGHT][STAGE_WIDTH];
+        for (int i = 0; i < tileIsFree.length; i++) {
+            Arrays.fill(tileIsFree[i], true);
+        }
+
+        // Vérification de l'existence d'une sauvegarde
+        File saveFile = new File("Saves/MapSave.txt");
+        if (!saveFile.exists()) {
+            Map.generateFloor(tileMap, STAGE_HEIGHT, STAGE_WIDTH);
+            Map.generatePlage(tileMap, STAGE_HEIGHT, STAGE_WIDTH);
+            Map.generateMer(tileMap, tileIsFree, STAGE_HEIGHT, STAGE_WIDTH);
+            Map.generateRiver(tileMap, tileIsFree, STAGE_HEIGHT, STAGE_WIDTH);
+        } else {
+            Save.loadMap("Saves/MapSave.txt", tileMap, STAGE_HEIGHT, STAGE_WIDTH);
+            Save.loadMapInteract("Saves/MapSaveInteract.txt", tileIsFree, STAGE_HEIGHT, STAGE_WIDTH);
+        }
+        Save.saveMap("Saves/MapSave.txt", tileMap ,STAGE_HEIGHT , STAGE_WIDTH);
+        Save.saveMapInteract("Saves/MapSaveInteract.txt", tileIsFree ,STAGE_HEIGHT , STAGE_WIDTH);
+
+        // Création du joueur
+        player = new Player(5, 5);
+
+        // Création du chatShop
+        cat =new Cat("Albert", new Point(0,0),"Gold");
+
+        // Création de la vue du jeu
+        gameView = new GameView(this);  // Lier la vue à la logique du jeu
+    }
+
+    public void startGame() {
+        JFrame frame = new JFrame("Game");
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setExtendedState(JFrame.MAXIMIZED_BOTH); // Maximiser la fenêtre pour occuper tout l'écran
+        frame.add(gameView);  // Ajouter la vue du jeu
+        frame.setVisible(true);
+    }
+
+    // Méthodes pour récupérer la position du joueur
+    public int getPlayerX() {
+        return player.getPosX();
+    }
+
+    public int getPlayerY() {
+        return player.getPosY();
+    }
+
+    // Accéder à la carte
+    public int[][] getTileMap() {
+        return tileMap;
+    }
+
+    public boolean[][] getTileIsFree() {
+        return tileIsFree;
+    }
+
+    public Player getPlayer() {
+        return player;
+    }
+}

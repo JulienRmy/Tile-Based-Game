@@ -1,0 +1,95 @@
+package model;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Player {
+
+    private int posX;
+    private int posY;
+    private int money;
+    private List<Item> inventory;
+    
+    public void setPosX(int posX) {
+        this.posX = posX;
+    }
+    public void setPosY(int posY) {
+        this.posY = posY;
+    }
+
+    public int getMoney() {
+        return money;
+    }
+
+    public void increaseMoney(int amount) {
+        this.money += amount;
+    }
+
+    public void decreaseMoney(int amount) {
+        if (this.money >= amount) {
+            this.money -= amount;
+        }
+    }
+
+    public void addItemToInventory(Item item) {
+        inventory.add(item);
+    }
+
+    public void removeItemFromInventory(Item item) {
+        inventory.remove(item);
+    }
+
+    public List<Item> getInventory() {
+        return inventory;
+    }
+
+    public boolean hasItem(Item item) {
+        return inventory.contains(item);
+    }
+
+    public Player(int startX, int startY) {
+        this.posX = startX;
+        this.posY = startY;
+    }
+
+    public int getPosX() {
+        return posX;
+    }
+
+    public int getPosY() {
+        return posY;
+    }
+
+    public void moveUp() {
+        posY--;
+    }
+
+    public void moveDown() {
+        posY++;
+    }
+
+    public void moveLeft() {
+        posX--;
+    }
+
+    public void moveRight() {
+        posX++;
+    }
+
+    // Méthodes pour vérifier si le joueur peut se déplacer
+    public boolean canMoveUp(boolean[][] tileIsFree) {
+        return posY - 1 >= 0 && tileIsFree[posY - 1][posX];
+    }
+
+    public boolean canMoveDown(boolean[][] tileIsFree) {
+        return posY + 1 < tileIsFree.length && tileIsFree[posY + 1][posX];
+    }
+
+    public boolean canMoveLeft(boolean[][] tileIsFree) {
+        return posX - 1 >= 0 && tileIsFree[posY][posX - 1];
+    }
+
+    public boolean canMoveRight(boolean[][] tileIsFree) {
+        return posX + 1 < tileIsFree[0].length && tileIsFree[posY][posX + 1];
+    }
+}
