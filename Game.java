@@ -7,6 +7,7 @@ import java.awt.*;
 // import java.awt.event.KeyEvent;
 import java.io.File;
 //import java.util.Random;
+import java.util.Arrays;
 
 public class Game extends JPanel {
     // Dimensions de la grille en nombre de tuiles
@@ -15,8 +16,10 @@ public class Game extends JPanel {
 
     // Grille pour stocker les types de tuiles
     private int[][] tileMap;
+    public static boolean[][] tileIsFree;
 
     private Movement movement;
+    private Inventory inventory;
 
     // Images des tuiles
     private Image grassTile = new ImageIcon("Imports/tiles/Grass.png").getImage();
@@ -42,31 +45,30 @@ public class Game extends JPanel {
     private Image RiverStraightPlageTerre = new ImageIcon("Imports/tiles/RiverStraightPlageTerre.png").getImage();
     private Image RiverEnd = new ImageIcon("Imports/tiles/RiverEnd.png").getImage();
 
-    private static boolean isInventoryVisible = false;
-    
-    public static void toggleInventory(){
-            isInventoryVisible = !isInventoryVisible;
-    }
-
+   
     public Game() {
         
         // Initialiser la grille 
         tileMap = new int[STAGE_HEIGHT][STAGE_WIDTH];
+        tileIsFree = new boolean[STAGE_HEIGHT][STAGE_WIDTH];
+        for (int i = 0; i < tileIsFree.length; i++) {
+            Arrays.fill(tileIsFree[i], true);
+        }
 
         // Vérifier si une save existe et la charge si c'est le cas genere la map sinon
         File saveFile = new File("Saves/MapSave.txt");
         if (!saveFile.exists()) {
             Map.generateFloor(tileMap, STAGE_HEIGHT,  STAGE_WIDTH);
             Map.generatePlage(tileMap, STAGE_HEIGHT,  STAGE_WIDTH);
-            Map.generateMer(tileMap, STAGE_HEIGHT,  STAGE_WIDTH);
-            Map.generateRiver(tileMap, STAGE_HEIGHT,  STAGE_WIDTH);
+            Map.generateMer(tileMap,tileIsFree, STAGE_HEIGHT,  STAGE_WIDTH);
+            Map.generateRiver(tileMap,tileIsFree, STAGE_HEIGHT,  STAGE_WIDTH);
         }else{
             Save.loadMap("Saves/MapSave.txt", tileMap ,STAGE_HEIGHT , STAGE_WIDTH);
         }
         
         movement = new Movement(this); //mouvements personnage
 
-        Inventory.attachKeyListenerToComponent(this);
+        inventory = new Inventory(this);
         
         //Affiche l'inventaire
         setFocusable(true);
@@ -124,7 +126,7 @@ public class Game extends JPanel {
         Image crab = new ImageIcon("Imports/Entity/crab.png").getImage();
         g.drawImage(crab, playerX * tileWidth, playerY * tileHeight, tileWidth, tileHeight, this);
 
-        if (isInventoryVisible) {
+        if (inventory.isInventoryVisible) {
             Inventory.generateInventory(g, getWidth(), getHeight()); // Affichage de l'inventaire
         }
 

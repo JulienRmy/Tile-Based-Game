@@ -1,11 +1,23 @@
 import java.awt.*;
 import javax.swing.*;
-import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
 
-public class Inventory {
+public class Inventory extends JFrame implements KeyListener{
+
     private static final Image INVENTAIRE = new ImageIcon("Imports/Inventory/Inventaire.png").getImage();
+    private Game gamePanel;
 
+    public boolean isInventoryVisible = false;
+
+    public Inventory(Game gamePanel){
+        this.gamePanel=gamePanel;
+
+        gamePanel.addKeyListener(this);
+        gamePanel.setFocusable(true);
+        gamePanel.requestFocusInWindow();
+
+    }
     public static void generateInventory(Graphics g, int width, int height) {
         g.drawImage(INVENTAIRE, width / 8, height / 8, width * 3 / 4, height * 3 / 4, null);
 
@@ -23,16 +35,23 @@ public class Inventory {
         }
     }
 
-    public static void attachKeyListenerToComponent(JComponent component) {
-        component.addKeyListener(new KeyAdapter() {
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if (e.getKeyCode() == KeyEvent.VK_E) {
-                    // Basculer l'état de l'inventaire
-                    Game.toggleInventory(); // Assurez-vous que Game a une méthode statique toggleInventory()
-                    component.repaint(); // Redessiner le panneau
-                }
-            }
-        });
+
+
+    @Override
+    public void keyPressed(KeyEvent e) {
+        if (e.getKeyCode() == KeyEvent.VK_E) {
+            // Basculer l'état de l'inventaire
+            isInventoryVisible = !isInventoryVisible; // Assurez-vous que Game a une méthode statique toggleInventory()
+            gamePanel.repaint(); // Redessiner le panneau
+        }
+    }
+
+    @Override
+    public void keyReleased(KeyEvent e) {
+    }
+
+    
+    @Override
+    public void keyTyped(KeyEvent e) {
     }
 }
