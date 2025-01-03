@@ -3,8 +3,8 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 
 public class Movement extends JFrame implements KeyListener {
-    private int posX = 10;
-    private int posY = 10;
+    private int posX = 5;
+    private int posY = 5;
     private Game gamePanel;
 
     private static final int STAGE_WIDTH = 36;
