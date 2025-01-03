@@ -16,7 +16,7 @@ public class Save {
                 }
                 writer.newLine(); // Passer à la ligne suivante après chaque ligne de la matrice
             }
-            System.out.println("Game saved successfully.");
+            System.out.println("Map saved successfully.");
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -32,22 +32,71 @@ public class Save {
                                                                  // tileMap
                 }
             }
-            System.out.println("Game loaded successfully.");
+            System.out.println("Map loaded successfully.");
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
     public static void deleteSaves() {
-        File saveFile = new File("Saves/MapSave.txt");
-        if (saveFile.exists()) {
-            if (saveFile.delete()) {
-                System.out.println("Le fichier save.txt a été supprimé avec succès.");
+        File saveFile1 = new File("Saves/MapSave.txt");
+        File saveFile2 = new File("Saves/MapSaveInteract.txt");
+    
+        if (saveFile1.exists()) {
+            if (saveFile1.delete()) {
+                System.out.println("Le fichier MapSave.txt a été supprimé avec succès.");
             } else {
-                System.out.println("Échec de la suppression du fichier save.txt.");
+                System.out.println("Échec de la suppression du fichier MapSave.txt.");
             }
         } else {
-            System.out.println("Le fichier save.txt n'existe pas.");
+            System.out.println("Le fichier MapSave.txt n'existe pas.");
+        }
+    
+        if (saveFile2.exists()) {
+            if (saveFile2.delete()) {
+                System.out.println("Le fichier MapSaveInteract.txt a été supprimé avec succès.");
+            } else {
+                System.out.println("Échec de la suppression du fichier MapSaveInteract.txt.");
+            }
+        } else {
+            System.out.println("Le fichier MapSaveInteract.txt n'existe pas.");
+        }
+    }
+
+    public static void loadMapInteract(String filename, boolean[][] tileIsFree, int STAGE_HEIGHT, int STAGE_WIDTH) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(filename))) {
+            for (int y = 0; y < STAGE_HEIGHT; y++) {
+                String line = reader.readLine(); // Lire une ligne du fichier
+                if (line == null) {
+                    throw new IOException("Fichier trop court : pas assez de lignes pour remplir la carte.");
+                }
+                String[] values = line.split(" "); // Diviser la ligne en valeurs
+                if (values.length < STAGE_WIDTH) {
+                    throw new IOException("Fichier invalide : ligne " + y + " contient moins de valeurs que STAGE_WIDTH.");
+                }
+                for (int x = 0; x < STAGE_WIDTH; x++) {
+                    // Convertir chaque valeur en boolean ("true" -> true, "false" -> false)
+                    tileIsFree[y][x] = Boolean.parseBoolean(values[x]);
+                }
+            }
+            System.out.println("MapInteract loaded successfully.");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+    
+    public static void saveMapInteract(String filename, boolean[][] tileIsFree, int STAGE_HEIGHT, int STAGE_WIDTH) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(filename))) {
+            for (int y = 0; y < STAGE_HEIGHT; y++) {
+                for (int x = 0; x < STAGE_WIDTH; x++) {
+                    // Écrire la valeur de chaque case, suivie d'un espace
+                    writer.write(tileIsFree[y][x] + " ");
+                }
+                writer.newLine(); // Passer à la ligne suivante après chaque ligne de la matrice
+            }
+            System.out.println("MapInteract saved successfully.");
+        } catch (IOException e) {
+            e.printStackTrace();
         }
     }
 }

@@ -33,7 +33,7 @@ public class EcranAccueil {
         int buttonWidth = screenWidth / 6;
         int buttonHeight = screenHeight / 11;
 
-        ImageIcon jouerNewIcon = new ImageIcon("Imports/Boutons/Play.png");
+        ImageIcon jouerNewIcon = new ImageIcon("Imports/Boutons/New.png");
         Image jouerNewImage = jouerNewIcon.getImage().getScaledInstance(buttonWidth, buttonHeight, Image.SCALE_SMOOTH);
         JButton jouerNewButton = new JButton(new ImageIcon(jouerNewImage));
         jouerNewButton.setBounds(screenWidth / 2 - buttonWidth / 2, screenHeight / 2 - buttonHeight * 4, buttonWidth, buttonHeight); // Position centré horizontalement et ajusté verticalement

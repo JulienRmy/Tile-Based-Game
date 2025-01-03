@@ -48,7 +48,7 @@ public class Inventory extends JFrame implements KeyListener {
         Font pixelFont = null;
         try {
             pixelFont = Font.createFont(Font.TRUETYPE_FONT,
-                    new File("Imports/Fonts/Pixelify_Sans/PixelifySans-VariableFont_wght.ttf"));
+            new File("Imports/Fonts/Pixelify_Sans/PixelifySans-VariableFont_wght.ttf"));
             pixelFont = pixelFont.deriveFont(Font.PLAIN, height / 10); // Taille adaptée à l'écran
         } catch (FontFormatException | IOException e) {
             e.printStackTrace();
@@ -58,7 +58,7 @@ public class Inventory extends JFrame implements KeyListener {
         g.drawImage(Piece, pieceX, pieceY, pieceWidth, pieceHeight, null);
         g.setColor(Color.WHITE); // Couleur du texte
         g.setFont(pixelFont); // Police et taille du texte
-        g.drawString("X" + nbrPieces, pieceX + pieceWidth + 5,pieceHeight); // Position du texte
+        g.drawString("X" + nbrPieces, pieceX + pieceWidth + 5, pieceHeight); // Position du texte
 
     }
 
@@ -66,7 +66,7 @@ public class Inventory extends JFrame implements KeyListener {
     public void keyPressed(KeyEvent e) {
         if (e.getKeyCode() == KeyEvent.VK_E) {
             // Basculer l'état de l'inventaire
-            isInventoryVisible = !isInventoryVisible; // Assurez-vous que Game a une méthode statique toggleInventory()
+            isInventoryVisible = !isInventoryVisible;
             gamePanel.repaint(); // Redessiner le panneau
         }
     }

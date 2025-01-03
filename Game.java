@@ -64,15 +64,13 @@ public class Game extends JPanel {
             Map.generateRiver(tileMap,tileIsFree, STAGE_HEIGHT,  STAGE_WIDTH);
         }else{
             Save.loadMap("Saves/MapSave.txt", tileMap ,STAGE_HEIGHT , STAGE_WIDTH);
+            Save.loadMapInteract("Saves/MapSaveInteract.txt", tileIsFree ,STAGE_HEIGHT , STAGE_WIDTH);
         }
         
         movement = new Movement(this); //mouvements personnage
 
         inventory = new Inventory(this);
         
-        //Affiche l'inventaire
-        setFocusable(true);
-        requestFocusInWindow();
     }
 
     @Override
@@ -131,6 +129,7 @@ public class Game extends JPanel {
         }
 
         Save.saveMap("Saves/MapSave.txt", tileMap ,STAGE_HEIGHT , STAGE_WIDTH);
+        Save.saveMapInteract("Saves/MapSaveInteract.txt", tileIsFree ,STAGE_HEIGHT , STAGE_WIDTH);
     
     }
 
