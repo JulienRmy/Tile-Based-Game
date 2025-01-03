@@ -6,7 +6,7 @@ import java.awt.*;
 // import java.awt.event.MouseEvent;
 // import java.awt.event.KeyEvent;
 import java.io.File;
-import java.util.Random;
+//import java.util.Random;
 
 public class Game extends JPanel {
     // Dimensions de la grille en nombre de tuiles
@@ -56,10 +56,10 @@ public class Game extends JPanel {
         // Vérifier si une save existe et la charge si c'est le cas genere la map sinon
         File saveFile = new File("Saves/MapSave.txt");
         if (!saveFile.exists()) {
-            generateFloor();
-            generatePlage();
-            generateMer();
-            generateRiver();
+            Map.generateFloor(tileMap, STAGE_HEIGHT,  STAGE_WIDTH);
+            Map.generatePlage(tileMap, STAGE_HEIGHT,  STAGE_WIDTH);
+            Map.generateMer(tileMap, STAGE_HEIGHT,  STAGE_WIDTH);
+            Map.generateRiver(tileMap, STAGE_HEIGHT,  STAGE_WIDTH);
         }else{
             Save.loadMap("Saves/MapSave.txt", tileMap ,STAGE_HEIGHT , STAGE_WIDTH);
         }
@@ -71,119 +71,6 @@ public class Game extends JPanel {
         //Affiche l'inventaire
         setFocusable(true);
         requestFocusInWindow();
-    }
-
-    //genere aléatoirement le sol 
-    private void generateFloor() {
-        Random rand = new Random();
-        for (int y = 0; y < STAGE_HEIGHT; y++) {
-            for (int x = 0; x < STAGE_WIDTH; x++) {
-                // 80% de tuiles herbe, 20% de tuiles herbe avec fleurs
-                tileMap[y][x] = rand.nextInt(5) == 0 ? 1 : 0;
-            }
-        }
-    }
-
-    //genere aléatoirement la mer 
-    private void generateMer() {
-        Random rand = new Random();
-        for (int y = 18; y < STAGE_HEIGHT; y++) {
-            for (int x = 0; x < STAGE_WIDTH; x++) {
-                // 80% de tuiles herbe, 20% de tuiles herbe avec fleurs
-                tileMap[y][x] = rand.nextInt(5) == 0 ? 7 : 8;
-            }
-        }
-
-        for (int x = 0; x < STAGE_WIDTH; x++) {
-            tileMap[17][x] = 9;
-        }
-    }
-
-    //genere aléatoirement la plage 
-    private void generatePlage() {
-
-        Random rand = new Random();
-        for (int y = 15; y < 17; y++) {
-            for (int x = 0; x < STAGE_WIDTH; x++) {
-                tileMap[y][x] = rand.nextInt(10) == 0 ? 11 : 10;
-            }
-        }
-
-        for (int x = 0; x < STAGE_WIDTH; x++) {
-            tileMap[14][x] = rand.nextInt(10) == 0 ? 13 : 12;
-        }
-
-    }
-
-    /**
-     * Génère aléatoirement une rivière dans la grille.
-     */
-    private void generateRiver() {
-        Random rand = new Random();
-
-        // Choisir un point de départ aléatoire sur un bord
-        int startX = rand.nextInt(STAGE_WIDTH / 5) + STAGE_WIDTH * 2 / 5;// Commence en haut au millieu
-        int startY = 0;
-
-        // Initialiser les coordonnées actuelles
-        int currentX = startX;
-        int currentY = startY;
-
-        while (currentY < STAGE_HEIGHT - 1) {
-            // Déterminer aleatoirement la direction suivante (gauche, bas, droite)
-            int direction = rand.nextInt(4);
-
-            // pour les tuilles de changement de texture (de la terre au sables / du sable a
-            // la mer) il est plus simple de les determiniser que de devoir refaire 8
-            // nouvelles textures avec des test de partout
-
-            // dans tout le code il ne serra pas necesaire de faire des test sur currentX
-            // car il ne pourra jamais etre inferieur a 0 ou superieur STAGE_WIDHT (Tant que
-            // stage_height et stage widht reste inchangée)
-            if (currentY == 14) {
-                tileMap[currentY][currentX] = 19;
-                currentY++;
-            } else if (currentY == 17) {
-                tileMap[currentY][currentX] = 20;
-                break;
-            }
-
-            else {
-                switch (direction) {
-                    case 0, 3: // Bas
-                        // Placer une tuile de rivière (par exemple, "2" pour rivière droite)
-                        tileMap[currentY][currentX] = (currentY > 14) ? 14 : 2;
-                        currentY++;
-                        break;
-
-                    case 1: // Droite
-                        tileMap[currentY][currentX] = (currentY > 13) ? 18 : 6;
-                        currentX++;
-                        tileMap[currentY][currentX] = (currentY > 13) ? 15 : 3;
-                        currentY++;
-                        if (currentY == 14 || currentY == 17)
-                            break;
-                        else {
-                            tileMap[currentY][currentX] = (currentY > 14) ? 14 : 2;
-                            currentY++;
-                        }
-                        break;
-
-                    case 2: // Gauche
-                        tileMap[currentY][currentX] = (currentY > 13) ? 17 : 5;
-                        currentX--;
-                        tileMap[currentY][currentX] = (currentY > 13) ? 16 : 4;
-                        currentY++;
-                        if (currentY == 14 || currentY == 17)
-                            break;
-                        else {
-                            tileMap[currentY][currentX] = (currentY > 14) ? 14 : 2;
-                            currentY++;
-                        }
-                        break;
-                }
-            }
-        }
     }
 
     @Override
