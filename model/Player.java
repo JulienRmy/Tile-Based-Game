@@ -51,6 +51,7 @@ public class Player {
     public Player(int startX, int startY) {
         this.posX = startX;
         this.posY = startY;
+        inventory = new ArrayList<Item>();
     }
 
     public int getPosX() {

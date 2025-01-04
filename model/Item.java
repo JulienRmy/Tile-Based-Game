@@ -1,16 +1,21 @@
 package model;
+
+import java.awt.Image;
+
 public class Item {
     private String name;
     private int price;
     private String type;  
     private int rarity;   
+    private Image picture;
 
     // Constructeur
-    public Item(String name, int price, String type, int rarity) {
+    public Item(String name, int price, String type, int rarity, Image picture) {
         this.name = name;
         this.price = price;
         this.type = type;
         this.rarity = rarity;
+        this.picture=picture;
     }
 
     // Getter pour le nom de l'item
@@ -26,6 +31,10 @@ public class Item {
     // Getter pour le type de l'item
     public String getType() {
         return type;
+    }
+
+    public Image getPicture(){
+        return picture;
     }
 
     // Getter pour la rareté de l'item

@@ -6,6 +6,8 @@ import java.awt.event.KeyListener;
 import java.io.File;
 import java.io.IOException;
 import javax.swing.*;
+import java.util.List;
+import model.Item;
 
 import model.Player;
 
@@ -15,6 +17,7 @@ public class InventoryDisplay implements KeyListener {
     private static final Image Piece = new ImageIcon("Imports/Inventory/Piece.png").getImage();
     public static int nbrPieces;
     private GameView gameView;
+    private List<Item> inventory;
 
     public boolean isInventoryVisible = false;
 
@@ -26,9 +29,10 @@ public class InventoryDisplay implements KeyListener {
         gameView.requestFocusInWindow();
 
         nbrPieces = player.getMoney();
+        inventory = player.getInventory();
     }
 
-    public static void generateInventory(Graphics g, int width, int height) {
+    public void generateInventory(Graphics g, int width, int height) {
         // Dessiner l'inventaire (image principale)
         g.drawImage(INVENTAIRE, width / 8, height / 8, width * 3 / 4, height * 3 / 4, null);
 
@@ -40,9 +44,13 @@ public class InventoryDisplay implements KeyListener {
         int decalageY = (int) Math.round(height * 3.0 * 1.5 / 4.0 / 8.0);
 
         // Dessiner les tuiles de l'inventaire (emplacements vides)
-        for (int i = 0; i < 6; i++) {
-            for (int j = 0; j < 5; j++) {
-                g.drawImage(INVENTAIRE, x + decalageX * i, y + decalageY * j, tileWidth, tileHeight, null);
+        int count = inventory.size();
+        int current = 0;
+        for (int i = 0; i < 5 && current < count; i++) {
+            for (int j = 0; j < 6 && current < count; j++) {
+                Item currentItem = inventory.get(current);
+                g.drawImage(currentItem.getPicture(), x + decalageX * j, y + decalageY * i, tileWidth, tileHeight, null);
+                current++;
             }
         }
 

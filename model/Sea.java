@@ -35,14 +35,13 @@ public class Sea implements KeyListener {
         int y=player.getPosY();
         int x=player.getPosX();
 
-        if(tileMap[x+1][y]==9 /*|| tileMap[x][y+1]==3 || tileMap[x][y+1]==4*/){  //pecher en bas
+        if(tileMap[y+1][x]==9){  //pecher en bas
             return true;
         }
-        else if (x - 1 <0|| y + 1 >= tileMap[0].length){  //attention aux bordures gauche ou droite
+        else if (x - 1 <0|| y + 1 >= tileMap.length){  //attention aux bordures gauche ou droite
             return false;
         }else{
-            //return (tileMap[x-1][y]==2 || tileMap[x][y+1]==2);
-            return false;
+            return (tileMap[y][x+1]==2 || tileMap[y][x+1]==6 || tileMap[y][x+1]==4);  //pecher a gauche
         }
     }
 
@@ -62,6 +61,7 @@ public class Sea implements KeyListener {
                     int rndTime = rnd.nextInt(2000); //entre 8 et 15s avant d'avoir un poisson
 
                     Timer timer = new Timer(rndTime, event ->{  //on attend rndTime et on enleve la cinematique
+                        getfish();
                         showfishingimage = false;
                         gameView.repaint();
                         player.setIsAllowedToMove(true);      //le joueur peut bouger une fois la cinematique terminée
@@ -76,6 +76,19 @@ public class Sea implements KeyListener {
             gameView.repaint();
         }
     }
+    public void getfish(){
+        Random rnd = new Random();
+
+        switch(rnd.nextInt(1)){
+            default: 
+                Image picture = new ImageIcon("Imports/fish/bar_commun.png").getImage();
+                Item common_bar = new Item("Bar-commun",3, "Fish", 50, picture);
+                player.addItemToInventory(common_bar);
+                System.out.println("FISHFISHFISHFISHFISH");
+            break;
+        }
+    }
+
 
     @Override
     public void keyReleased(KeyEvent e) {
