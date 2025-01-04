@@ -15,7 +15,7 @@ public class InventoryDisplay implements KeyListener {
 
     private static final Image INVENTAIRE = new ImageIcon("Imports/Inventory/Inventaire.png").getImage();
     private static final Image Piece = new ImageIcon("Imports/Inventory/Piece.png").getImage();
-    public static int nbrPieces;
+    private int nbrPieces;
     private GameView gameView;
     private List<Item> inventory;
     private Player player;

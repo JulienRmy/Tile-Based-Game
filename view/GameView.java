@@ -3,10 +3,7 @@ package view;
 import javax.swing.*;
 
 import controller.Game;
-import model.Cat;
-import model.Movement;
-import model.Player;
-import model.Sea;
+import model.*;
 
 import java.awt.*;
 
@@ -22,6 +19,7 @@ public class GameView extends JPanel {
     private Player player;
     private Movement movement;
     private InventoryDisplay inventoryDisplay;  
+    private Merch merch;
     private Sea sea;
 
     // Images des tuiles
@@ -55,6 +53,7 @@ public class GameView extends JPanel {
         this.movement = new Movement(this, player);
 
         this.inventoryDisplay = new InventoryDisplay(this, player);
+        this.merch = new Merch(this, game, player);
         this.sea = new Sea(this, game,player);
     }
 
@@ -111,15 +110,20 @@ public class GameView extends JPanel {
         if (inventoryDisplay.isInventoryVisible) {
             inventoryDisplay.generateInventory(g, getWidth(), getHeight());
         }
+        if(merch.merchNear()){
+            if (merch.getIsMerchVisible()){
+                merch.openmerch(g,getWidth(), getHeight());
+            }
+        }else{
+            merch.setIsMerchVisible(false);
+        }
 
         //ecran en train de pecher
         if(sea.isShowFishingImage()){
             Image fishingImage = sea.getFishingImage();
-            if (fishingImage != null) {
                 int x = (getWidth() - 30*tileWidth) /2;
                 int y = (getHeight() - 24*tileHeight) /2 ;
                 g.drawImage(fishingImage, x, y,30*tileWidth,24*tileHeight,null);
-            }
         }
    
         g.drawImage(Cat.catImage, 0, 0, Cat.imageWidth*tileWidth, Cat.imageHeight*tileHeight, null);
