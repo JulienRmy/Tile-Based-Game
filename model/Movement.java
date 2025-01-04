@@ -23,7 +23,7 @@ public class Movement implements KeyListener {
     @Override
     public void keyPressed(KeyEvent e) {
         // Déplacement du joueur en fonction de la touche pressée
-        if(player.isAllowedToMove()){
+        if(player.getIsAllowedToMove()){
             switch (e.getKeyCode()) {
                 case KeyEvent.VK_UP:
                     if (player.canMoveUp(Game.tileIsFree)) {

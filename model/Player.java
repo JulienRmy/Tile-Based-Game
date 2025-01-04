@@ -95,7 +95,7 @@ public class Player {
         return posX + 1 < tileIsFree[0].length && tileIsFree[posY][posX + 1];
     }    
 
-    public boolean isAllowedToMove(){
+    public boolean getIsAllowedToMove(){
         return isallowedtomove;
     }
 
