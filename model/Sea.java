@@ -20,7 +20,8 @@ public class Sea implements KeyListener {
     private GameView gameView;
     private Image fishingImage= new ImageIcon("fishing.png").getImage();
 
-    private boolean showfishingimage =false;
+    private boolean isFishing = false;  //en train de pecher
+    private boolean showfishingimage =false;    //cinematique non visible par default
 
     public Sea(GameView gameView, Game game, Player player){
         this.tileMap = game.getTileMap();
@@ -53,22 +54,7 @@ public class Sea implements KeyListener {
                     
                     break;
                 case KeyEvent.VK_F:  //pecher action longue
-                    showfishingimage = true;
-                    gameView.repaint();
-                    player.setIsAllowedToMove(false);
-
-                    Random rnd = new Random();
-                    int rndTime = rnd.nextInt(2000); //entre 8 et 15s avant d'avoir un poisson
-
-                    Timer timer = new Timer(rndTime, event ->{  //on attend rndTime et on enleve la cinematique
-                        getfish();
-                        showfishingimage = false;
-                        gameView.repaint();
-                        player.setIsAllowedToMove(true);      //le joueur peut bouger une fois la cinematique terminée
-
-                    });
-                    timer.setRepeats(false);
-                    timer.start();
+                        fishing();
                     break;
             }
 
@@ -76,14 +62,57 @@ public class Sea implements KeyListener {
             gameView.repaint();
         }
     }
+
+    public void fishing(){
+        if(!isFishing){  //si le joueur ne peche pas deja
+
+            isFishing=true;
+            showfishingimage = true;
+            gameView.repaint();
+            player.setIsAllowedToMove(false);
+
+            Random rnd = new Random();
+            int rndTime = rnd.nextInt(6000,10000); //entre 7 et 12s avant d'avoir un poisson
+
+            Timer timer = new Timer(rndTime, event ->{  //on attend rndTime et on enleve la cinematique
+                getfish();
+                showfishingimage = false;
+                gameView.repaint();
+                player.setIsAllowedToMove(true);      //le joueur peut bouger une fois la cinematique terminée
+                isFishing=false;
+
+            });
+            timer.setRepeats(false);
+            timer.start();
+        }
+    }
+
     public void getfish(){
         Random rnd = new Random();
 
-        switch(rnd.nextInt(1)){
-            default: 
-                Image picture = new ImageIcon("Imports/fish/bar_commun.png").getImage();
-                Item common_bar = new Item("Bar-commun",3, "Fish", 50, picture);
-                player.addItemToInventory(common_bar);
+        switch(rnd.nextInt(4)){
+            case 0: 
+                Image bar = new ImageIcon("Imports/fish/bar_commun.png").getImage();    //créer l'image du poisson
+                Item common_bar = new Item("Bar-commun",3, "Fish", 20, bar);    //créer le poisson
+                player.addItemToInventory(common_bar);      //ajout dans l'inventaire 
+                System.out.println("FISHFISHFISHFISHFISH");
+            break;
+            case 1: 
+                Image sal = new ImageIcon("Imports/fish/saumon.png").getImage();   
+                Item salmon = new Item("Saumon",5, "Fish", 20, sal);   
+                player.addItemToInventory(salmon);     
+                System.out.println("FISHFISHFISHFISHFISH");
+            break;
+            case 2: 
+                Image puf = new ImageIcon("Imports/fish/puffer.png").getImage();   
+                Item puffer = new Item("Poisson-globe",10, "Fish", 20, puf);   
+                player.addItemToInventory(puffer);     
+                System.out.println("FISHFISHFISHFISHFISH");
+            break;
+            case 3: 
+                Image sch = new ImageIcon("Imports/fish/crevette.png").getImage();   
+                Item schrimp = new Item("Crevette",1, "Fish", 20, sch);   
+                player.addItemToInventory(schrimp);     
                 System.out.println("FISHFISHFISHFISHFISH");
             break;
         }

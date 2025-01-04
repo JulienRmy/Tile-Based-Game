@@ -18,11 +18,13 @@ public class InventoryDisplay implements KeyListener {
     public static int nbrPieces;
     private GameView gameView;
     private List<Item> inventory;
+    private Player player;
 
     public boolean isInventoryVisible = false;
 
     public InventoryDisplay(GameView gameView, Player player) {
         this.gameView = gameView;
+        this.player = player;
 
         gameView.addKeyListener(this);
         gameView.setFocusable(true);
@@ -36,6 +38,7 @@ public class InventoryDisplay implements KeyListener {
         // Dessiner l'inventaire (image principale)
         g.drawImage(INVENTAIRE, width / 8, height / 8, width * 3 / 4, height * 3 / 4, null);
 
+
         int x = (int) Math.round(width / 8.0 + width * 3.0 / 4.0 / 13.0);
         int y = (int) Math.round(height / 8.0 + height * 3.0 / 4.0 / 8.0 / 2.0);
         int tileWidth = (int) Math.round(width * 3.0 / 4.0 / 13.0);
@@ -44,11 +47,11 @@ public class InventoryDisplay implements KeyListener {
         int decalageY = (int) Math.round(height * 3.0 * 1.5 / 4.0 / 8.0);
 
         // Dessiner les tuiles de l'inventaire (emplacements vides)
-        int count = inventory.size();
-        int current = 0;
-        for (int i = 0; i < 5 && current < count; i++) {
-            for (int j = 0; j < 6 && current < count; j++) {
-                Item currentItem = inventory.get(current);
+        int count = inventory.size();       //objets de l'inventaires
+        int current = 0;                    //pointeur
+        for (int i = 0; i < 5 && current < count; i++) {        //colonnes
+            for (int j = 0; j < 6 && current < count; j++) {    //lignes
+                Item currentItem = inventory.get(current);          //recupère les objets un par un
                 g.drawImage(currentItem.getPicture(), x + decalageX * j, y + decalageY * i, tileWidth, tileHeight, null);
                 current++;
             }
