@@ -3,6 +3,7 @@ package controller;
 import javax.swing.*;
 
 import model.Cat;
+import model.Item;
 import model.Map;
 import model.Player;
 import model.Save;
@@ -48,7 +49,10 @@ public class Game {
 
         // Création du joueur
         player = new Player(3, 3);
-
+        Item poisson =  new Item("bar_commun", 4, null, 3, new ImageIcon("Imports/fish/bar_commun.png").getImage());
+        
+        player.addItemToInventory(poisson);
+        player.addItemToInventory(poisson);
         // Création du chatShop
         cat =new Cat("Albert", new Point(0,0),"Gold");
 
