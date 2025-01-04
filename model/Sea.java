@@ -7,6 +7,7 @@ import java.awt.Image;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.sql.Time;
+import java.util.Random;
 
 import javax.swing.ImageIcon;
 import javax.swing.Timer;
@@ -34,13 +35,14 @@ public class Sea implements KeyListener {
         int y=player.getPosY();
         int x=player.getPosX();
 
-        if(tileMap[x][y+1]==9 || tileMap[x][y+1]==3 || tileMap[x][y+1]==4){
+        if(tileMap[x+1][y]==9 /*|| tileMap[x][y+1]==3 || tileMap[x][y+1]==4*/){  //pecher en bas
             return true;
         }
-        else if (x - 1 >= tileMap.length || y + 1 >= tileMap[0].length){
+        else if (x - 1 <0|| y + 1 >= tileMap[0].length){  //attention aux bordures gauche ou droite
             return false;
         }else{
-            return (tileMap[x-1][y]==2 || tileMap[x][y+1]==2);
+            //return (tileMap[x-1][y]==2 || tileMap[x][y+1]==2);
+            return false;
         }
     }
 
@@ -56,10 +58,13 @@ public class Sea implements KeyListener {
                     gameView.repaint();
                     player.setIsAllowedToMove(false);
 
-                    Timer timer = new Timer(8000, event ->{
+                    Random rnd = new Random();
+                    int rndTime = rnd.nextInt(2000); //entre 8 et 15s avant d'avoir un poisson
+
+                    Timer timer = new Timer(rndTime, event ->{  //on attend rndTime et on enleve la cinematique
                         showfishingimage = false;
                         gameView.repaint();
-                        player.setIsAllowedToMove(true);
+                        player.setIsAllowedToMove(true);      //le joueur peut bouger une fois la cinematique terminée
 
                     });
                     timer.setRepeats(false);
