@@ -10,21 +10,22 @@ import javax.swing.JPanel;
 
 import controller.Game;
 import view.GameView;
+import view.InventoryDisplay;
 
 public class Merch extends JPanel implements KeyListener{
     private GameView gameView;
     private Player player;
     private int nbrPieces;
+    private InventoryDisplay inventoryDisplay;
     private boolean isMerchVisible = false;
-    private Game game;
     private static final Image MERCH = new ImageIcon("Imports/Inventory/Shop.png").getImage();
 
     
-    public Merch(GameView gameView,Game game, Player player){
+    public Merch(GameView gameView,InventoryDisplay inventoryDisplay, Player player){
         this.gameView = gameView;
         this.player = player;
         this.nbrPieces = player.getMoney();
-        this.game=game;
+        this.inventoryDisplay= inventoryDisplay;
 
         gameView.addKeyListener(this);
         gameView.setFocusable(true);
@@ -62,7 +63,8 @@ public class Merch extends JPanel implements KeyListener{
     }
 
     public void openmerch(Graphics g, int width, int height){
-        g.drawImage(MERCH, width / 8, height / 8, width * 3 / 4, height * 3 / 4, null);
+        g.drawImage(MERCH, width / 4, 40, width * 1 / 2, height * 1 / 2, null);
+        inventoryDisplay.generateInventory(g, width/3, height/2 + 80, width/3, height/3);
         
     }
 }

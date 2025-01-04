@@ -34,17 +34,17 @@ public class InventoryDisplay implements KeyListener {
         inventory = player.getInventory();
     }
 
-    public void generateInventory(Graphics g, int width, int height) {
+    public void generateInventory(Graphics g, int posx, int posy, int width, int height) {
         // Dessiner l'inventaire (image principale)
-        g.drawImage(INVENTAIRE, width / 8, height / 8, width * 3 / 4, height * 3 / 4, null);
+        g.drawImage(INVENTAIRE, posx, posy, width, height, null);
 
 
-        int x = (int) Math.round(width / 8.0 + width * 3.0 / 4.0 / 13.0);
-        int y = (int) Math.round(height / 8.0 + height * 3.0 / 4.0 / 8.0 / 2.0);
-        int tileWidth = (int) Math.round(width * 3.0 / 4.0 / 13.0);
-        int tileHeight = (int) Math.round(height * 3.0 / 4.0 / 8.0);
-        int decalageX = (int) Math.round(width * 3.0 * 2.0 / 4.0 / 13.0);
-        int decalageY = (int) Math.round(height * 3.0 * 1.5 / 4.0 / 8.0);
+        int x = (int) Math.round(posx + width / 13.0);
+        int y = (int) Math.round(posy+ height/16);
+        int tileWidth = (int) Math.round(width / 13.0);
+        int tileHeight = (int) Math.round(height / 8.0);
+        int decalageX = (int) Math.round(width * 2.0 / 13.0);
+        int decalageY = (int) Math.round(height * 1.5 / 8.0);
 
         // Dessiner les tuiles de l'inventaire (emplacements vides)
         int count = inventory.size();       //objets de l'inventaires

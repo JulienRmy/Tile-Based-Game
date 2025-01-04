@@ -53,7 +53,7 @@ public class GameView extends JPanel {
         this.movement = new Movement(this, player);
 
         this.inventoryDisplay = new InventoryDisplay(this, player);
-        this.merch = new Merch(this, game, player);
+        this.merch = new Merch(this, inventoryDisplay, player);
         this.sea = new Sea(this, game,player);
     }
 
@@ -108,7 +108,7 @@ public class GameView extends JPanel {
 
         // Afficher l'inventaire si nécessaire
         if (inventoryDisplay.isInventoryVisible) {
-            inventoryDisplay.generateInventory(g, getWidth(), getHeight());
+            inventoryDisplay.generateInventory(g, getWidth()/8 , getHeight()/8 , getWidth()*3/4, getHeight()*3/4);
         }
         if(merch.merchNear()){
             if (merch.getIsMerchVisible()){
@@ -126,7 +126,7 @@ public class GameView extends JPanel {
                 g.drawImage(fishingImage, x, y,30*tileWidth,24*tileHeight,null);
         }
    
-        g.drawImage(Cat.catImage, 0, 0, Cat.imageWidth*tileWidth, Cat.imageHeight*tileHeight, null);
+        g.drawImage(Cat.catImage, 4*tileWidth, 0, Cat.imageWidth*tileWidth, Cat.imageHeight*tileHeight, null);
 
     }
 }
