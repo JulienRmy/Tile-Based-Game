@@ -47,7 +47,7 @@ public class Game {
         Save.saveMapInteract("Saves/MapSaveInteract.txt", tileIsFree ,STAGE_HEIGHT , STAGE_WIDTH);
 
         // Création du joueur
-        player = new Player(5, 5);
+        player = new Player(3, 3);
 
         // Création du chatShop
         cat =new Cat("Albert", new Point(0,0),"Gold");

@@ -23,31 +23,33 @@ public class Movement implements KeyListener {
     @Override
     public void keyPressed(KeyEvent e) {
         // Déplacement du joueur en fonction de la touche pressée
-        switch (e.getKeyCode()) {
-            case KeyEvent.VK_UP:
-                if (player.canMoveUp(Game.tileIsFree)) {
-                    player.moveUp();
-                }
-                break;
-            case KeyEvent.VK_LEFT:
-                if (player.canMoveLeft(Game.tileIsFree)) {
-                    player.moveLeft();
-                }
-                break;
-            case KeyEvent.VK_RIGHT:
-                if (player.canMoveRight(Game.tileIsFree)) {
-                    player.moveRight();
-                }
-                break;
-            case KeyEvent.VK_DOWN:
-                if (player.canMoveDown(Game.tileIsFree)) {
-                    player.moveDown();
-                }
-                break;
-        }
+        if(player.isAllowedToMove()){
+            switch (e.getKeyCode()) {
+                case KeyEvent.VK_UP:
+                    if (player.canMoveUp(Game.tileIsFree)) {
+                        player.moveUp();
+                    }
+                    break;
+                case KeyEvent.VK_LEFT:
+                    if (player.canMoveLeft(Game.tileIsFree)) {
+                        player.moveLeft();
+                    }
+                    break;
+                case KeyEvent.VK_RIGHT:
+                    if (player.canMoveRight(Game.tileIsFree)) {
+                        player.moveRight();
+                    }
+                    break;
+                case KeyEvent.VK_DOWN:
+                    if (player.canMoveDown(Game.tileIsFree)) {
+                        player.moveDown();
+                    }
+                    break;
+            }
 
-        // Rafraîchir l'affichage après chaque déplacement
-        gameView.repaint();
+            // Rafraîchir l'affichage après chaque déplacement
+            gameView.repaint();
+        }
     }
 
     @Override
