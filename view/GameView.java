@@ -109,7 +109,7 @@ public class GameView extends JPanel {
 
         // Afficher l'inventaire si nécessaire
         if (inventoryDisplay.isInventoryVisible) {
-            InventoryDisplay.generateInventory(g, getWidth(), getHeight());
+            inventoryDisplay.generateInventory(g, getWidth(), getHeight());
         }
 
         //ecran en train de pecher
