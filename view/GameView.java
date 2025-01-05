@@ -18,6 +18,7 @@ public class GameView extends JPanel {
     private Player player;
     private Movement movement;
     private InventoryDisplay inventoryDisplay;
+    private MerchDisplay merchDisplay;
     private Merch merch;
     private Sea sea;
 
@@ -52,6 +53,7 @@ public class GameView extends JPanel {
         this.movement = game.getMovement();
 
         this.inventoryDisplay = game.getInventoryDisplay();
+        this.merchDisplay = game.getMerchDisplay();
         this.merch = game.getMerch();
         this.sea = game.getSea();
     }
@@ -171,12 +173,14 @@ public class GameView extends JPanel {
                 inventoryDisplay.drawSelectedImage(this, g);
             }
         }
+
+        
     }
 
     public void openmerch(Graphics g, int width, int height) {
         // Dessiner l'image du marché
-        g.drawImage(merch.getImage(), width / 4, 40, width * 1 / 2, height * 1 / 2, null);
-    
+        merchDisplay.generateShop(g, width, height);
+        merchDisplay.setIsMeerchVisible(true);
         
     
         // Afficher le mini-inventaire si ce n'est pas déjà visible

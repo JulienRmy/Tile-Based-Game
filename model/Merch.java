@@ -15,7 +15,6 @@ public class Merch{
     private int nbrPieces;
     private InventoryDisplay inventoryDisplay;
     private boolean isMerchVisible = false;
-    private static final Image MERCH = new ImageIcon("Imports/Inventory/Shop.png").getImage();
 
     
     public Merch( Player player){
@@ -26,9 +25,7 @@ public class Merch{
     public boolean getIsMerchVisible() {
         return isMerchVisible;
     }
-    public Image getImage(){
-        return MERCH;
-    }
+ 
     public void setIsMerchVisible(boolean b){
         isMerchVisible=b;
     }

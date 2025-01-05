@@ -10,6 +10,7 @@ import java.awt.event.MouseEvent;
 import controller.Game;
 import view.GameView;
 import view.InventoryDisplay;
+import view.MerchDisplay;
 import view.Select;
 
 public class PlayerInput extends MouseInputAdapter implements KeyListener {
@@ -21,6 +22,7 @@ public class PlayerInput extends MouseInputAdapter implements KeyListener {
     private Sea sea;
     private Merch merch;
     private InventoryDisplay inventoryDisplay;
+    private MerchDisplay merchDisplay;
     private Select select;
 
     public PlayerInput(GameView gameView, Game game, Player player,Select select) {
@@ -29,6 +31,7 @@ public class PlayerInput extends MouseInputAdapter implements KeyListener {
         this.sea = game.getSea();
         this.merch = game.getMerch();
         this.inventoryDisplay = game.getInventoryDisplay();
+        this.merchDisplay = game.getMerchDisplay();
         this.select =select;
 
         gameView.addKeyListener(this);
@@ -94,6 +97,8 @@ public class PlayerInput extends MouseInputAdapter implements KeyListener {
         if (inventoryDisplay.getIsInventoryVisible() ||inventoryDisplay.getIsSmallInventoryVisible()) {
             select.selectInventory(e, gameView);
             System.out.println(inventoryDisplay.getIsSmallInventoryVisible());
-        }else System.out.println(inventoryDisplay.getIsSmallInventoryVisible());
+        }if (merchDisplay.getIsMeerchVisible()) {
+            select.selectMerch(e, gameView);
+        }
     }
 }
