@@ -5,6 +5,7 @@ import javax.swing.*;
 import model.*;
 import view.GameView;
 import view.InventoryDisplay;
+import view.MerchDisplay;
 
 import java.awt.DisplayMode;
 import java.awt.Point;
@@ -28,6 +29,7 @@ public class Game {
     private Sea sea;
     private Wormhole wormhole;
     private Merch merch;
+    private MerchDisplay merchDisplay;
     private InventoryDisplay inventoryDisplay;
     private Movement movement;
     private PlayerInput playerInput;
@@ -81,15 +83,20 @@ public class Game {
 
         movement = new Movement(player);
 
+        merchDisplay = new MerchDisplay();
+
         merch = new Merch(player);
         
         inventoryDisplay = new InventoryDisplay(player, merch);
         // Création de la vue du jeu
         gameView = new GameView(this);  // Lier la vue à la logique du jeu
 
+
+        select = new Select(player, inventoryDisplay,merchDisplay);
+
         wormhole = new Wormhole(gameView, this, player);
 
-        select = new Select(player, inventoryDisplay);
+
         playerInput = new PlayerInput(gameView, this, player,select);
     }
 
@@ -143,7 +150,13 @@ public class Game {
         return playerInput;
     }
 
+
+    public MerchDisplay getMerchDisplay() {
+        return merchDisplay;
+
     public Wormhole getWormhole(){
         return wormhole;
+
     }
 }
+

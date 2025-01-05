@@ -6,14 +6,17 @@ import java.awt.event.MouseEvent;
 
 import model.Item;
 import model.Player;
-public class Select {
-    InventoryDisplay inventoryDisplay;
 
+public class Select {
+
+    private InventoryDisplay inventoryDisplay;
+    private MerchDisplay merchDisplay;
     private Player player;
 
-    public Select(Player player, InventoryDisplay inventoryDisplay) {
+    public Select(Player player, InventoryDisplay inventoryDisplay, MerchDisplay merchDisplay) {
         this.player = player;
         this.inventoryDisplay = inventoryDisplay;
+        this.merchDisplay = merchDisplay;
     }
 
     public void selectInventory(MouseEvent e, GameView gameView) {
@@ -40,6 +43,24 @@ public class Select {
                 }
                 current++;
             }
+        }
+    }
+
+    public void selectMerch(MouseEvent e, GameView gameView) {
+        int[] hitboxBuy = merchDisplay.getHitboxBuy();
+        int[] hitboxSell = merchDisplay.getHitboxSell();
+        int mouseX = e.getX();
+        int mouseY = e.getY();
+        if (mouseX >= hitboxBuy[0] && mouseX <= hitboxBuy[0] + hitboxBuy[2] &&
+                mouseY >= hitboxBuy[1] && mouseY <= hitboxBuy[1] + hitboxBuy[3]) {
+            inventoryDisplay.clearSelection();
+            gameView.repaint();
+            return;
+        } else if (mouseX >= hitboxSell[0] && mouseX <= hitboxSell[0] + hitboxSell[2] &&
+                mouseY >= hitboxSell[1] && mouseY <= hitboxSell[1] + hitboxSell[3]) {
+                inventoryDisplay.clearSelection();
+                gameView.repaint();
+                return;
         }
     }
 }
