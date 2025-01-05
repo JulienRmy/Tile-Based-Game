@@ -21,6 +21,7 @@ public class PlayerInput extends MouseInputAdapter implements KeyListener {
 
     private Sea sea;
     private Merch merch;
+    private Wormhole wormhole;
     private InventoryDisplay inventoryDisplay;
     private MerchDisplay merchDisplay;
     private Select select;
@@ -32,6 +33,7 @@ public class PlayerInput extends MouseInputAdapter implements KeyListener {
         this.merch = game.getMerch();
         this.inventoryDisplay = game.getInventoryDisplay();
         this.merchDisplay = game.getMerchDisplay();
+        this.wormhole = game.getWormhole();
         this.select =select;
 
         gameView.addKeyListener(this);
@@ -56,6 +58,10 @@ public class PlayerInput extends MouseInputAdapter implements KeyListener {
                     merch.setIsMerchVisible(!merch.getIsMerchVisible());
                     inventoryDisplay.setIsSmallInventoryVisible(!inventoryDisplay.getIsSmallInventoryVisible());
                     player.setIsAllowedToMove(!player.getIsAllowedToMove());
+                }
+                if(wormhole.canDig()){   //CREUSE
+                    wormhole.dig();
+                    gameView.repaint();
                 }
                 break;
 

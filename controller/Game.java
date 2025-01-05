@@ -25,9 +25,9 @@ public class Game {
 
 
     private Player player;
-    private Cat cat;
     private GameView gameView;
     private Sea sea;
+    private Wormhole wormhole;
     private Merch merch;
     private MerchDisplay merchDisplay;
     private InventoryDisplay inventoryDisplay;
@@ -49,6 +49,7 @@ public class Game {
             Map.generatePlage(tileMap, STAGE_HEIGHT, STAGE_WIDTH);
             Map.generateMer(tileMap, tileIsFree, STAGE_HEIGHT, STAGE_WIDTH);
             Map.generateRiver(tileMap, tileIsFree, STAGE_HEIGHT, STAGE_WIDTH);
+            Map.generateWormhole(tileMap, STAGE_HEIGHT, STAGE_WIDTH);
         } else {
             Save.loadMap("Saves/MapSave.txt", tileMap, STAGE_HEIGHT, STAGE_WIDTH);
             Save.loadMapInteract("Saves/MapSaveInteract.txt", tileIsFree, STAGE_HEIGHT, STAGE_WIDTH);
@@ -76,10 +77,9 @@ public class Game {
         player.addItemToInventory(poisson);
         player.addItemToInventory(poisson);
 
-        // Création du chatShop
-        cat =new Cat("Albert", new Point(0,0),"Gold");
-
         sea = new  Sea(this, player);
+
+        
 
         movement = new Movement(player);
 
@@ -91,7 +91,12 @@ public class Game {
         // Création de la vue du jeu
         gameView = new GameView(this);  // Lier la vue à la logique du jeu
 
+
         select = new Select(player, inventoryDisplay,merchDisplay);
+
+        wormhole = new Wormhole(gameView, this, player);
+
+
         playerInput = new PlayerInput(gameView, this, player,select);
     }
 
@@ -145,7 +150,13 @@ public class Game {
         return playerInput;
     }
 
+
     public MerchDisplay getMerchDisplay() {
         return merchDisplay;
+
+    public Wormhole getWormhole(){
+        return wormhole;
+
     }
 }
+
