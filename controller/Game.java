@@ -64,7 +64,7 @@ public class Game {
 
         movement = new Movement(player);
 
-        merch = new Merch(inventoryDisplay, player);
+        merch = new Merch(player);
         
         inventoryDisplay = new InventoryDisplay(player, merch);
         // Création de la vue du jeu

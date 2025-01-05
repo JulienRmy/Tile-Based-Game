@@ -13,8 +13,7 @@ import model.Player;
 
 import java.awt.event.*;
 
-
-public class InventoryDisplay extends MouseInputAdapter{
+public class InventoryDisplay extends MouseInputAdapter {
 
     private static final Image INVENTAIRE = new ImageIcon("Imports/Inventory/Inventaire.png").getImage();
     private static final Image Piece = new ImageIcon("Imports/Inventory/Piece.png").getImage();
@@ -24,6 +23,7 @@ public class InventoryDisplay extends MouseInputAdapter{
     private Merch merch;
 
     public boolean isInventoryVisible = false;
+    public boolean isSmallInventoryVisible = false;
 
     // Variables pour stocker l'image sélectionnée
     public Image selectedImage = null;
@@ -33,8 +33,7 @@ public class InventoryDisplay extends MouseInputAdapter{
     private int selectedItemWidth = 0;
     private int selectedItemHeight = 0;
 
-    public InventoryDisplay( Player player, Merch merch) {
-        this.gameView = gameView;
+    public InventoryDisplay(Player player, Merch merch) {
         this.player = player;
         this.merch = merch;
 
@@ -46,26 +45,27 @@ public class InventoryDisplay extends MouseInputAdapter{
         g.drawImage(INVENTAIRE, posx, posy, width, height, null);
 
         int x = (int) Math.round(posx + width / 13.0);
-        int y = (int) Math.round(posy+ height/16);
+        int y = (int) Math.round(posy + height / 16);
         int tileWidth = (int) Math.round(width / 13.0);
         int tileHeight = (int) Math.round(height / 8.0);
         int decalageX = (int) Math.round(width * 2.0 / 13.0);
         int decalageY = (int) Math.round(height * 1.5 / 8.0);
 
         // Dessiner les tuiles de l'inventaire (emplacements vides)
-        int count = inventory.size();       //objets de l'inventaires
-        int current = 0;                    //pointeur
-        for (int i = 0; i < 5 && current < count; i++) {        //colonnes
-            for (int j = 0; j < 6 && current < count; j++) {    //lignes
-                Item currentItem = inventory.get(current);          //recupère les objets un par un
-                g.drawImage(currentItem.getPicture(), x + decalageX * j, y + decalageY * i, tileWidth, tileHeight, null);
+        int count = inventory.size(); // objets de l'inventaires
+        int current = 0; // pointeur
+        for (int i = 0; i < 5 && current < count; i++) { // colonnes
+            for (int j = 0; j < 6 && current < count; j++) { // lignes
+                Item currentItem = inventory.get(current); // recupère les objets un par un
+                g.drawImage(currentItem.getPicture(), x + decalageX * j, y + decalageY * i, tileWidth, tileHeight,
+                        null);
                 current++;
             }
         }
 
         // Dessiner l'image de la pièce (monnaie)
-        int pieceX = 5;  
-        int pieceY = 5;  
+        int pieceX = 5;
+        int pieceY = 5;
         int pieceWidth = width / 18;
         int pieceHeight = height / 10;
 
@@ -73,7 +73,7 @@ public class InventoryDisplay extends MouseInputAdapter{
         Font pixelFont = null;
         try {
             pixelFont = Font.createFont(Font.TRUETYPE_FONT,
-                new File("Imports/Fonts/Pixelify_Sans/PixelifySans-VariableFont_wght.ttf"));
+                    new File("Imports/Fonts/Pixelify_Sans/PixelifySans-VariableFont_wght.ttf"));
             pixelFont = pixelFont.deriveFont(Font.PLAIN, height / 10); // Taille adaptée à l'écran
         } catch (FontFormatException | IOException e) {
             e.printStackTrace();
@@ -82,72 +82,68 @@ public class InventoryDisplay extends MouseInputAdapter{
 
         // Dessiner l'image de la pièce et la quantité
         g.drawImage(Piece, pieceX, pieceY, pieceWidth, pieceHeight, null);
-        g.setColor(Color.WHITE);  // Couleur du texte
-        g.setFont(pixelFont);  // Appliquer la police et la taille du texte
-        g.drawString("X" + nbrPieces, pieceX + pieceWidth + 5, pieceHeight);  // Afficher la quantité de pièces
+        g.setColor(Color.WHITE); // Couleur du texte
+        g.setFont(pixelFont); // Appliquer la police et la taille du texte
+        g.drawString("X" + nbrPieces, pieceX + pieceWidth + 5, pieceHeight); // Afficher la quantité de pièces
     }
 
-    
-    public void setIsInventoryVisible(boolean b){
+    public void setIsInventoryVisible(boolean b) {
         isInventoryVisible = b;
     }
 
-    public boolean getIsInventoryVisible(){
+    public boolean getIsInventoryVisible() {
         return isInventoryVisible;
-    
-    @Override
-    public void keyPressed(KeyEvent e) {
-        if (e.getKeyCode() == KeyEvent.VK_E) {
-            // Basculer l'état de l'inventaire
-            isInventoryVisible = !isInventoryVisible;
-            gameView.repaint(); // Redessiner la vue du jeu
+
+    }
+    public boolean getIsSmallInventoryVisible() {
+        return isSmallInventoryVisible;
+
+    }
+    public void setIsSmallInventoryVisible(boolean b){
+        isSmallInventoryVisible = b;
+    }
+
+    // Gestion des clics de souris
+    public void select(MouseEvent e, GameView gameView) {
+        int mouseX = e.getX();
+        int mouseY = e.getY();
+
+        // Position et dimensions de l'inventaire
+        int posx = (int) Math.round(gameView.getWidth() / 8.0);
+        int posy = (int) Math.round(gameView.getHeight() / 8.0);
+        int width = (int) Math.round(gameView.getWidth() * 3.0 / 4.0);
+        int height = (int) Math.round(gameView.getHeight() * 3.0 / 4.0);
+
+        // Vérifiez si la souris a cliqué sur un item
+        for (int i = 0; i < 5; i++) { // Colonnes
+            for (int j = 0; j < 6; j++) { // Lignes
+                int itemX = calculateItemX(j, posx, width);
+                int itemY = calculateItemY(i, posy, height);
+                int itemWidth = calculateTileWidth(width);
+                int itemHeight = calculateTileHeight(height);
+
+                if (mouseX >= itemX && mouseX <= itemX + itemWidth &&
+                        mouseY >= itemY && mouseY <= itemY + itemHeight) {
+
+                    // Récupération et sélection de l'item cliqué
+                    int itemIndex = i * 6 + j;
+                    if (itemIndex < inventory.size()) {
+                        Item clickedItem = inventory.get(itemIndex);
+                        selectedImage = clickedItem.getPicture();
+                        selectedItemName = clickedItem.getName();
+                        selectedItemX = itemX;
+                        selectedItemY = itemY;
+                        selectedItemWidth = itemWidth;
+                        selectedItemHeight = itemHeight;
+
+                        System.out.println("Item sélectionné : " + selectedItemName);
+                        gameView.repaint();
+                        return;
+                    }
+                }
+            }
         }
     }
-     // Gestion des clics de souris
-     @Override
-     public void mouseClicked(MouseEvent e) {
-        System.out.println("clic");
-         if (isInventoryVisible ) {
-             int mouseX = e.getX();
-             int mouseY = e.getY();
-     
-             // Position et dimensions de l'inventaire
-             int posx = (int) Math.round(gameView.getWidth() / 8.0);
-             int posy = (int) Math.round(gameView.getHeight() / 8.0);
-             int width = (int) Math.round(gameView.getWidth() * 3.0 / 4.0);
-             int height = (int) Math.round(gameView.getHeight() * 3.0 / 4.0);
-     
-             // Vérifiez si la souris a cliqué sur un item
-             for (int i = 0; i < 5; i++) { // Colonnes
-                 for (int j = 0; j < 6; j++) { // Lignes
-                     int itemX = calculateItemX(j, posx, width);
-                     int itemY = calculateItemY(i, posy, height);
-                     int itemWidth = calculateTileWidth(width);
-                     int itemHeight = calculateTileHeight(height);
-     
-                     if (mouseX >= itemX && mouseX <= itemX + itemWidth &&
-                         mouseY >= itemY && mouseY <= itemY + itemHeight) {
-     
-                         // Récupération et sélection de l'item cliqué
-                         int itemIndex = i * 6 + j;
-                         if (itemIndex < inventory.size()) {
-                             Item clickedItem = inventory.get(itemIndex);
-                             selectedImage = clickedItem.getPicture();
-                             selectedItemName = clickedItem.getName();
-                             selectedItemX = itemX;
-                             selectedItemY = itemY;
-                             selectedItemWidth = itemWidth;
-                             selectedItemHeight = itemHeight;
-     
-                             System.out.println("Item sélectionné : " + selectedItemName);
-                             gameView.repaint();
-                             return;
-                         }
-                     }
-                 }
-             }
-         }
-     }
 
     // Calcul des positions et tailles des items
     private int calculateItemX(int column, int posx, int width) {
@@ -170,38 +166,30 @@ public class InventoryDisplay extends MouseInputAdapter{
         return (int) Math.round(height / 8.0); // Hauteur d'une tuile
     }
 
-    @Override
-    public void keyReleased(KeyEvent e) {
-    }
-
-    @Override
-    public void keyTyped(KeyEvent e) {
-    }
-
     // Méthode pour dessiner le visuel de l'image cliquée
-    public void drawSelectedImage(Graphics g) {
+    public void drawSelectedImage(GameView gameView, Graphics g) {
         if (selectedImage != null) {
             // Dessiner un cadre autour de l'image sélectionnée
             g.setColor(Color.RED);
             g.drawRect(selectedItemX - 2, selectedItemY - 2, selectedItemWidth + 4, selectedItemHeight + 4);
 
             // Afficher l'image sélectionnée dans une zone dédiée
-            int previewX =  20;
+            int previewX = 20;
             int previewY = gameView.getHeight() - selectedItemHeight - 20;
             g.drawImage(selectedImage, previewX, previewY, selectedItemWidth, selectedItemHeight, null);
 
             // Afficher le nom de l'item
             Font pixelFont = null;
-        try {
-            pixelFont = Font.createFont(Font.TRUETYPE_FONT,
-                new File("Imports/Fonts/Pixelify_Sans/PixelifySans-VariableFont_wght.ttf"));
-            pixelFont = pixelFont.deriveFont(Font.PLAIN); // Taille adaptée à l'écran
-        } catch (FontFormatException | IOException e) {
-            e.printStackTrace();
-            pixelFont = new Font("Arial", Font.BOLD,  10); // Police par défaut si erreur
-        }
+            try {
+                pixelFont = Font.createFont(Font.TRUETYPE_FONT,
+                        new File("Imports/Fonts/Pixelify_Sans/PixelifySans-VariableFont_wght.ttf"));
+                pixelFont = pixelFont.deriveFont(Font.PLAIN); // Taille adaptée à l'écran
+            } catch (FontFormatException | IOException e) {
+                e.printStackTrace();
+                pixelFont = new Font("Arial", Font.BOLD, 10); // Police par défaut si erreur
+            }
             g.setColor(Color.WHITE);
-            g.drawString(selectedItemName, previewX + selectedItemWidth + 15, previewY+selectedItemHeight/2);
+            g.drawString(selectedItemName, previewX + selectedItemWidth + 15, previewY + selectedItemHeight / 2);
         }
     }
 }

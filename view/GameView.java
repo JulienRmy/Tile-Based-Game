@@ -107,12 +107,9 @@ public class GameView extends JPanel {
         g.drawImage(crab, playerX * tileWidth, playerY * tileHeight, tileWidth, tileHeight, this);
 
        
-        if(merch.isMerchNear()){
-            if (merch.getIsMerchVisible()){
-                merch.openmerch(g,getWidth(), getHeight());
-            }
-        }else{
-            merch.setIsMerchVisible(false);
+        
+        if (merch.getIsMerchVisible()){
+            openmerch(g,getWidth(), getHeight());
         }
 
         //ecran en train de pecher
@@ -134,6 +131,15 @@ public class GameView extends JPanel {
             if (inventoryDisplay.selectedImage!=null) {
                 inventoryDisplay.drawSelectedImage(this, g);
             }
+        }
+    }
+
+    public void openmerch(Graphics g, int width, int height) {
+        g.drawImage(merch.getImage(), width / 4, 40, width * 1 / 2, height * 1 / 2, null);
+        inventoryDisplay.setIsSmallInventoryVisible(!inventoryDisplay.getIsSmallInventoryVisible());
+        inventoryDisplay.generateInventory(g, width / 3, height / 2 + 80, width / 3, height / 3);
+        if (inventoryDisplay.selectedImage != null) {
+            inventoryDisplay.drawSelectedImage(this, g);
         }
     }
 }
