@@ -102,7 +102,7 @@ public class Map {
         int count=0;
         int nbrWormHole=3;
         while (count<nbrWormHole){
-            int rndX= rand.nextInt(6);
+            int rndX= rand.nextInt(0,9);
             int rndY=rand.nextInt(1,14);
             tileMap[rndY][rndX]= 21;
             count++;
