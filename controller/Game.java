@@ -77,7 +77,7 @@ public class Game {
 
         sea = new  Sea(this, player);
 
-        wormhole = new Wormhole(this, player);
+        
 
         movement = new Movement(player);
 
@@ -86,6 +86,8 @@ public class Game {
         inventoryDisplay = new InventoryDisplay(player, merch);
         // Création de la vue du jeu
         gameView = new GameView(this);  // Lier la vue à la logique du jeu
+
+        wormhole = new Wormhole(gameView, this, player);
 
         select = new Select(player, inventoryDisplay);
         playerInput = new PlayerInput(gameView, this, player,select);

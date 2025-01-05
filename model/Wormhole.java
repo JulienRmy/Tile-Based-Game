@@ -9,6 +9,7 @@ import javax.swing.ImageIcon;
 import javax.swing.Timer;
 
 import controller.Game;
+import view.GameView;
 
 public class Wormhole {
     private int[][] tileMap;
@@ -19,11 +20,13 @@ public class Wormhole {
     private int posy;
 
     private int counthole;
+    private GameView gameView;
 
-    public Wormhole(Game game, Player player){
+    public Wormhole(GameView gameview, Game game, Player player){
         this.tileMap = game.getTileMap();
         this.player= player;
         this.counthole=0;
+        this.gameView = gameview;
     }
 
     public boolean canDig(){
@@ -55,6 +58,7 @@ public class Wormhole {
             // reboucher le trou
             tileMap[hole.gety()][hole.getx()] = 21;
             activeHoles.remove(hole); // supprimer le trou de la liste
+            gameView.repaint();
         });
         timer.setRepeats(false);
         timer.start();
