@@ -26,7 +26,7 @@ public class Map {
             // nouvelles textures avec des test de partout
 
             // dans tout le code il ne serra pas necesaire de faire des test sur currentX
-            // car il ne pourra jamais etre inferieur a 0 ou superieur STAGE_WIDHT (Tant que
+            // car il ne pourra jamais etre inferieur a 0 ou superieur STAGE_WIDTH (Tant que
             // stage_height et stage widht reste inchangée)
             if (currentY == 14) {
                 tileMap[currentY][currentX] = 19;
@@ -82,6 +82,8 @@ public class Map {
             }
         }
     }
+    
+    
 
 
     //genere aléatoirement le sol 
@@ -93,6 +95,19 @@ public class Map {
                 tileMap[y][x] = rand.nextInt(5) == 0 ? 1 : 0;
             }
         }
+    }
+    
+    public static void generateWormhole(int[][] tileMap,int STAGE_HEIGHT, int STAGE_WIDTH){
+        Random rand = new Random();
+        int count=0;
+        int nbrWormHole=3;
+        while (count<nbrWormHole){
+            int rndX= rand.nextInt(6);
+            int rndY=rand.nextInt(1,14);
+            tileMap[rndY][rndX]= 21;
+            count++;
+        }
+
     }
 
     //genere aléatoirement la mer 
