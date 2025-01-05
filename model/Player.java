@@ -10,6 +10,16 @@ public class Player {
     private int money;
     private List<Item> inventory;
     private boolean isallowedtomove = true;
+
+    public Item getItemByName(String itemName) {
+        for (Item item : inventory) {
+            if (item.getName().equalsIgnoreCase(itemName)) {
+                return item;
+            }
+        }
+        return null;
+    }
+    
     
     public void setPosX(int posX) {
         this.posX = posX;

@@ -16,7 +16,7 @@ public class InventoryDisplay {
 
     private static final Image INVENTAIRE = new ImageIcon("Imports/Inventory/Inventaire.png").getImage();
     private static final Image Piece = new ImageIcon("Imports/Inventory/Piece.png").getImage();
-  
+
     private List<Item> inventory;
     private Player player;
     private Merch merch;
@@ -32,7 +32,6 @@ public class InventoryDisplay {
     private int selectedItemWidth = 0;
     private int selectedItemHeight = 0;
     private Item selectedItem;
-
 
     private int[][] hitbox = new int[30][4];
 
@@ -60,11 +59,26 @@ public class InventoryDisplay {
                 Item currentItem = inventory.get(current); // recupère les objets un par un
                 g.drawImage(currentItem.getPicture(), x + decalageX * j, y + decalageY * i, tileWidth, tileHeight,
                         null);
-                
+
+                Font pixelFont = null;
+                try {
+                    pixelFont = Font.createFont(Font.TRUETYPE_FONT,
+                            new File("Imports/Fonts/Pixelify_Sans/PixelifySans-VariableFont_wght.ttf"));
+                    pixelFont = pixelFont.deriveFont(Font.PLAIN, height / 30); // Taille adaptée à l'écran
+                } catch (FontFormatException | IOException e) {
+                    e.printStackTrace();
+                    pixelFont = new Font("Arial", Font.BOLD, height / 30); // Police par défaut si erreur
+                }
+                g.setColor(Color.WHITE);
+                g.setFont(pixelFont); // Appliquer la police et la taille du texte
+                g.drawString("X" + currentItem.getNumber(), x + decalageX * j + tileWidth * 11 / 8,
+                        y + decalageY * i + tileHeight / 5);
+
                 hitbox[current][0] = x + decalageX * j;
                 hitbox[current][1] = y + decalageY * i;
                 hitbox[current][2] = tileWidth - 1;
                 hitbox[current][3] = tileHeight - 1;
+
                 current++;
             }
         }
@@ -90,17 +104,17 @@ public class InventoryDisplay {
         g.drawImage(Piece, pieceX, pieceY, pieceWidth, pieceHeight, null);
         g.setColor(Color.WHITE); // Couleur du texte
         g.setFont(pixelFont); // Appliquer la police et la taille du texte
-        g.drawString("X" + player.getMoney(), pieceX + pieceWidth + 5, pieceHeight);    }
+        g.drawString("X" + player.getMoney(), pieceX + pieceWidth + 5, pieceHeight);
+    }
 
     // Gestion des clics de souris
-    
 
     // Méthode pour dessiner le visuel de l'image cliquée
     public void drawSelectedImage(GameView gameView, Graphics g) {
         if (selectedImage != null) {
             // Dessiner un cadre autour de l'image sélectionnée
             g.setColor(Color.RED);
-            g.drawRect(selectedItemX, selectedItemY, selectedItemWidth , selectedItemHeight );
+            g.drawRect(selectedItemX, selectedItemY, selectedItemWidth, selectedItemHeight);
 
             // Afficher l'image sélectionnée dans une zone dédiée
             int previewX = 20;
@@ -131,8 +145,6 @@ public class InventoryDisplay {
         this.selectedItemHeight = 0;
         this.selectedItem = null;
     }
-
-  
 
     public List<Item> getInventory() {
         return this.inventory;
