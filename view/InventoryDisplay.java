@@ -23,7 +23,7 @@ public class InventoryDisplay {
 
     public boolean isInventoryVisible = false;
     public boolean isSmallInventoryVisible = false;
-    public boolean isSmallInventoryVisible = false;
+
 
     // Variables pour stocker l'image sélectionnée
     public Image selectedImage = null;
@@ -93,22 +93,7 @@ public class InventoryDisplay {
         g.drawString("X" + nbrPieces, pieceX + pieceWidth + 5, pieceHeight); // Afficher la quantité de pièces
     }
 
-    public void setIsInventoryVisible(boolean b) {
-        isInventoryVisible = b;
-    }
-
-    public boolean getIsInventoryVisible() {
-        return isInventoryVisible;
-
-    }
-    public boolean getIsSmallInventoryVisible() {
-        return isSmallInventoryVisible;
-
-    }
-    public void setIsSmallInventoryVisible(boolean b){
-        isSmallInventoryVisible = b;
-    }
-
+    
     // Gestion des clics de souris
     public void select(MouseEvent e, GameView gameView) {
         int mouseX = e.getX();
