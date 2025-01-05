@@ -4,7 +4,6 @@ import java.awt.*;
 import java.io.File;
 import java.io.IOException;
 import javax.swing.*;
-import javax.swing.event.MouseInputAdapter;
 
 import java.util.List;
 import model.Item;
@@ -13,7 +12,7 @@ import model.Player;
 
 import java.awt.event.*;
 
-public class InventoryDisplay extends MouseInputAdapter {
+public class InventoryDisplay {
 
     private static final Image INVENTAIRE = new ImageIcon("Imports/Inventory/Inventaire.png").getImage();
     private static final Image Piece = new ImageIcon("Imports/Inventory/Piece.png").getImage();
@@ -24,6 +23,7 @@ public class InventoryDisplay extends MouseInputAdapter {
 
     public boolean isInventoryVisible = false;
     public boolean isSmallInventoryVisible = false;
+    public boolean isSmallInventoryVisible = false;
 
     // Variables pour stocker l'image sélectionnée
     public Image selectedImage = null;
@@ -32,6 +32,13 @@ public class InventoryDisplay extends MouseInputAdapter {
     private int selectedItemY = 0;
     private int selectedItemWidth = 0;
     private int selectedItemHeight = 0;
+
+    private int x;
+    private int y;
+    private int tileWidth;
+    private int tileHeight;
+    private int decalageX;
+    private int decalageY;
 
     public InventoryDisplay(Player player, Merch merch) {
         this.player = player;
@@ -43,13 +50,12 @@ public class InventoryDisplay extends MouseInputAdapter {
 
     public void generateInventory(Graphics g, int posx, int posy, int width, int height) {
         g.drawImage(INVENTAIRE, posx, posy, width, height, null);
-
-        int x = (int) Math.round(posx + width / 13.0);
-        int y = (int) Math.round(posy + height / 16);
-        int tileWidth = (int) Math.round(width / 13.0);
-        int tileHeight = (int) Math.round(height / 8.0);
-        int decalageX = (int) Math.round(width * 2.0 / 13.0);
-        int decalageY = (int) Math.round(height * 1.5 / 8.0);
+        x = (int) (posx + width / 13.0);
+        y = (int) (posy + height / 16);
+        tileWidth = (int) (width / 13.0);
+        tileHeight = (int) (height / 8.0);
+        decalageX = (int) (width * 2.0 / 13.0);
+        decalageY = (int) (height * 1.5 / 8.0);
 
         // Dessiner les tuiles de l'inventaire (emplacements vides)
         int count = inventory.size(); // objets de l'inventaires
@@ -171,7 +177,7 @@ public class InventoryDisplay extends MouseInputAdapter {
         if (selectedImage != null) {
             // Dessiner un cadre autour de l'image sélectionnée
             g.setColor(Color.RED);
-            g.drawRect(selectedItemX - 2, selectedItemY - 2, selectedItemWidth + 4, selectedItemHeight + 4);
+            g.drawRect(selectedItemX, selectedItemY, selectedItemWidth - 1, selectedItemHeight - 1);
 
             // Afficher l'image sélectionnée dans une zone dédiée
             int previewX = 20;
@@ -191,5 +197,111 @@ public class InventoryDisplay extends MouseInputAdapter {
             g.setColor(Color.WHITE);
             g.drawString(selectedItemName, previewX + selectedItemWidth + 15, previewY + selectedItemHeight / 2);
         }
+    }
+
+    public int getNbrPieces() {
+        return this.nbrPieces;
+    }
+
+    public void setNbrPieces(int nbrPieces) {
+        this.nbrPieces = nbrPieces;
+    }
+
+   
+
+    public List<Item> getInventory() {
+        return this.inventory;
+    }
+
+    public void setInventory(List<Item> inventory) {
+        this.inventory = inventory;
+    }
+
+    public Player getPlayer() {
+        return this.player;
+    }
+
+    public void setPlayer(Player player) {
+        this.player = player;
+    }
+
+    public Merch getMerch() {
+        return this.merch;
+    }
+
+    public void setMerch(Merch merch) {
+        this.merch = merch;
+    }
+
+    public boolean isIsInventoryVisible() {
+        return this.isInventoryVisible;
+    }
+
+    public boolean getIsInventoryVisible() {
+        return this.isInventoryVisible;
+    }
+
+    public void setIsInventoryVisible(boolean isInventoryVisible) {
+        this.isInventoryVisible = isInventoryVisible;
+    }
+
+    public boolean isIsSmallInventoryVisible() {
+        return this.isSmallInventoryVisible;
+    }
+
+    public boolean getIsSmallInventoryVisible() {
+        return this.isSmallInventoryVisible;
+    }
+
+    public void setIsSmallInventoryVisible(boolean isSmallInventoryVisible) {
+        this.isSmallInventoryVisible = isSmallInventoryVisible;
+    }
+
+    public Image getSelectedImage() {
+        return this.selectedImage;
+    }
+
+    public void setSelectedImage(Image selectedImage) {
+        this.selectedImage = selectedImage;
+    }
+
+    public String getSelectedItemName() {
+        return this.selectedItemName;
+    }
+
+    public void setSelectedItemName(String selectedItemName) {
+        this.selectedItemName = selectedItemName;
+    }
+
+    public int getSelectedItemX() {
+        return this.selectedItemX;
+    }
+
+    public void setSelectedItemX(int selectedItemX) {
+        this.selectedItemX = selectedItemX;
+    }
+
+    public int getSelectedItemY() {
+        return this.selectedItemY;
+    }
+
+    public void setSelectedItemY(int selectedItemY) {
+        this.selectedItemY = selectedItemY;
+    }
+
+    public int getSelectedItemWidth() {
+        return this.selectedItemWidth;
+    }
+
+    public void setSelectedItemWidth(int selectedItemWidth) {
+        this.selectedItemWidth = selectedItemWidth;
+    }
+
+    public int getSelectedItemHeight() {
+        return this.selectedItemHeight;
+    }
+
+    public void setSelectedItemHeight(int selectedItemHeight) {
+        this.selectedItemHeight = selectedItemHeight;
     }
 }

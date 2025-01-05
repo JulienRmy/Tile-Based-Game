@@ -23,7 +23,7 @@ public class Merch{
         this.nbrPieces = player.getMoney();
     }
 
-    public boolean getIsMerchVisible(){
+    public boolean getIsMerchVisible() {
         return isMerchVisible;
     }
     public Image getImage(){
@@ -36,7 +36,8 @@ public class Merch{
         int x =player.getPosX();
         int y = player.getPosY();
 
-        return (y==1 && (x==4 || x==5));  //si le joueur est devant le marché
+        return (y == 1 && (x == 4 || x == 5)); // si le joueur est devant le marché
     }
+
 
 }

@@ -54,6 +54,19 @@ public class Game {
         player = new Player(3, 3);
 
         Item poisson =  new Item("bar_commun", 4, null, 3, new ImageIcon("Imports/fish/bar_commun.png").getImage());
+        
+        player.addItemToInventory(poisson);
+        player.addItemToInventory(poisson);
+        player.addItemToInventory(poisson);
+        player.addItemToInventory(poisson);
+        player.addItemToInventory(poisson);
+        player.addItemToInventory(poisson);
+        player.addItemToInventory(poisson);
+        player.addItemToInventory(poisson);
+        player.addItemToInventory(poisson);
+        player.addItemToInventory(poisson);
+        player.addItemToInventory(poisson);
+        player.addItemToInventory(poisson);
         player.addItemToInventory(poisson);
         player.addItemToInventory(poisson);
 
