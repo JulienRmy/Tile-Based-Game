@@ -60,11 +60,12 @@ public class InventoryDisplay {
                 Item currentItem = inventory.get(current); // recupère les objets un par un
                 g.drawImage(currentItem.getPicture(), x + decalageX * j, y + decalageY * i, tileWidth, tileHeight,
                         null);
-                current++;
+                
                 hitbox[current][0] = x + decalageX * j;
                 hitbox[current][1] = y + decalageY * i;
                 hitbox[current][2] = tileWidth - 1;
                 hitbox[current][3] = tileHeight - 1;
+                current++;
             }
         }
 
