@@ -174,9 +174,20 @@ public class GameView extends JPanel {
     }
 
     public void openmerch(Graphics g, int width, int height) {
+        // Dessiner l'image du marché
         g.drawImage(merch.getImage(), width / 4, 40, width * 1 / 2, height * 1 / 2, null);
-        inventoryDisplay.setIsSmallInventoryVisible(!inventoryDisplay.getIsSmallInventoryVisible());
+    
+        
+    
+        // Afficher le mini-inventaire si ce n'est pas déjà visible
+        if (!inventoryDisplay.getIsSmallInventoryVisible()) {
+            inventoryDisplay.setIsSmallInventoryVisible(true);
+        }
+    
+        // Générer l'inventaire
         inventoryDisplay.generateInventory(g, width / 3, height / 2 + 80, width / 3, height / 3);
+    
+        // Dessiner l'élément sélectionné si applicable
         if (inventoryDisplay.selectedImage != null) {
             inventoryDisplay.drawSelectedImage(this, g);
         }
