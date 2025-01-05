@@ -148,6 +148,8 @@ public class GameView extends JPanel {
         Image crab = new ImageIcon("Imports/Entity/crab.png").getImage();
         g.drawImage(crab, playerX * tileWidth, playerY * tileHeight, tileWidth, tileHeight, this);
 
+        g.drawImage(Cat.catImage, 4 * tileWidth, 0, Cat.imageWidth * tileWidth, Cat.imageHeight * tileHeight, null);
+
         // ecran en train de pecher
         if (sea.isShowFishingImage()) {
             Image fishingImage = sea.getFishingImage();
@@ -156,7 +158,6 @@ public class GameView extends JPanel {
             g.drawImage(fishingImage, x, y, 30 * tileWidth, 24 * tileHeight, null);
         }
 
-        g.drawImage(Cat.catImage, 4 * tileWidth, 0, Cat.imageWidth * tileWidth, Cat.imageHeight * tileHeight, null);
 
         if (merch.getIsMerchVisible()) {
             player.setIsAllowedToMove(false);
