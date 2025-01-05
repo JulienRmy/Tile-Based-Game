@@ -100,7 +100,7 @@ public class Sea {
             case 2: 
                 Image puf = new ImageIcon("Imports/fish/puffer.png").getImage();   
                 Item puffer = new Item("Poisson-globe",10, "Fish", 20,1,  puf);        
-                Item existingPuffer = player.getItemByName("Saumon");
+                Item existingPuffer = player.getItemByName("puffer");
             
                 if (existingPuffer != null) {
                     // Augmente l'argument number de l'item en question si il est deja dans l'inventaire
@@ -113,7 +113,7 @@ public class Sea {
             case 3: 
                 Image sch = new ImageIcon("Imports/fish/crevette.png").getImage();   
                 Item schrimp = new Item("Crevette",1, "Fish", 20,1,  sch);   
-                Item existingSchrimp = player.getItemByName("Saumon");
+                Item existingSchrimp = player.getItemByName("Crevette");
             
                 if (existingSchrimp != null) {
                     // Augmente l'argument number de l'item en question si il est deja dans l'inventaire

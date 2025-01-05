@@ -53,6 +53,7 @@ public class Select {
 
             int[] hitboxBuy = merchDisplay.getHitboxBuy();
             int[] hitboxSell = merchDisplay.getHitboxSell();
+            int[] hitboxSells = merchDisplay.getHitboxSells();
             int mouseX = e.getX();
             int mouseY = e.getY();
             if (mouseX >= hitboxBuy[0] && mouseX <= hitboxBuy[0] + hitboxBuy[2] &&
@@ -62,14 +63,23 @@ public class Select {
                 return;
             } else if (mouseX >= hitboxSell[0] && mouseX <= hitboxSell[0] + hitboxSell[2] &&
                     mouseY >= hitboxSell[1] && mouseY <= hitboxSell[1] + hitboxSell[3]) {
-                       
+
                 System.out.println(inventoryDisplay.getSelectedItem().getPrice());
                 player.increaseMoney(inventoryDisplay.getSelectedItem().getPrice());
-                if (inventoryDisplay.getSelectedItem().getNumber()>1) {
-                    inventoryDisplay.getSelectedItem().setNumber(inventoryDisplay.getSelectedItem().getNumber()-1);
-                }else{
+                if (inventoryDisplay.getSelectedItem().getNumber() > 1) {
+                    inventoryDisplay.getSelectedItem().setNumber(inventoryDisplay.getSelectedItem().getNumber() - 1);
+                } else {
                     player.removeItemFromInventory(inventoryDisplay.getSelectedItem());
-                }      
+                }
+                inventoryDisplay.clearSelection();
+                gameView.repaint();
+                return;
+            } else if (mouseX >= hitboxSells[0] && mouseX <= hitboxSells[0] + hitboxSells[2] &&
+                    mouseY >= hitboxSells[1] && mouseY <= hitboxSells[1] + hitboxSells[3]) {
+
+                System.out.println(inventoryDisplay.getSelectedItem().getPrice());
+                player.increaseMoney(inventoryDisplay.getSelectedItem().getPrice() * inventoryDisplay.getSelectedItem().getNumber());
+                player.removeItemFromInventory(inventoryDisplay.getSelectedItem());
                 inventoryDisplay.clearSelection();
                 gameView.repaint();
                 return;
