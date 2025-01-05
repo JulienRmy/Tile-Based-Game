@@ -8,16 +8,19 @@ public class Item {
     private String type;  
     private int rarity;   
     private Image picture;
+    private int number; 
 
     // Constructeur
-    public Item(String name, int price, String type, int rarity, Image picture) {
+    public Item(String name, int price, String type, int rarity,int number, Image picture) {
         this.name = name;
         this.price = price;
         this.type = type;
         this.rarity = rarity;
         this.picture=picture;
+        this.number=number;
     }
 
+    
     // Getter pour le nom de l'item
     public String getName() {
         return name;
@@ -60,6 +63,15 @@ public class Item {
     // Setter pour la rareté de l'item
     public void setRarity(int rarity) {
         this.rarity = rarity;
+    }
+
+    public int getNumber() {
+        return number;
+    }
+
+    
+    public void setNumber(int number) {
+        this.number = number;
     }
 
 }

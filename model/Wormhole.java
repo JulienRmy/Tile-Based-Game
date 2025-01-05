@@ -50,8 +50,17 @@ public class Wormhole {
         activeHoles.add(hole);
 
         Image wor = new ImageIcon("Imports/Bait/worm.png").getImage();
-        Item worm = new Item("vers-de-terre", 1, "Bait", 0, wor);
-        player.addItemToInventory(worm);
+        Item worm = new Item("vers-de-terre", 1, "Bait", 0,1,  wor);
+        Item existingItem = player.getItemByName("vers-de-terre");
+            
+        if (existingItem != null) {
+            // Augmente l'argument number de l'item en question si il est deja dans l'inventaire
+            existingItem.setNumber(existingItem.getNumber() + 1);
+        } else {
+            // Ajouter le nouvel item à l'inventaire
+            player.addItemToInventory(worm);
+        }
+        
 
 
         Timer timer = new Timer(10000, event ->{
