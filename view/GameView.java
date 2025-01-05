@@ -44,6 +44,8 @@ public class GameView extends JPanel {
     private Image riverPlageUpToRight = new ImageIcon("Imports/tiles/riverPlageUpToRight.png").getImage();
     private Image RiverStraightPlageTerre = new ImageIcon("Imports/tiles/RiverStraightPlageTerre.png").getImage();
     private Image RiverEnd = new ImageIcon("Imports/tiles/RiverEnd.png").getImage();
+    private Image Wormhole = new ImageIcon("Imports/tiles/worm.png").getImage();
+    private Image Nowormhole = new ImageIcon("Imports/tiles/noworm.png").getImage();
 
     public GameView(Game game) {
         this.tileMap = game.getTileMap();
@@ -134,6 +136,12 @@ public class GameView extends JPanel {
                     case 20:
                         tileImage = RiverEnd;
                         break;
+                    case 21:
+                        tileImage = Wormhole;
+                        break;
+                    case 22:
+                        tileImage = Nowormhole;
+                        break;
                     default:
                         tileImage = VoidTile;
                 }
@@ -148,7 +156,8 @@ public class GameView extends JPanel {
         Image crab = new ImageIcon("Imports/Entity/crab.png").getImage();
         g.drawImage(crab, playerX * tileWidth, playerY * tileHeight, tileWidth, tileHeight, this);
 
-        g.drawImage(Cat.catImage, 4 * tileWidth, 0, Cat.imageWidth * tileWidth, Cat.imageHeight * tileHeight, null);
+        Image cat = new ImageIcon("Imports/Entity/cat.png").getImage(); 
+        g.drawImage(cat, 4 * tileWidth, 0, 2 * tileWidth, tileHeight, null);
 
         // ecran en train de pecher
         if (sea.isShowFishingImage()) {
