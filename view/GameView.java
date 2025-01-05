@@ -49,11 +49,11 @@ public class GameView extends JPanel {
         this.tileMap = game.getTileMap();
         this.tileIsFree = game.getTileIsFree();
         this.player = game.getPlayer();
-        this.movement = new Movement(this, player);
+        this.movement = game.getMovement();
 
-        this.inventoryDisplay = new InventoryDisplay(this, player, merch);
-        this.merch = new Merch(this, inventoryDisplay, player);
-        this.sea = new Sea(this, game, player);
+        this.inventoryDisplay = game.getInventoryDisplay();
+        this.merch = game.getMerch();
+        this.sea = game.getSea();
     }
 
     @Override
@@ -153,9 +153,10 @@ public class GameView extends JPanel {
         // ecran en train de pecher
         if (sea.isShowFishingImage()) {
             Image fishingImage = sea.getFishingImage();
-            int x = (getWidth() - 30 * tileWidth) / 2;
-            int y = (getHeight() - 24 * tileHeight) / 2;
-            g.drawImage(fishingImage, x, y, 30 * tileWidth, 24 * tileHeight, null);
+                int x = (getWidth() - 30*tileWidth) /2;
+                int y = (getHeight() - 24*tileHeight) /2 ;
+                g.drawImage(fishingImage, x, y,30*tileWidth,24*tileHeight,null);
+                repaint();
         }
 
 
@@ -165,22 +166,19 @@ public class GameView extends JPanel {
         }
 
         if (inventoryDisplay.isInventoryVisible) {
-            player.setIsAllowedToMove(false);
-            inventoryDisplay.generateInventory(g, getWidth() / 8, getHeight() / 8, getWidth() * 3 / 4,
-                    getHeight() * 3 / 4);
-            if (inventoryDisplay.selectedImage != null) {
-                inventoryDisplay.drawSelectedImage(g);
+            inventoryDisplay.generateInventory(g, getWidth()/8 , getHeight()/8 , getWidth()*3/4, getHeight()*3/4);
+            if (inventoryDisplay.selectedImage!=null) {
+                inventoryDisplay.drawSelectedImage(this, g);
             }
-        } 
-
+        }
     }
 
     public void openmerch(Graphics g, int width, int height) {
-        g.drawImage(Merch.MERCH, width / 4, 40, width * 1 / 2, height * 1 / 2, null);
+        g.drawImage(merch.getImage(), width / 4, 40, width * 1 / 2, height * 1 / 2, null);
         inventoryDisplay.setIsSmallInventoryVisible(!inventoryDisplay.getIsSmallInventoryVisible());
         inventoryDisplay.generateInventory(g, width / 3, height / 2 + 80, width / 3, height / 3);
         if (inventoryDisplay.selectedImage != null) {
-            inventoryDisplay.drawSelectedImage(g);
+            inventoryDisplay.drawSelectedImage(this, g);
         }
     }
 }

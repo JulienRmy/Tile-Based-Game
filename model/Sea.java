@@ -13,23 +13,18 @@ import javax.swing.ImageIcon;
 import javax.swing.Timer;
 
 
-public class Sea implements KeyListener {
+public class Sea {
 
     private int[][] tileMap;
     private Player player;
-    private GameView gameView;
     private Image fishingImage= new ImageIcon("fishing.png").getImage();
 
     private boolean isFishing = false;  //en train de pecher
     private boolean showfishingimage =false;    //cinematique non visible par default
 
-    public Sea(GameView gameView, Game game, Player player){
+    public Sea( Game game, Player player){
         this.tileMap = game.getTileMap();
         this.player= player;
-        this.gameView = gameView;
-        gameView.addKeyListener(this);
-        gameView.setFocusable(true);
-        gameView.requestFocusInWindow();
     }
 
     public boolean canFish(){
@@ -46,29 +41,11 @@ public class Sea implements KeyListener {
         }
     }
 
-    @Override
-    public void keyPressed(KeyEvent e) {
-        if(canFish()){
-            switch (e.getKeyCode()) {
-                case KeyEvent.VK_B:  //bait fish (attirer les possions pour action instantanée)
-                    
-                    break;
-                case KeyEvent.VK_F:  //pecher action longue
-                        fishing();
-                    break;
-            }
-
-            // Rafraîchir l'affichage après l'action
-            gameView.repaint();
-        }
-    }
-
     public void fishing(){
         if(!isFishing){  //si le joueur ne peche pas deja
 
             isFishing=true;
             showfishingimage = true;
-            gameView.repaint();
             player.setIsAllowedToMove(false);
 
             Random rnd = new Random();
@@ -77,7 +54,6 @@ public class Sea implements KeyListener {
             Timer timer = new Timer(rndTime, event ->{  //on attend rndTime et on enleve la cinematique
                 getfish();
                 showfishingimage = false;
-                gameView.repaint();
                 player.setIsAllowedToMove(true);      //le joueur peut bouger une fois la cinematique terminée
                 isFishing=false;
 
@@ -116,15 +92,6 @@ public class Sea implements KeyListener {
                 System.out.println("FISHFISHFISHFISHFISH");
             break;
         }
-    }
-
-
-    @Override
-    public void keyReleased(KeyEvent e) {
-    }
-
-    @Override
-    public void keyTyped(KeyEvent e) {
     }
 
     public boolean isShowFishingImage() {

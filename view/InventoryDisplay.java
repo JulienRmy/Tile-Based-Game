@@ -1,14 +1,9 @@
 package view;
 
 import java.awt.*;
-import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
 import java.io.File;
 import java.io.IOException;
 import javax.swing.*;
-import javax.swing.event.MouseInputAdapter;
-
-import java.awt.event.MouseEvent;
 
 import java.util.List;
 import model.Item;
@@ -17,17 +12,17 @@ import model.Player;
 
 import java.awt.event.*;
 
-public class InventoryDisplay extends MouseInputAdapter implements KeyListener {
+public class InventoryDisplay {
 
     private static final Image INVENTAIRE = new ImageIcon("Imports/Inventory/Inventaire.png").getImage();
     private static final Image Piece = new ImageIcon("Imports/Inventory/Piece.png").getImage();
     private int nbrPieces;
-    private GameView gameView;
     private List<Item> inventory;
     private Player player;
     private Merch merch;
 
     public boolean isInventoryVisible = false;
+    public boolean isSmallInventoryVisible = false;
     public boolean isSmallInventoryVisible = false;
 
     // Variables pour stocker l'image sélectionnée
@@ -45,15 +40,9 @@ public class InventoryDisplay extends MouseInputAdapter implements KeyListener {
     private int decalageX;
     private int decalageY;
 
-    public InventoryDisplay(GameView gameView, Player player, Merch merch) {
-        this.gameView = gameView;
+    public InventoryDisplay(Player player, Merch merch) {
         this.player = player;
         this.merch = merch;
-
-        gameView.addKeyListener(this);
-        gameView.setFocusable(true);
-        gameView.addMouseListener(this);
-        gameView.requestFocusInWindow();
 
         nbrPieces = player.getMoney();
         inventory = player.getInventory();
@@ -104,82 +93,87 @@ public class InventoryDisplay extends MouseInputAdapter implements KeyListener {
         g.drawString("X" + nbrPieces, pieceX + pieceWidth + 5, pieceHeight); // Afficher la quantité de pièces
     }
 
-    @Override
-    public void keyPressed(KeyEvent e) {
-        if (e.getKeyCode() == KeyEvent.VK_E) {
-            // Basculer l'état de l'inventaire
-            isInventoryVisible = !isInventoryVisible;
-            player.setIsAllowedToMove(!player.getIsAllowedToMove());
-            gameView.repaint(); // Redessiner la vue du jeu
-        }
+    public void setIsInventoryVisible(boolean b) {
+        isInventoryVisible = b;
+    }
+
+    public boolean getIsInventoryVisible() {
+        return isInventoryVisible;
+
+    }
+    public boolean getIsSmallInventoryVisible() {
+        return isSmallInventoryVisible;
+
+    }
+    public void setIsSmallInventoryVisible(boolean b){
+        isSmallInventoryVisible = b;
     }
 
     // Gestion des clics de souris
-    @Override
-    public void mouseClicked(MouseEvent e) {
-        System.out.println("Test");
-        if (isInventoryVisible || isSmallInventoryVisible) {
-            int mouseX = e.getX();
-            int mouseY = e.getY();
+    public void select(MouseEvent e, GameView gameView) {
+        int mouseX = e.getX();
+        int mouseY = e.getY();
 
-            // Déterminez les dimensions selon l'état
-            int posx = isSmallInventoryVisible ? gameView.getWidth() / 3 : (int) (gameView.getWidth() / 8.0);
-            int posy = isSmallInventoryVisible ? gameView.getHeight() / 2 + 80 : (int) (gameView.getHeight() / 8.0);
-            int width = isSmallInventoryVisible ? gameView.getWidth() / 3 : (int) (gameView.getWidth() * 3.0 / 4.0);
-            int height = isSmallInventoryVisible ? gameView.getHeight() / 3 : (int) (gameView.getHeight() * 3.0 / 4.0);
+        // Position et dimensions de l'inventaire
+        int posx = (int) Math.round(gameView.getWidth() / 8.0);
+        int posy = (int) Math.round(gameView.getHeight() / 8.0);
+        int width = (int) Math.round(gameView.getWidth() * 3.0 / 4.0);
+        int height = (int) Math.round(gameView.getHeight() * 3.0 / 4.0);
 
-            x = (int) (posx + width / 13.0);
-            y = (int) (posy + height / 16);
-            tileWidth = (int) (width / 13.0);
-            tileHeight = (int) (height / 8.0);
-            decalageX = (int) (width * 2 / 13.0);
-            decalageY = (int) (height * 1.5 / 8.0);
+        // Vérifiez si la souris a cliqué sur un item
+        for (int i = 0; i < 5; i++) { // Colonnes
+            for (int j = 0; j < 6; j++) { // Lignes
+                int itemX = calculateItemX(j, posx, width);
+                int itemY = calculateItemY(i, posy, height);
+                int itemWidth = calculateTileWidth(width);
+                int itemHeight = calculateTileHeight(height);
 
-            int count = inventory.size(); // Nombre total d'objets dans l'inventaire
-            int current = 0; // Index du pointeur
-            int i = 0, j = 0;
+                if (mouseX >= itemX && mouseX <= itemX + itemWidth &&
+                        mouseY >= itemY && mouseY <= itemY + itemHeight) {
 
-            while (current < count) {
-                int itemX = x + decalageX * j;
-                int itemY = y + decalageY * i;
+                    // Récupération et sélection de l'item cliqué
+                    int itemIndex = i * 6 + j;
+                    if (itemIndex < inventory.size()) {
+                        Item clickedItem = inventory.get(itemIndex);
+                        selectedImage = clickedItem.getPicture();
+                        selectedItemName = clickedItem.getName();
+                        selectedItemX = itemX;
+                        selectedItemY = itemY;
+                        selectedItemWidth = itemWidth;
+                        selectedItemHeight = itemHeight;
 
-                System.out.println(mouseX + " " + mouseY + "  " + itemX + " " + itemY);
-
-                if (mouseX >= itemX && mouseX <= itemX + tileWidth &&
-                        mouseY >= itemY && mouseY <= itemY + tileHeight) {
-                    Item clickedItem = inventory.get(current);
-                    selectedImage = clickedItem.getPicture();
-                    selectedItemName = clickedItem.getName();
-                    selectedItemX = itemX;
-                    selectedItemY = itemY;
-                    selectedItemWidth = tileWidth;
-                    selectedItemHeight = tileHeight;
-
-                    System.out.println("Item sélectionné : " + selectedItemName);
-                    gameView.repaint();
-                    return;
-                }
-
-                current++;
-                j++;
-                if (j == 6) { // Passer à la ligne suivante après 6 colonnes
-                    j = 0;
-                    i++;
+                        System.out.println("Item sélectionné : " + selectedItemName);
+                        gameView.repaint();
+                        return;
+                    }
                 }
             }
         }
     }
 
-    @Override
-    public void keyReleased(KeyEvent e) {
+    // Calcul des positions et tailles des items
+    private int calculateItemX(int column, int posx, int width) {
+        int x = (int) Math.round(posx + width / 13.0); // Position de départ (bord gauche de l'inventaire)
+        int decalageX = (int) Math.round(width * 2.0 / 13.0); // Espacement entre les colonnes
+        return x + decalageX * column; // Position en fonction de la colonne
     }
 
-    @Override
-    public void keyTyped(KeyEvent e) {
+    private int calculateItemY(int row, int posy, int height) {
+        int y = (int) Math.round(posy + height / 16.0); // Position de départ (bord haut de l'inventaire)
+        int decalageY = (int) Math.round(height * 1.5 / 8.0); // Espacement entre les lignes
+        return y + decalageY * row; // Position en fonction de la ligne
+    }
+
+    private int calculateTileWidth(int width) {
+        return (int) Math.round(width / 13.0); // Largeur d'une tuile
+    }
+
+    private int calculateTileHeight(int height) {
+        return (int) Math.round(height / 8.0); // Hauteur d'une tuile
     }
 
     // Méthode pour dessiner le visuel de l'image cliquée
-    public void drawSelectedImage(Graphics g) {
+    public void drawSelectedImage(GameView gameView, Graphics g) {
         if (selectedImage != null) {
             // Dessiner un cadre autour de l'image sélectionnée
             g.setColor(Color.RED);
@@ -213,13 +207,7 @@ public class InventoryDisplay extends MouseInputAdapter implements KeyListener {
         this.nbrPieces = nbrPieces;
     }
 
-    public GameView getGameView() {
-        return this.gameView;
-    }
-
-    public void setGameView(GameView gameView) {
-        this.gameView = gameView;
-    }
+   
 
     public List<Item> getInventory() {
         return this.inventory;

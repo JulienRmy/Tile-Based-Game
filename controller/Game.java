@@ -2,13 +2,11 @@ package controller;
 
 import javax.swing.*;
 
-import model.Cat;
-import model.Item;
-import model.Map;
-import model.Player;
-import model.Save;
+import model.*;
 import view.GameView;
+import view.InventoryDisplay;
 
+import java.awt.DisplayMode;
 import java.awt.Point;
 import java.io.File;
 import java.util.Arrays;
@@ -24,6 +22,11 @@ public class Game {
     private Player player;
     private Cat cat;
     private GameView gameView;
+    private Sea sea;
+    private Merch merch;
+    private InventoryDisplay inventoryDisplay;
+    private Movement movement;
+    private PlayerInput playerInput;
 
     public Game() {
         // Initialisation de la carte et des autres éléments
@@ -49,6 +52,7 @@ public class Game {
 
         // Création du joueur
         player = new Player(3, 3);
+
         Item poisson =  new Item("bar_commun", 4, null, 3, new ImageIcon("Imports/fish/bar_commun.png").getImage());
         
         player.addItemToInventory(poisson);
@@ -65,11 +69,21 @@ public class Game {
         player.addItemToInventory(poisson);
         player.addItemToInventory(poisson);
         player.addItemToInventory(poisson);
+
         // Création du chatShop
         cat =new Cat("Albert", new Point(0,0),"Gold");
 
+        sea = new  Sea(this, player);
+
+        movement = new Movement(player);
+
+        merch = new Merch(player);
+        
+        inventoryDisplay = new InventoryDisplay(player, merch);
         // Création de la vue du jeu
         gameView = new GameView(this);  // Lier la vue à la logique du jeu
+
+        playerInput = new PlayerInput(gameView, this, player);
     }
 
     public void startGame() {
@@ -100,5 +114,25 @@ public class Game {
 
     public Player getPlayer() {
         return player;
+    }
+    
+    public Movement getMovement(){
+        return movement;
+    }
+
+    public Sea getSea(){
+        return sea;
+    }
+
+    public InventoryDisplay getInventoryDisplay(){
+        return inventoryDisplay;
+    }
+
+    public Merch getMerch(){
+        return merch;
+    }
+
+    public PlayerInput getPlayerInput(){
+        return playerInput;
     }
 }
