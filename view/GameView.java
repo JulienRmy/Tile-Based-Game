@@ -50,11 +50,11 @@ public class GameView extends JPanel {
         this.tileMap = game.getTileMap();
         this.tileIsFree = game.getTileIsFree();
         this.player = game.getPlayer();
-        this.movement = new Movement(this, player);
+        this.movement = game.getMovement();
 
-        this.inventoryDisplay = new InventoryDisplay(this, player);
-        this.merch = new Merch(this, inventoryDisplay, player);
-        this.sea = new Sea(this, game,player);
+        this.inventoryDisplay = game.getInventoryDisplay();
+        this.merch = game.getMerch();
+        this.sea = game.getSea();
     }
 
     @Override
@@ -110,7 +110,7 @@ public class GameView extends JPanel {
         if (inventoryDisplay.isInventoryVisible) {
             inventoryDisplay.generateInventory(g, getWidth()/8 , getHeight()/8 , getWidth()*3/4, getHeight()*3/4);
         }
-        if(merch.merchNear()){
+        if(merch.isMerchNear()){
             if (merch.getIsMerchVisible()){
                 merch.openmerch(g,getWidth(), getHeight());
             }
@@ -124,6 +124,7 @@ public class GameView extends JPanel {
                 int x = (getWidth() - 30*tileWidth) /2;
                 int y = (getHeight() - 24*tileHeight) /2 ;
                 g.drawImage(fishingImage, x, y,30*tileWidth,24*tileHeight,null);
+                repaint();
         }
    
         g.drawImage(Cat.catImage, 4*tileWidth, 0, Cat.imageWidth*tileWidth, Cat.imageHeight*tileHeight, null);

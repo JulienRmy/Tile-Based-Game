@@ -2,12 +2,11 @@ package controller;
 
 import javax.swing.*;
 
-import model.Cat;
-import model.Map;
-import model.Player;
-import model.Save;
+import model.*;
 import view.GameView;
+import view.InventoryDisplay;
 
+import java.awt.DisplayMode;
 import java.awt.Point;
 import java.io.File;
 import java.util.Arrays;
@@ -23,6 +22,11 @@ public class Game {
     private Player player;
     private Cat cat;
     private GameView gameView;
+    private Sea sea;
+    private Merch merch;
+    private InventoryDisplay inventoryDisplay;
+    private Movement movement;
+    private PlayerInput playerInput;
 
     public Game() {
         // Initialisation de la carte et des autres éléments
@@ -52,8 +56,18 @@ public class Game {
         // Création du chatShop
         cat =new Cat("Albert", new Point(0,0),"Gold");
 
+        sea = new  Sea(this, player);
+
+        movement = new Movement(player);
+
+        inventoryDisplay = new InventoryDisplay(player);
+
+        merch = new Merch(inventoryDisplay, player);
+
         // Création de la vue du jeu
         gameView = new GameView(this);  // Lier la vue à la logique du jeu
+
+        playerInput = new PlayerInput(gameView, this, player);
     }
 
     public void startGame() {
@@ -84,5 +98,25 @@ public class Game {
 
     public Player getPlayer() {
         return player;
+    }
+    
+    public Movement getMovement(){
+        return movement;
+    }
+
+    public Sea getSea(){
+        return sea;
+    }
+
+    public InventoryDisplay getInventoryDisplay(){
+        return inventoryDisplay;
+    }
+
+    public Merch getMerch(){
+        return merch;
+    }
+
+    public PlayerInput getPlayerInput(){
+        return playerInput;
     }
 }

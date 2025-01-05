@@ -1,8 +1,6 @@
 package view;
 
 import java.awt.*;
-import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
 import java.io.File;
 import java.io.IOException;
 import javax.swing.*;
@@ -11,24 +9,18 @@ import model.Item;
 
 import model.Player;
 
-public class InventoryDisplay implements KeyListener {
+public class InventoryDisplay{
 
     private static final Image INVENTAIRE = new ImageIcon("Imports/Inventory/Inventaire.png").getImage();
     private static final Image Piece = new ImageIcon("Imports/Inventory/Piece.png").getImage();
     private int nbrPieces;
-    private GameView gameView;
     private List<Item> inventory;
     private Player player;
 
     public boolean isInventoryVisible = false;
 
-    public InventoryDisplay(GameView gameView, Player player) {
-        this.gameView = gameView;
+    public InventoryDisplay(Player player) {
         this.player = player;
-
-        gameView.addKeyListener(this);
-        gameView.setFocusable(true);
-        gameView.requestFocusInWindow();
 
         nbrPieces = player.getMoney();
         inventory = player.getInventory();
@@ -81,20 +73,11 @@ public class InventoryDisplay implements KeyListener {
         g.drawString("X" + nbrPieces, pieceX + pieceWidth + 5, pieceHeight);  // Afficher la quantité de pièces
     }
 
-    @Override
-    public void keyPressed(KeyEvent e) {
-        if (e.getKeyCode() == KeyEvent.VK_E) {
-            // Basculer l'état de l'inventaire
-            isInventoryVisible = !isInventoryVisible;
-            gameView.repaint(); // Redessiner la vue du jeu
-        }
+    public void setIsInventoryVisible(boolean b){
+        isInventoryVisible = b;
     }
 
-    @Override
-    public void keyReleased(KeyEvent e) {
-    }
-
-    @Override
-    public void keyTyped(KeyEvent e) {
+    public boolean getIsInventoryVisible(){
+        return isInventoryVisible;
     }
 }
