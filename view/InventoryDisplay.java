@@ -16,7 +16,7 @@ public class InventoryDisplay {
 
     private static final Image INVENTAIRE = new ImageIcon("Imports/Inventory/Inventaire.png").getImage();
     private static final Image Piece = new ImageIcon("Imports/Inventory/Piece.png").getImage();
-    private int nbrPieces;
+  
     private List<Item> inventory;
     private Player player;
     private Merch merch;
@@ -31,6 +31,7 @@ public class InventoryDisplay {
     private int selectedItemY = 0;
     private int selectedItemWidth = 0;
     private int selectedItemHeight = 0;
+    private Item selectedItem;
 
 
     private int[][] hitbox = new int[30][4];
@@ -39,7 +40,6 @@ public class InventoryDisplay {
         this.player = player;
         this.merch = merch;
 
-        nbrPieces = player.getMoney();
         inventory = player.getInventory();
     }
 
@@ -89,8 +89,7 @@ public class InventoryDisplay {
         g.drawImage(Piece, pieceX, pieceY, pieceWidth, pieceHeight, null);
         g.setColor(Color.WHITE); // Couleur du texte
         g.setFont(pixelFont); // Appliquer la police et la taille du texte
-        g.drawString("X" + nbrPieces, pieceX + pieceWidth + 5, pieceHeight); // Afficher la quantité de pièces
-    }
+        g.drawString("X" + player.getMoney(), pieceX + pieceWidth + 5, pieceHeight);    }
 
     // Gestion des clics de souris
     
@@ -129,15 +128,10 @@ public class InventoryDisplay {
         this.selectedItemY = 0;
         this.selectedItemWidth = 0;
         this.selectedItemHeight = 0;
+        this.selectedItem = null;
     }
 
-    public int getNbrPieces() {
-        return this.nbrPieces;
-    }
-
-    public void setNbrPieces(int nbrPieces) {
-        this.nbrPieces = nbrPieces;
-    }
+  
 
     public List<Item> getInventory() {
         return this.inventory;
@@ -241,5 +235,13 @@ public class InventoryDisplay {
 
     public void setHitBox(int[][] hitbox) {
         this.hitbox = hitbox;
+    }
+
+    public Item getSelectedItem() {
+        return this.selectedItem;
+    }
+
+    public void setSelectedItem(Item selectedItem) {
+        this.selectedItem = selectedItem;
     }
 }

@@ -31,11 +31,13 @@ public class Select {
                 if (mouseX >= hitbox[current][0] && mouseX <= hitbox[current][0] + hitbox[current][2] &&
                         mouseY >= hitbox[current][1] && mouseY <= hitbox[current][1] + hitbox[current][3]) {
                     Item clickedItem = player.getInventory().get(current);
+                    inventoryDisplay.setSelectedItem(clickedItem);
                     inventoryDisplay.setSelectedImage(clickedItem.getPicture());
                     inventoryDisplay.setSelectedItemName(clickedItem.getName());
                     inventoryDisplay.setSelectedItemX(hitbox[current][0]);
                     inventoryDisplay.setSelectedItemY(hitbox[current][1]);
                     inventoryDisplay.setSelectedItemWidth(hitbox[current][2]);
+                    inventoryDisplay.setSelectedItemHeight(hitbox[current][3]);
                     inventoryDisplay.setSelectedItemHeight(hitbox[current][3]);
 
                     gameView.repaint();
@@ -47,20 +49,28 @@ public class Select {
     }
 
     public void selectMerch(MouseEvent e, GameView gameView) {
-        int[] hitboxBuy = merchDisplay.getHitboxBuy();
-        int[] hitboxSell = merchDisplay.getHitboxSell();
-        int mouseX = e.getX();
-        int mouseY = e.getY();
-        if (mouseX >= hitboxBuy[0] && mouseX <= hitboxBuy[0] + hitboxBuy[2] &&
-                mouseY >= hitboxBuy[1] && mouseY <= hitboxBuy[1] + hitboxBuy[3]) {
-            inventoryDisplay.clearSelection();
-            gameView.repaint();
-            return;
-        } else if (mouseX >= hitboxSell[0] && mouseX <= hitboxSell[0] + hitboxSell[2] &&
-                mouseY >= hitboxSell[1] && mouseY <= hitboxSell[1] + hitboxSell[3]) {
+        if (inventoryDisplay.getSelectedItem() != null) {
+
+            int[] hitboxBuy = merchDisplay.getHitboxBuy();
+            int[] hitboxSell = merchDisplay.getHitboxSell();
+            int mouseX = e.getX();
+            int mouseY = e.getY();
+            if (mouseX >= hitboxBuy[0] && mouseX <= hitboxBuy[0] + hitboxBuy[2] &&
+                    mouseY >= hitboxBuy[1] && mouseY <= hitboxBuy[1] + hitboxBuy[3]) {
                 inventoryDisplay.clearSelection();
                 gameView.repaint();
                 return;
+            } else if (mouseX >= hitboxSell[0] && mouseX <= hitboxSell[0] + hitboxSell[2] &&
+                    mouseY >= hitboxSell[1] && mouseY <= hitboxSell[1] + hitboxSell[3]) {
+
+                System.out.println(inventoryDisplay.getSelectedItem().getPrice());
+                player.increaseMoney(inventoryDisplay.getSelectedItem().getPrice());
+                player.removeItemFromInventory(inventoryDisplay.getSelectedItem());
+                System.out.println(player.getMoney());
+                inventoryDisplay.clearSelection();
+                gameView.repaint();
+                return;
+            }
         }
     }
 }
