@@ -153,6 +153,7 @@ public class Game {
 
     public MerchDisplay getMerchDisplay() {
         return merchDisplay;
+    }
 
     public Wormhole getWormhole(){
         return wormhole;
