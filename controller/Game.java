@@ -10,6 +10,8 @@ import java.awt.DisplayMode;
 import java.awt.Point;
 import java.io.File;
 import java.util.Arrays;
+import view.Select;
+
 
 public class Game {
 
@@ -18,6 +20,8 @@ public class Game {
 
     private int[][] tileMap;
     public static boolean[][] tileIsFree;
+    private Select select;
+
 
     private Player player;
     private Cat cat;
@@ -83,7 +87,8 @@ public class Game {
         // Création de la vue du jeu
         gameView = new GameView(this);  // Lier la vue à la logique du jeu
 
-        playerInput = new PlayerInput(gameView, this, player);
+        select = new Select(player, inventoryDisplay);
+        playerInput = new PlayerInput(gameView, this, player,select);
     }
 
     public void startGame() {

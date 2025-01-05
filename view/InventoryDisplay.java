@@ -24,7 +24,6 @@ public class InventoryDisplay {
     public boolean isInventoryVisible = false;
     public boolean isSmallInventoryVisible = false;
 
-
     // Variables pour stocker l'image sélectionnée
     public Image selectedImage = null;
     private String selectedItemName = null;
@@ -33,12 +32,8 @@ public class InventoryDisplay {
     private int selectedItemWidth = 0;
     private int selectedItemHeight = 0;
 
-    private int x;
-    private int y;
-    private int tileWidth;
-    private int tileHeight;
-    private int decalageX;
-    private int decalageY;
+
+    private int[][] hitbox = new int[30][4];
 
     public InventoryDisplay(Player player, Merch merch) {
         this.player = player;
@@ -50,12 +45,12 @@ public class InventoryDisplay {
 
     public void generateInventory(Graphics g, int posx, int posy, int width, int height) {
         g.drawImage(INVENTAIRE, posx, posy, width, height, null);
-        x = (int) (posx + width / 13.0);
-        y = (int) (posy + height / 16);
-        tileWidth = (int) (width / 13.0);
-        tileHeight = (int) (height / 8.0);
-        decalageX = (int) (width * 2.0 / 13.0);
-        decalageY = (int) (height * 1.5 / 8.0);
+        int x = (int) (posx + width / 13.0);
+        int y = (int) (posy + height / 16);
+        int tileWidth = (int) (width / 13.0);
+        int tileHeight = (int) (height / 8.0);
+        int decalageX = (int) (width * 2.0 / 13.0);
+        int decalageY = (int) (height * 1.5 / 8.0);
 
         // Dessiner les tuiles de l'inventaire (emplacements vides)
         int count = inventory.size(); // objets de l'inventaires
@@ -66,6 +61,10 @@ public class InventoryDisplay {
                 g.drawImage(currentItem.getPicture(), x + decalageX * j, y + decalageY * i, tileWidth, tileHeight,
                         null);
                 current++;
+                hitbox[current][0] = x + decalageX * j;
+                hitbox[current][1] = y + decalageY * i;
+                hitbox[current][2] = tileWidth - 1;
+                hitbox[current][3] = tileHeight - 1;
             }
         }
 
@@ -93,76 +92,15 @@ public class InventoryDisplay {
         g.drawString("X" + nbrPieces, pieceX + pieceWidth + 5, pieceHeight); // Afficher la quantité de pièces
     }
 
-    
     // Gestion des clics de souris
-    public void select(MouseEvent e, GameView gameView) {
-        int mouseX = e.getX();
-        int mouseY = e.getY();
-
-        // Position et dimensions de l'inventaire
-        int posx = (int) Math.round(gameView.getWidth() / 8.0);
-        int posy = (int) Math.round(gameView.getHeight() / 8.0);
-        int width = (int) Math.round(gameView.getWidth() * 3.0 / 4.0);
-        int height = (int) Math.round(gameView.getHeight() * 3.0 / 4.0);
-
-        // Vérifiez si la souris a cliqué sur un item
-        for (int i = 0; i < 5; i++) { // Colonnes
-            for (int j = 0; j < 6; j++) { // Lignes
-                int itemX = calculateItemX(j, posx, width);
-                int itemY = calculateItemY(i, posy, height);
-                int itemWidth = calculateTileWidth(width);
-                int itemHeight = calculateTileHeight(height);
-
-                if (mouseX >= itemX && mouseX <= itemX + itemWidth &&
-                        mouseY >= itemY && mouseY <= itemY + itemHeight) {
-
-                    // Récupération et sélection de l'item cliqué
-                    int itemIndex = i * 6 + j;
-                    if (itemIndex < inventory.size()) {
-                        Item clickedItem = inventory.get(itemIndex);
-                        selectedImage = clickedItem.getPicture();
-                        selectedItemName = clickedItem.getName();
-                        selectedItemX = itemX;
-                        selectedItemY = itemY;
-                        selectedItemWidth = itemWidth;
-                        selectedItemHeight = itemHeight;
-
-                        System.out.println("Item sélectionné : " + selectedItemName);
-                        gameView.repaint();
-                        return;
-                    }
-                }
-            }
-        }
-    }
-
-    // Calcul des positions et tailles des items
-    private int calculateItemX(int column, int posx, int width) {
-        int x = (int) Math.round(posx + width / 13.0); // Position de départ (bord gauche de l'inventaire)
-        int decalageX = (int) Math.round(width * 2.0 / 13.0); // Espacement entre les colonnes
-        return x + decalageX * column; // Position en fonction de la colonne
-    }
-
-    private int calculateItemY(int row, int posy, int height) {
-        int y = (int) Math.round(posy + height / 16.0); // Position de départ (bord haut de l'inventaire)
-        int decalageY = (int) Math.round(height * 1.5 / 8.0); // Espacement entre les lignes
-        return y + decalageY * row; // Position en fonction de la ligne
-    }
-
-    private int calculateTileWidth(int width) {
-        return (int) Math.round(width / 13.0); // Largeur d'une tuile
-    }
-
-    private int calculateTileHeight(int height) {
-        return (int) Math.round(height / 8.0); // Hauteur d'une tuile
-    }
+    
 
     // Méthode pour dessiner le visuel de l'image cliquée
     public void drawSelectedImage(GameView gameView, Graphics g) {
         if (selectedImage != null) {
             // Dessiner un cadre autour de l'image sélectionnée
             g.setColor(Color.RED);
-            g.drawRect(selectedItemX, selectedItemY, selectedItemWidth - 1, selectedItemHeight - 1);
+            g.drawRect(selectedItemX, selectedItemY, selectedItemWidth , selectedItemHeight );
 
             // Afficher l'image sélectionnée dans une zone dédiée
             int previewX = 20;
@@ -184,6 +122,15 @@ public class InventoryDisplay {
         }
     }
 
+    public void clearSelection() {
+        this.selectedImage = null;
+        this.selectedItemName = null;
+        this.selectedItemX = 0;
+        this.selectedItemY = 0;
+        this.selectedItemWidth = 0;
+        this.selectedItemHeight = 0;
+    }
+
     public int getNbrPieces() {
         return this.nbrPieces;
     }
@@ -191,8 +138,6 @@ public class InventoryDisplay {
     public void setNbrPieces(int nbrPieces) {
         this.nbrPieces = nbrPieces;
     }
-
-   
 
     public List<Item> getInventory() {
         return this.inventory;
@@ -288,5 +233,13 @@ public class InventoryDisplay {
 
     public void setSelectedItemHeight(int selectedItemHeight) {
         this.selectedItemHeight = selectedItemHeight;
+    }
+
+    public int[][] getHitBox() {
+        return this.hitbox;
+    }
+
+    public void setHitBox(int[][] hitbox) {
+        this.hitbox = hitbox;
     }
 }
