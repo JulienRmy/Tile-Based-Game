@@ -53,6 +53,10 @@ public class Game {
         // Création du joueur
         player = new Player(3, 3);
 
+        Item poisson =  new Item("bar_commun", 4, null, 3, new ImageIcon("Imports/fish/bar_commun.png").getImage());
+        player.addItemToInventory(poisson);
+        player.addItemToInventory(poisson);
+
         // Création du chatShop
         cat =new Cat("Albert", new Point(0,0),"Gold");
 
@@ -60,10 +64,9 @@ public class Game {
 
         movement = new Movement(player);
 
-        inventoryDisplay = new InventoryDisplay(player);
-
         merch = new Merch(inventoryDisplay, player);
-
+        
+        inventoryDisplay = new InventoryDisplay(player, merch);
         // Création de la vue du jeu
         gameView = new GameView(this);  // Lier la vue à la logique du jeu
 

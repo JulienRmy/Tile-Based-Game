@@ -40,6 +40,5 @@ public class Merch{
     public void openmerch(Graphics g, int width, int height){
         g.drawImage(MERCH, width / 4, 40, width * 1 / 2, height * 1 / 2, null);
         inventoryDisplay.generateInventory(g, width/3, height/2 + 80, width/3, height/3);
-        
-    }
+        }
 }
