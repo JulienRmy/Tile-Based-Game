@@ -7,7 +7,6 @@ import model.*;
 
 import java.awt.*;
 
-
 public class GameView extends JPanel {
 
     private static final int STAGE_WIDTH = 36;
@@ -18,7 +17,7 @@ public class GameView extends JPanel {
 
     private Player player;
     private Movement movement;
-    private InventoryDisplay inventoryDisplay;  
+    private InventoryDisplay inventoryDisplay;
     private Merch merch;
     private Sea sea;
 
@@ -52,9 +51,9 @@ public class GameView extends JPanel {
         this.player = game.getPlayer();
         this.movement = new Movement(this, player);
 
-        this.inventoryDisplay = new InventoryDisplay(this, player,merch);
+        this.inventoryDisplay = new InventoryDisplay(this, player, merch);
         this.merch = new Merch(this, inventoryDisplay, player);
-        this.sea = new Sea(this, game,player);
+        this.sea = new Sea(this, game, player);
     }
 
     @Override
@@ -72,28 +71,71 @@ public class GameView extends JPanel {
                 Image tileImage;
 
                 switch (tileType) {
-                    case 0: tileImage = grassTile; break;
-                    case 1: tileImage = flowerTile; break;
-                    case 2: tileImage = riverStraight; break;
-                    case 3: tileImage = riverLeftToDown; break;
-                    case 4: tileImage = riverRightToDown; break;
-                    case 5: tileImage = riverUpToLeft; break;
-                    case 6: tileImage = riverUpToRight; break;
-                    case 7: tileImage = MerAgite; break;
-                    case 8: tileImage = MerCalme; break;
-                    case 9: tileImage = PlageMer; break;
-                    case 10: tileImage = plage; break;
-                    case 11: tileImage = plageCoquillage; break;
-                    case 12: tileImage = terrePlage; break;
-                    case 13: tileImage = PlageTerreCoquillage; break;
-                    case 14: tileImage = RiverStraightPlage; break;
-                    case 15: tileImage = riverPlageLeftToDown; break;
-                    case 16: tileImage = riverPlageRightToDown; break;
-                    case 17: tileImage = riverPlageUpToLeft; break;
-                    case 18: tileImage = riverPlageUpToRight; break;
-                    case 19: tileImage = RiverStraightPlageTerre; break;
-                    case 20: tileImage = RiverEnd; break;
-                    default: tileImage = VoidTile; 
+                    case 0:
+                        tileImage = grassTile;
+                        break;
+                    case 1:
+                        tileImage = flowerTile;
+                        break;
+                    case 2:
+                        tileImage = riverStraight;
+                        break;
+                    case 3:
+                        tileImage = riverLeftToDown;
+                        break;
+                    case 4:
+                        tileImage = riverRightToDown;
+                        break;
+                    case 5:
+                        tileImage = riverUpToLeft;
+                        break;
+                    case 6:
+                        tileImage = riverUpToRight;
+                        break;
+                    case 7:
+                        tileImage = MerAgite;
+                        break;
+                    case 8:
+                        tileImage = MerCalme;
+                        break;
+                    case 9:
+                        tileImage = PlageMer;
+                        break;
+                    case 10:
+                        tileImage = plage;
+                        break;
+                    case 11:
+                        tileImage = plageCoquillage;
+                        break;
+                    case 12:
+                        tileImage = terrePlage;
+                        break;
+                    case 13:
+                        tileImage = PlageTerreCoquillage;
+                        break;
+                    case 14:
+                        tileImage = RiverStraightPlage;
+                        break;
+                    case 15:
+                        tileImage = riverPlageLeftToDown;
+                        break;
+                    case 16:
+                        tileImage = riverPlageRightToDown;
+                        break;
+                    case 17:
+                        tileImage = riverPlageUpToLeft;
+                        break;
+                    case 18:
+                        tileImage = riverPlageUpToRight;
+                        break;
+                    case 19:
+                        tileImage = RiverStraightPlageTerre;
+                        break;
+                    case 20:
+                        tileImage = RiverEnd;
+                        break;
+                    default:
+                        tileImage = VoidTile;
                 }
 
                 g.drawImage(tileImage, x * tileWidth, y * tileHeight, tileWidth, tileHeight, this);
@@ -106,33 +148,38 @@ public class GameView extends JPanel {
         Image crab = new ImageIcon("Imports/Entity/crab.png").getImage();
         g.drawImage(crab, playerX * tileWidth, playerY * tileHeight, tileWidth, tileHeight, this);
 
-       
-        if(merch.merchNear()){
-            if (merch.getIsMerchVisible()){
-                merch.openmerch(g,getWidth(), getHeight());
-            }
-        }else{
-            merch.setIsMerchVisible(false);
-        }
-
-        //ecran en train de pecher
-        if(sea.isShowFishingImage()){
+        // ecran en train de pecher
+        if (sea.isShowFishingImage()) {
             Image fishingImage = sea.getFishingImage();
-                int x = (getWidth() - 30*tileWidth) /2;
-                int y = (getHeight() - 24*tileHeight) /2 ;
-                g.drawImage(fishingImage, x, y,30*tileWidth,24*tileHeight,null);
+            int x = (getWidth() - 30 * tileWidth) / 2;
+            int y = (getHeight() - 24 * tileHeight) / 2;
+            g.drawImage(fishingImage, x, y, 30 * tileWidth, 24 * tileHeight, null);
         }
-   
-        g.drawImage(Cat.catImage, 4*tileWidth, 0, Cat.imageWidth*tileWidth, Cat.imageHeight*tileHeight, null);
 
+        g.drawImage(Cat.catImage, 4 * tileWidth, 0, Cat.imageWidth * tileWidth, Cat.imageHeight * tileHeight, null);
 
-         
+        if (merch.getIsMerchVisible()) {
+            player.setIsAllowedToMove(false);
+            openmerch(g, getWidth(), getHeight());
+        }
 
         if (inventoryDisplay.isInventoryVisible) {
-            inventoryDisplay.generateInventory(g, getWidth()/8 , getHeight()/8 , getWidth()*3/4, getHeight()*3/4);
-            if (inventoryDisplay.selectedImage!=null) {
+            player.setIsAllowedToMove(false);
+            inventoryDisplay.generateInventory(g, getWidth() / 8, getHeight() / 8, getWidth() * 3 / 4,
+                    getHeight() * 3 / 4);
+            if (inventoryDisplay.selectedImage != null) {
                 inventoryDisplay.drawSelectedImage(g);
             }
+        } 
+
+    }
+
+    public void openmerch(Graphics g, int width, int height) {
+        g.drawImage(Merch.MERCH, width / 4, 40, width * 1 / 2, height * 1 / 2, null);
+        inventoryDisplay.setIsSmallInventoryVisible(!inventoryDisplay.getIsSmallInventoryVisible());
+        inventoryDisplay.generateInventory(g, width / 3, height / 2 + 80, width / 3, height / 3);
+        if (inventoryDisplay.selectedImage != null) {
+            inventoryDisplay.drawSelectedImage(g);
         }
     }
 }

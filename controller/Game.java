@@ -53,6 +53,18 @@ public class Game {
         
         player.addItemToInventory(poisson);
         player.addItemToInventory(poisson);
+        player.addItemToInventory(poisson);
+        player.addItemToInventory(poisson);
+        player.addItemToInventory(poisson);
+        player.addItemToInventory(poisson);
+        player.addItemToInventory(poisson);
+        player.addItemToInventory(poisson);
+        player.addItemToInventory(poisson);
+        player.addItemToInventory(poisson);
+        player.addItemToInventory(poisson);
+        player.addItemToInventory(poisson);
+        player.addItemToInventory(poisson);
+        player.addItemToInventory(poisson);
         // Création du chatShop
         cat =new Cat("Albert", new Point(0,0),"Gold");
 
