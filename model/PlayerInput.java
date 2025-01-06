@@ -6,12 +6,12 @@ import java.awt.event.KeyListener;
 import javax.swing.event.MouseInputAdapter;
 
 import java.awt.event.MouseEvent;
+import java.security.PrivateKey;
 
 import controller.Game;
 import view.GameView;
 import view.InventoryDisplay;
 import view.MerchDisplay;
-import view.Select;
 
 public class PlayerInput extends MouseInputAdapter implements KeyListener {
 
@@ -25,8 +25,9 @@ public class PlayerInput extends MouseInputAdapter implements KeyListener {
     private InventoryDisplay inventoryDisplay;
     private MerchDisplay merchDisplay;
     private Select select;
+    private Use use;
 
-    public PlayerInput(GameView gameView, Game game, Player player,Select select) {
+    public PlayerInput(GameView gameView, Game game, Player player,Select select, Use use) {
         this.gameView = gameView;
         this.player = player;
         this.sea = game.getSea();
@@ -35,6 +36,7 @@ public class PlayerInput extends MouseInputAdapter implements KeyListener {
         this.merchDisplay = game.getMerchDisplay();
         this.wormhole = game.getWormhole();
         this.select =select;
+        this.use =game.getUse();
 
         gameView.addKeyListener(this);
         gameView.setFocusable(true);
@@ -100,10 +102,13 @@ public class PlayerInput extends MouseInputAdapter implements KeyListener {
 
     public void mouseClicked(MouseEvent e) {
         System.out.println("clic");
-        if (inventoryDisplay.getIsInventoryVisible() ||inventoryDisplay.getIsSmallInventoryVisible()) {
+        if (inventoryDisplay.getIsInventoryVisible() ) {
             select.selectInventory(e, gameView);
+            use.UseMergeButton(e,gameView);
             System.out.println(inventoryDisplay.getIsSmallInventoryVisible());
-        }if (merchDisplay.getIsMeerchVisible()) {
+        }else if(inventoryDisplay.getIsSmallInventoryVisible())
+            select.selectInventory(e, gameView);
+        if (merchDisplay.getIsMeerchVisible()) {
             select.selectMerch(e, gameView);
         }
     }

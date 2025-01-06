@@ -11,7 +11,6 @@ import java.awt.DisplayMode;
 import java.awt.Point;
 import java.io.File;
 import java.util.Arrays;
-import view.Select;
 
 
 public class Game {
@@ -33,6 +32,7 @@ public class Game {
     private InventoryDisplay inventoryDisplay;
     private Movement movement;
     private PlayerInput playerInput;
+    private Use use;
 
     public Game() {
         // Initialisation de la carte et des autres éléments
@@ -79,13 +79,14 @@ public class Game {
         // Création de la vue du jeu
         gameView = new GameView(this);  // Lier la vue à la logique du jeu
 
-
+        use = new Use(player, inventoryDisplay);
+        
         select = new Select(player, inventoryDisplay,merchDisplay);
 
         wormhole = new Wormhole(gameView, this, player);
 
 
-        playerInput = new PlayerInput(gameView, this, player,select);
+        playerInput = new PlayerInput(gameView, this, player,select, use);
     }
 
     public void startGame() {
@@ -145,6 +146,10 @@ public class Game {
 
     public Wormhole getWormhole(){
         return wormhole;
+
+    }
+    public Use getUse(){
+        return use;
 
     }
 }

@@ -11,8 +11,8 @@ import model.Item;
 
 public class MerchDisplay {
 
-     private static final Image MERCH = new ImageIcon("Imports/Inventory/Shop.png").getImage();
-     private static final Image BUY_IMAGE = new ImageIcon("Imports/Boutons/Buy.png").getImage();
+    private static final Image MERCH = new ImageIcon("Imports/Inventory/Shop.png").getImage();
+    private static final Image BUY_IMAGE = new ImageIcon("Imports/Boutons/Buy.png").getImage();
     private static final Image SELL_IMAGE = new ImageIcon("Imports/Boutons/Sell.png").getImage();
     private static final Image SELLS_IMAGE = new ImageIcon("Imports/Boutons/Sells.png").getImage();
     private int[] hitboxBuy = new int[4];
@@ -76,8 +76,5 @@ public class MerchDisplay {
         return this.hitboxSells;
     }
 
-    public void setHitboxSells(int[] hitboxSells) {
-        this.hitboxSells = hitboxSells;
-    }
-
+    
 }

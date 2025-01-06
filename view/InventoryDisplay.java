@@ -16,6 +16,8 @@ public class InventoryDisplay {
 
     private static final Image INVENTAIRE = new ImageIcon("Imports/Inventory/Inventaire.png").getImage();
     private static final Image Piece = new ImageIcon("Imports/Inventory/Piece.png").getImage();
+    private static final Image USE_IMAGE = new ImageIcon("Imports/Boutons/Use.png").getImage();
+    private static final Image MERGE_IMAGE = new ImageIcon("Imports/Boutons/Merge.png").getImage();
 
     private List<Item> inventory;
     private Player player;
@@ -23,6 +25,7 @@ public class InventoryDisplay {
 
     public boolean isInventoryVisible = false;
     public boolean isSmallInventoryVisible = false;
+    private boolean isMergeVisible= false;
 
     // Variables pour stocker l'image sélectionnée
     public Image selectedImage = null;
@@ -33,7 +36,16 @@ public class InventoryDisplay {
     private int selectedItemHeight = 0;
     private Item selectedItem;
 
+    public Item mergeItem = null;
+    private int mergeItemX = 0;
+    private int mergeItemY = 0;
+
+  
+
     private int[][] hitbox = new int[30][4];
+
+    private int[] hitboxUse = new int[4];
+    private int[] hitboxMerge = new int[4];
 
     public InventoryDisplay(Player player, Merch merch) {
         this.player = player;
@@ -134,6 +146,32 @@ public class InventoryDisplay {
             g.setColor(Color.WHITE);
             g.drawString(selectedItemName, previewX + selectedItemWidth + 15, previewY + selectedItemHeight / 2);
         }
+    }
+
+
+    public void generateSelectMerge(Graphics g){
+        System.out.println("Merge3");
+        g.setColor(Color.GREEN);
+        g.drawRect(mergeItemX+5, mergeItemY+5, selectedItemWidth+5, selectedItemHeight+5);
+    }
+
+
+    
+    public void generateButtonInventory(Graphics g, int width, int height) {
+
+        int buttonWidth = width / 6;
+        int buttonHeight = height / 11;
+        g.drawImage(USE_IMAGE, width / 4  + buttonWidth / 8, height / 15, buttonWidth, buttonHeight, null);
+        g.drawImage(MERGE_IMAGE, width / 4  + buttonWidth *2, height / 15, buttonWidth, buttonHeight, null);
+        hitboxUse[0] = width / 4  + buttonWidth / 8;
+        hitboxMerge[0] = width / 4  + buttonWidth *2;
+        hitboxUse[1] = height / 15;
+        hitboxMerge[1] = height / 15;
+        hitboxUse[2] = buttonWidth;
+        hitboxMerge[2] = buttonWidth;
+        hitboxUse[3] = buttonHeight;
+        hitboxMerge[3] = buttonHeight;
+ 
     }
 
     public void clearSelection() {
@@ -257,4 +295,65 @@ public class InventoryDisplay {
     public void setSelectedItem(Item selectedItem) {
         this.selectedItem = selectedItem;
     }
+
+    public void setHitboxUse(int[] hitboxUse) {
+        this.hitboxUse = hitboxUse;
+    }
+
+    public void setHitboxMerge(int[] hitboxMerge) {
+        this.hitboxMerge = hitboxMerge;
+    }
+
+    public int[] getHitboxUse() {
+        return this.hitboxUse ;
+    }
+
+    public int[]  getHitboxMerge() {
+        return this.hitboxMerge;
+    }
+    
+    public boolean getIsMergeVisible() {
+        return this.isMergeVisible;
+    }
+
+    public void setIsMergeVisible(boolean isMergeVisible) {
+        this.isMergeVisible = isMergeVisible;
+    }
+    
+    public boolean isIsMergeVisible() {
+        return this.isMergeVisible;
+    }
+
+    public Item getMergeItem() {
+        return this.mergeItem;
+    }
+
+    public void setMergeItem(Item mergeItem) {
+        this.mergeItem = mergeItem;
+    }
+
+    public int getMergeItemX() {
+        return this.mergeItemX;
+    }
+
+    public void setMergeItemX(int mergeItemX) {
+        this.mergeItemX = mergeItemX;
+    }
+
+    public int getMergeItemY() {
+        return this.mergeItemY;
+    }
+
+    public void setMergeItemY(int mergeItemY) {
+        this.mergeItemY = mergeItemY;
+    }
+
+    public int[][] getHitbox() {
+        return this.hitbox;
+    }
+
+    public void setHitbox(int[][] hitbox) {
+        this.hitbox = hitbox;
+    }
+    
 }

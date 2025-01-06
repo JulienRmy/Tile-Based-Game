@@ -1,16 +1,10 @@
 package model;
 
-import java.awt.Graphics;
-import java.awt.Image;
-
-import javax.swing.ImageIcon;
-import javax.swing.JPanel;
-
-import controller.Game;
-import view.GameView;
 import view.InventoryDisplay;
 
 public class Merch{
+
+    
     private Player player;
     private int nbrPieces;
     private InventoryDisplay inventoryDisplay;
