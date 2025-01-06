@@ -37,7 +37,11 @@ public class Sea {
         else if (x - 1 <0|| y + 1 >= tileMap.length){  //attention aux bordures gauche ou droite
             return false;
         }else{
-            return (tileMap[y][x+1]==2 || tileMap[y][x+1]==6 || tileMap[y][x+1]==4);  //pecher a gauche
+            return (tileMap[y][x+1]==2 || tileMap[y][x+1]==6 || tileMap[y][x+1]==4      //pecher a gauche
+                    || tileMap[y][x-1]==5 || tileMap[y][x-1]==3 || tileMap[y][x-1]==2     //pecher a droite
+                    || tileMap[y][x+1]==19 || tileMap[y][x-1]==19 || tileMap[y][x+1]==14 || tileMap[y][x-1]== 14  //pecher plage
+                    || tileMap[y][x+1]==16|| tileMap[y][x+1]==18|| tileMap[y][x-1]==17|| tileMap[y][x-1]==15
+                    );  
         }
     }
 

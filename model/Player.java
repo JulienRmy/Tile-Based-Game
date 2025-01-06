@@ -25,7 +25,21 @@ public class Player {
         }
         return null;
     }
+
     
+    public Machine getMachineAbovePlayer(){
+        List<Machine> machines = Machine.getMachines();
+
+        for(Machine machine : machines){
+            int machineX = machine.getX();
+            int machineY = machine.getY();
+
+            if ((posX==machineX) && (posY == (machineY+1)) ){
+                return machine;
+            }
+        }
+        return null; //pas de machine au dessus du joueur
+    }
     
     public void setPosX(int posX) {
         this.posX = posX;
