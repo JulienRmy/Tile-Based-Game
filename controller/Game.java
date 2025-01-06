@@ -61,8 +61,9 @@ public class Game {
         player = new Player(3, 3);
 
         Item poisson =  new Item("Bar-commun", 4, null, 3,3,  new ImageIcon("Imports/fish/bar_commun.png").getImage());
-        
+        Item wormCollector = new Item("Pomme", 30, null, 0,2,  new ImageIcon("Imports/machine/pomme.png").getImage());
         player.addItemToInventory(poisson);
+        player.addItemToInventory(wormCollector);
 
         sea = new  Sea(this, player);
 
