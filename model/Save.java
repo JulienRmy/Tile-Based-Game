@@ -44,7 +44,7 @@ public class Save {
     public static void deleteSaves() {
         File saveFile1 = new File("Saves/MapSave.txt");
         File saveFile2 = new File("Saves/MapSaveInteract.txt");
-    
+        File saveFile3 = new File("Saves/InventorySave.txt");
         if (saveFile1.exists()) {
             if (saveFile1.delete()) {
                 System.out.println("Le fichier MapSave.txt a été supprimé avec succès.");
@@ -63,6 +63,16 @@ public class Save {
             }
         } else {
             System.out.println("Le fichier MapSaveInteract.txt n'existe pas.");
+        }
+
+        if (saveFile3.exists()) {
+            if (saveFile3.delete()) {
+                System.out.println("Le fichier InventorySave.txt a été supprimé avec succès.");
+            } else {
+                System.out.println("Échec de la suppression du fichier InventorySave.txt.");
+            }
+        } else {
+            System.out.println("Le fichier InventorySave.txt n'existe pas.");
         }
     }
 
