@@ -1,9 +1,10 @@
 package model;
 
 import java.awt.Image;
+import java.util.TimerTask;
 
 import javax.swing.ImageIcon;
-import javax.swing.Timer;
+import java.util.Timer;
 
 import controller.Game;
 
@@ -12,24 +13,25 @@ public class WormCollector extends Machine{
 
     public WormCollector(Game game, Player player){
         super(game, player);
+        
+        poseTile();
+        haveReward();
     }
 
-    public void poseTile(){
+    public void poseTile(){ 
         tileMap[posy][posx] = 23;
     }
 
     public void haveReward(){
-        while(true){
-            if(timerDone){
-                timerDone = false;
-                Timer timer = new Timer(10000, event ->{
-                    haveItem("vers-de-terre");
-                    timerDone = true;
-                });
-                timer.setRepeats(false);
-                timer.start();
+        Timer timer = new Timer();
+
+        TimerTask task = new TimerTask(){
+            @Override
+            public void run() {
+                haveItem("vers-de-terre");
             }
-        }
+        };
+        timer.scheduleAtFixedRate(task, 0, 3000);
     }
     
     public void addItemToMachineInventory(){
