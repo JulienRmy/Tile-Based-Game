@@ -44,6 +44,8 @@ public class Game {
         Item pont = new Item("pont", 50, null, 0, 1, new ImageIcon("Imports/item/pont.png").getImage());
         Item poisson = new Item("bar_commun", 4, null, 3, 3,new ImageIcon("Imports/item/bar_commun.png").getImage());
         Item wormCollector = new Item("pomme", 30, null, 0, 2,new ImageIcon("Imports/item/pomme.png").getImage());
+        Item couteau = new Item("couteau", 10, null, 0, 1,new ImageIcon("Imports/item/knife.png").getImage());
+        Item caviar = new Item("caviar", 100, null, 0, 1,new ImageIcon("Imports/item/caviar.png").getImage());
     
         // Vérification de l'existence d'une sauvegarde
         File saveFile = new File("Saves/MapSave.txt");
@@ -74,6 +76,8 @@ public class Game {
         merch.addItemToInventory(wormCollector);
         merch.addItemToInventory(pont);
         merch.addItemToInventory(poisson);
+        merch.addItemToInventory(couteau);
+        merch.addItemToInventory(caviar);
 
         merchDisplay = new MerchDisplay(merch);
 
