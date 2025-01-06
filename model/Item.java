@@ -20,6 +20,9 @@ public class Item {
         this.number=number;
     }
 
+    public String getImagePath(){
+        return "Imports/item/"+name+".png";
+    }
     
     // Getter pour le nom de l'item
     public String getName() {

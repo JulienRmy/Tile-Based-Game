@@ -8,7 +8,7 @@ public class Player {
     private int posX;
     private int posY;
     private int money;
-    private List<Item> inventory;
+    private List<Item> inventory;   
     private boolean isallowedtomove = true;
 
     public Player(int startX, int startY) {
@@ -127,5 +127,23 @@ public class Player {
 
     public void setIsAllowedToMove(boolean b){
         this.isallowedtomove = b;
+    }
+    public void setMoney(int money) {
+        this.money = money;
+    }
+    public void setInventory(List<Item> inventory) {
+        this.inventory = inventory;
+    }
+
+    public boolean isIsallowedtomove() {
+        return this.isallowedtomove;
+    }
+
+    public boolean getIsallowedtomove() {
+        return this.isallowedtomove;
+    }
+
+    public void setIsallowedtomove(boolean isallowedtomove) {
+        this.isallowedtomove = isallowedtomove;
     }
 }

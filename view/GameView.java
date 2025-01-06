@@ -52,7 +52,7 @@ public class GameView extends JPanel {
     private Image Wormhole = new ImageIcon("Imports/tiles/worm.png").getImage();
     private Image Nowormhole = new ImageIcon("Imports/tiles/noworm.png").getImage();
     private Image Pomme = new ImageIcon("Imports/tiles/machine.png").getImage();
-    private Image Bridge = new ImageIcon("Imports/tiles/bridge.png").getImage();
+    private Image Bridge = new ImageIcon("Imports/item/pont.png").getImage();
 
     public GameView(Game game) {
         this.tileMap = game.getTileMap();
@@ -207,6 +207,12 @@ public class GameView extends JPanel {
         if(isMachineVisible){
             displayMachineInvent(g, currentMachine);
         }
+
+
+   Save.saveMap("Saves/MapSave.txt", tileMap, STAGE_HEIGHT, STAGE_WIDTH);
+        Save.saveMapInteract("Saves/MapSaveInteract.txt", tileIsFree, STAGE_HEIGHT, STAGE_WIDTH);
+        Save.saveInventory(player, "Saves/InventorySave.txt");
+        
     }
 
     public void openmerch(Graphics g, int width, int height) {
