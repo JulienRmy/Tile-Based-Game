@@ -69,11 +69,10 @@ public class Sea {
 
     public void getfish(){
         Random rnd = new Random();
-
-        switch(rnd.nextInt(5)){
-            case 0: 
+        switch(rnd.nextInt(10)){
+            case 0,1,2:   //30% de drop
             Image bar = new ImageIcon("Imports/item/bar_commun.png").getImage();    // Créer l'image du poisson
-            Item common_bar = new Item("bar_commun", 3, "Fish", 20, 1, bar);        // Créer le poisson
+            Item common_bar = new Item("bar-commun", 3, "Fish", 30, 1, bar);        // Créer le poisson
             
             // Recherche l'item
             Item existingBar = player.getItemByName("bar_commun");
@@ -88,10 +87,10 @@ public class Sea {
                       //ajout dans l'inventaire 
                 System.out.println("FISHFISHFISHFISHFISH");
             break;
-            case 1: 
+            case 3,4,5: //30% de drop
                 Image sal = new ImageIcon("Imports/item/saumon.png").getImage();   
-                Item salmon = new Item("Saumon",5, "Fish", 20,1,  sal);   
-                Item existingSaumon = player.getItemByName("Saumon");
+                Item salmon = new Item("saumon",5, "Fish", 30,1,  sal);   
+                Item existingSaumon = player.getItemByName("saumon");
             
                 if (existingSaumon != null) {
                     // Augmente l'argument number de l'item en question si il est deja dans l'inventaire
@@ -101,9 +100,9 @@ public class Sea {
                     player.addItemToInventory(salmon);
                 }
             break;
-            case 2: 
+            case 6: //10% de drop
                 Image puf = new ImageIcon("Imports/item/puffer.png").getImage();   
-                Item puffer = new Item("puffer",10, "Fish", 20,1,  puf);        
+                Item puffer = new Item("puffer",30, "Fish", 10,1,  puf);        
                 Item existingPuffer = player.getItemByName("puffer");
             
                 if (existingPuffer != null) {
@@ -114,7 +113,7 @@ public class Sea {
                     player.addItemToInventory(puffer);
                 }
             break;
-            case 3: 
+            case 7,8: //20% de drop
                 Image sch = new ImageIcon("Imports/item/crevette.png").getImage();   
                 Item schrimp = new Item("crevette",1, "Fish", 20,1,  sch);   
                 Item existingSchrimp = player.getItemByName("crevette");
@@ -127,9 +126,9 @@ public class Sea {
                     player.addItemToInventory(schrimp);
                 }
             break;
-            case 4: 
+            case 9: //10% de drop
                 Image est = new ImageIcon("Imports/item/esturgeon.png").getImage();   
-                Item esturgeon = new Item("esturgeon",30, "Fish", 20,1,  est);   
+                Item esturgeon = new Item("esturgeon",50, "Fish", 10,1,  est);   
                 Item existingEsturgeon = player.getItemByName("esturgeon");
             
                 if (existingEsturgeon != null) {
