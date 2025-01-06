@@ -7,6 +7,7 @@ import view.MerchDisplay;
 import java.awt.event.MouseEvent;
 import java.security.PrivateKey;
 
+import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 
 import controller.Game;
@@ -67,8 +68,17 @@ public class Use {
                             System.out.println("merge");
                             
                         }else if (inventoryDisplay.getMergeItem()!=inventoryDisplay.getSelectedItem()) {
-                            JOptionPane.showMessageDialog(null, "fusion", "fusion", JOptionPane.WARNING_MESSAGE);
-                        }
+                            if (inventoryDisplay.getSelectedItem().getName()=="couteau"&&inventoryDisplay.getMergeItem().getName()=="esturgeon") {
+                                player.addItemToInventory(new Item("caviar", 100, null, 3, 1, new ImageIcon("Imports/item/caviar.png").getImage()));
+                                player.removeItemFromInventory(player.getItemByName("esturgeon"));
+                                inventoryDisplay.clearSelection();
+                            }else if (inventoryDisplay.getSelectedItem().getName()=="esturgeon"&&inventoryDisplay.getMergeItem().getName()=="couteau") {
+                                player.addItemToInventory(new Item("caviar", 100, null, 3, 1, new ImageIcon("Imports/item/caviar.png").getImage()));
+                                player.removeItemFromInventory(player.getItemByName("esturgeon"));
+                                inventoryDisplay.clearSelection();
+                            }else
+                            JOptionPane.showMessageDialog(null, "pas possible de faire cette fusion", "fusion", JOptionPane.WARNING_MESSAGE);
+                        }gameView.repaint();
                         
                     
             } else if (mouseX >= hitboxUse[0] && mouseX <= hitboxUse[0] + hitboxUse[2] &&
