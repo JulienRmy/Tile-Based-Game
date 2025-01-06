@@ -100,7 +100,7 @@ public class Sea {
             case 2: 
                 Image puf = new ImageIcon("Imports/fish/puffer.png").getImage();   
                 Item puffer = new Item("Poisson-globe",10, "Fish", 20,1,  puf);        
-                Item existingPuffer = player.getItemByName("puffer");
+                Item existingPuffer = player.getItemByName("Poisson-globe");
             
                 if (existingPuffer != null) {
                     // Augmente l'argument number de l'item en question si il est deja dans l'inventaire

@@ -21,6 +21,7 @@ public class GameView extends JPanel {
     private MerchDisplay merchDisplay;
     private Merch merch;
     private Sea sea;
+    private Use use;
 
     // Images des tuiles
     private Image grassTile = new ImageIcon("Imports/tiles/Grass.png").getImage();
@@ -58,6 +59,7 @@ public class GameView extends JPanel {
         this.merchDisplay = game.getMerchDisplay();
         this.merch = game.getMerch();
         this.sea = game.getSea();
+        this.use = game.getUse();
     }
 
     @Override
@@ -177,7 +179,13 @@ public class GameView extends JPanel {
         }
 
         if (inventoryDisplay.isInventoryVisible) {
-            inventoryDisplay.generateInventory(g, getWidth()/8 , getHeight()/8 , getWidth()*3/4, getHeight()*3/4);
+            inventoryDisplay.generateInventory(g, getWidth()/6 , getHeight()/6 , getWidth()*2/3, getHeight()*2/3);
+            inventoryDisplay.generateButtonInventory( g, getWidth(), getHeight());
+            if (inventoryDisplay.getIsMergeVisible()) {
+                inventoryDisplay.generateSelectMerge(g);
+                System.out.println("Merge2");
+
+            }
             if (inventoryDisplay.selectedImage!=null) {
                 inventoryDisplay.drawSelectedImage(this, g);
             }

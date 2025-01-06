@@ -1,11 +1,10 @@
-package view;
+package model;
 
-import java.util.List;
+import view.GameView;
+import view.InventoryDisplay;
+import view.MerchDisplay;
 
 import java.awt.event.MouseEvent;
-
-import model.Item;
-import model.Player;
 
 public class Select {
 
