@@ -9,11 +9,13 @@ import javax.swing.Timer;
 
 import controller.Game;
 import view.GameView;
+import view.InventoryDisplay;
 
 public class Wormhole {
     private int[][] tileMap;
     private Player player;
     private List<Hole> activeHoles = new ArrayList<>();
+    private Game game;
 
     private int posx;
     private int posy;
@@ -21,11 +23,12 @@ public class Wormhole {
     private int counthole;
     private GameView gameView;
 
-    public Wormhole(GameView gameview, Game game, Player player){
+    public Wormhole(GameView gameview, Game game, Player player){ //gameview necessaire ici car actualisation des trous apres le temps ecoulé
         this.tileMap = game.getTileMap();
         this.player= player;
         this.counthole=0;
         this.gameView = gameview;
+        this.game = game;
     }
 
     public boolean canDig(){
@@ -59,8 +62,6 @@ public class Wormhole {
             // Ajouter le nouvel item à l'inventaire
             player.addItemToInventory(worm);
         }
-        
-
 
         Timer timer = new Timer(10000, event ->{
             // reboucher le trou
@@ -71,5 +72,12 @@ public class Wormhole {
         timer.setRepeats(false);
         timer.start();
 
+    }
+
+    public void placeWormCollector(InventoryDisplay inventoryDisplay){
+        if(canDig()){
+            WormCollector wormCollector = new WormCollector(game, player);
+            
+        }
     }
 }

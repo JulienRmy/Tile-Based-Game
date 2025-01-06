@@ -66,7 +66,7 @@ public class Sea {
     public void getfish(){
         Random rnd = new Random();
 
-        switch(rnd.nextInt(4)){
+        switch(rnd.nextInt(5)){
             case 0: 
             Image bar = new ImageIcon("Imports/fish/bar_commun.png").getImage();    // Créer l'image du poisson
             Item common_bar = new Item("Bar-commun", 3, "Fish", 20, 1, bar);        // Créer le poisson
@@ -121,6 +121,19 @@ public class Sea {
                 } else {
                     // Ajouter le nouvel item à l'inventaire
                     player.addItemToInventory(schrimp);
+                }
+            break;
+            case 4: 
+                Image est = new ImageIcon("Imports/fish/esturgeon.png").getImage();   
+                Item esturgeon = new Item("Esturgeon",30, "Fish", 20,1,  est);   
+                Item existingEsturgeon = player.getItemByName("Esturgeon");
+            
+                if (existingEsturgeon != null) {
+                    // Augmente l'argument number de l'item en question si il est deja dans l'inventaire
+                    existingEsturgeon.setNumber(existingEsturgeon.getNumber() + 1);
+                } else {
+                    // Ajouter le nouvel item à l'inventaire
+                    player.addItemToInventory(esturgeon);
                 }
             break;
         }
