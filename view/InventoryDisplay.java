@@ -20,8 +20,8 @@ public class InventoryDisplay {
     private static final Image MERGE_IMAGE = new ImageIcon("Imports/Boutons/Merge.png").getImage();
 
     private List<Item> inventory;
-    private Player player;
     private Merch merch;
+    private Player player;
 
     public boolean isInventoryVisible = false;
     public boolean isSmallInventoryVisible = false;
@@ -47,14 +47,16 @@ public class InventoryDisplay {
     private int[] hitboxUse = new int[4];
     private int[] hitboxMerge = new int[4];
 
-    public InventoryDisplay(Player player, Merch merch) {
-        this.player = player;
+    public InventoryDisplay(List<Item> inventory) {
+        this.inventory = inventory;
+    }
+    public InventoryDisplay(Player player, List<Item> inventory, Merch merch) {
         this.merch = merch;
-
-        inventory = player.getInventory();
+        this.inventory = inventory;
+        this.player = player;
     }
 
-    public void generateInventory(Graphics g, int posx, int posy, int width, int height) {
+    public void generateInventory(Graphics g, int posx, int posy, int width, int height, boolean isplayer) {
         g.drawImage(INVENTAIRE, posx, posy, width, height, null);
         int x = (int) (posx + width / 13.0);
         int y = (int) (posy + height / 16);
@@ -93,13 +95,7 @@ public class InventoryDisplay {
 
                 current++;
             }
-        }
-
-        // Dessiner l'image de la pièce (monnaie)
-        int pieceX = 5;
-        int pieceY = 5;
-        int pieceWidth = width / 18;
-        int pieceHeight = height / 10;
+        } 
 
         // Police personnalisée pour le texte
         Font pixelFont = null;
@@ -111,12 +107,20 @@ public class InventoryDisplay {
             e.printStackTrace();
             pixelFont = new Font("Arial", Font.BOLD, height / 10); // Police par défaut si erreur
         }
+        
+        if(isplayer){
+            // Dessiner l'image de la pièce (monnaie)
+            int pieceX = 5;
+            int pieceY = 5;
+            int pieceWidth = width / 18;
+            int pieceHeight = height / 10;
 
-        // Dessiner l'image de la pièce et la quantité
-        g.drawImage(Piece, pieceX, pieceY, pieceWidth, pieceHeight, null);
-        g.setColor(Color.WHITE); // Couleur du texte
-        g.setFont(pixelFont); // Appliquer la police et la taille du texte
-        g.drawString("X" + player.getMoney(), pieceX + pieceWidth + 5, pieceHeight);
+            // Dessiner l'image de la pièce et la quantité
+            g.drawImage(Piece, pieceX, pieceY, pieceWidth, pieceHeight, null);
+            g.setColor(Color.WHITE); // Couleur du texte
+            g.setFont(pixelFont); // Appliquer la police et la taille du texte
+            g.drawString("X" + player.getMoney(), pieceX + pieceWidth + 5, pieceHeight);
+        }
     }
 
     // Gestion des clics de souris

@@ -23,6 +23,9 @@ public class GameView extends JPanel {
     private Sea sea;
     private Use use;
 
+    private boolean isMachineVisible =false;
+    private Machine currentMachine;
+
     // Images des tuiles
     private Image grassTile = new ImageIcon("Imports/tiles/Grass.png").getImage();
     private Image flowerTile = new ImageIcon("Imports/tiles/Flower.png").getImage();
@@ -166,6 +169,8 @@ public class GameView extends JPanel {
 
         Image cat = new ImageIcon("Imports/Entity/cat.png").getImage(); 
         g.drawImage(cat, 4 * tileWidth, 0, 2 * tileWidth, tileHeight, null);
+        tileIsFree[0][4] = false;
+        tileIsFree[0][5] = false;  //hitbox chat
 
         // ecran en train de pecher
         if (sea.isShowFishingImage()) {
@@ -183,7 +188,7 @@ public class GameView extends JPanel {
         }
 
         if (inventoryDisplay.isInventoryVisible) {
-            inventoryDisplay.generateInventory(g, getWidth()/6 , getHeight()/6 , getWidth()*2/3, getHeight()*2/3);
+            inventoryDisplay.generateInventory(g, getWidth()/6 , getHeight()/6 , getWidth()*2/3, getHeight()*2/3, true);
             inventoryDisplay.generateButtonInventory( g, getWidth(), getHeight());
             if (inventoryDisplay.getIsMergeVisible()) {
                 inventoryDisplay.generateSelectMerge(g);
@@ -195,7 +200,9 @@ public class GameView extends JPanel {
             }
         }
 
-        
+        if(isMachineVisible){
+            displayMachineInvent(g, currentMachine);
+        }
     }
 
     public void openmerch(Graphics g, int width, int height) {
@@ -211,7 +218,7 @@ public class GameView extends JPanel {
         }
     
         // Générer l'inventaire
-        inventoryDisplay.generateInventory(g, width / 3, height / 2 + 80, width / 3, height / 3);
+        inventoryDisplay.generateInventory(g, width / 3, height / 2 + 80, width / 3, height / 3, true);
     
         // Dessiner l'élément sélectionné si applicable
         if (inventoryDisplay.selectedImage != null) {
@@ -221,5 +228,24 @@ public class GameView extends JPanel {
         if (merchDisplay.selectedImage != null) {
             merchDisplay.drawSelectedImage(this, g);
         }
+    }
+
+    public void displayMachineInvent(Graphics g,Machine machine){
+        InventoryDisplay machineInvent = new InventoryDisplay(machine.getInventory());
+        InventoryDisplay playerInvent = new InventoryDisplay(player.getInventory());
+        if (!machineInvent.getIsSmallInventoryVisible()) {
+            machineInvent.setIsSmallInventoryVisible(true);
+        }
+        if (!playerInvent.getIsSmallInventoryVisible()) {
+            playerInvent.setIsSmallInventoryVisible(true);
+        }
+        machineInvent.generateInventory(g, getWidth()/8, getHeight()/3, getWidth() / 3, getHeight() / 3, false);
+        playerInvent.generateInventory(g, getWidth()*4/7, getHeight()/3, getWidth() / 3, getHeight() / 3, false);
+          
+    }
+
+    public void openMachineInvent(Machine machine){
+        isMachineVisible = !isMachineVisible;
+        currentMachine = machine;
     }
 }

@@ -65,6 +65,10 @@ public class PlayerInput extends MouseInputAdapter implements KeyListener {
                     wormhole.dig();
                     gameView.repaint();
                 }
+                if(player.getMachineAbovePlayer()!=null){
+                    gameView.openMachineInvent(player.getMachineAbovePlayer());
+                    player.setIsAllowedToMove(!player.getIsAllowedToMove());
+                }
                 break;
 
             case KeyEvent.VK_UP: // GO UP
