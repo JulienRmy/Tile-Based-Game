@@ -16,6 +16,8 @@ public class Use {
     private InventoryDisplay inventoryDisplay;
     private Player player;
     private Wormhole wormhole;
+    private int [][] tileMap;
+    public boolean[][] tileIsFree;
 
 
     public InventoryDisplay getInventoryDisplay() {
@@ -39,10 +41,12 @@ public class Use {
    
     
 
-    public Use(Game game,Player player, InventoryDisplay inventoryDisplay) {
-        this.player = player;
+    public Use(Game game, InventoryDisplay inventoryDisplay) {
+        this.player = game.getPlayer();
         this.inventoryDisplay = inventoryDisplay;
         this.wormhole = game.getWormhole();
+        this.tileMap=game.getTileMap(); 
+        this.tileIsFree=game.getTileIsFree();
     }
 
     public void UseMergeButton(MouseEvent e, GameView gameView) {
@@ -73,7 +77,23 @@ public class Use {
                     if (inventoryDisplay.getSelectedItem()==player.getItemByName("Pomme")) {
                             wormhole.placeWormCollector(inventoryDisplay);
                             inventoryDisplay.getSelectedItem().setNumber(inventoryDisplay.getSelectedItem().getNumber() - 1);
+                    }else if(inventoryDisplay.getSelectedItem()==player.getItemByName("Pont")){   
+                        
+                        int posy=player.getPosY();
+                        int posx=player.getPosX()+1;    
+                        System.out.println(posy+" "+posx);   
+                        System.out.println(tileMap[posy][posx]);            
+                        if (tileMap[posy][posx]==2) {
+                            tileMap[posy][posx]=24;
+                            tileIsFree[posy][posx]=true;
+                            Item item = inventoryDisplay.getSelectedItem();
+                            if (item.getNumber()>1) {
+                                item.setNumber(item.getNumber()-1);
+                            }else player.removeItemFromInventory(item);
+                        }else  JOptionPane.showMessageDialog(null, "Le pont doit être utilisé a directement gauche d'un riviére", "Erreur", JOptionPane.WARNING_MESSAGE);
+
                     }else {
+                    
                     // Affifche un message indiquant que l'item ne peut pas être utilisé
                     JOptionPane.showMessageDialog(null, "Cet item ne peut pas être utilisé", "Erreur", JOptionPane.WARNING_MESSAGE);
                 }

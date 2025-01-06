@@ -71,8 +71,6 @@ public class Select {
                 return;
             } else if (mouseX >= hitboxSells[0] && mouseX <= hitboxSells[0] + hitboxSells[2] &&
                     mouseY >= hitboxSells[1] && mouseY <= hitboxSells[1] + hitboxSells[3]) {
-
-                System.out.println(inventoryDisplay.getSelectedItem().getPrice());
                 player.increaseMoney(
                         inventoryDisplay.getSelectedItem().getPrice() * inventoryDisplay.getSelectedItem().getNumber());
                 player.removeItemFromInventory(inventoryDisplay.getSelectedItem());

@@ -60,10 +60,12 @@ public class Game {
         // Création du joueur
         player = new Player(3, 3);
 
+        Item pont = new Item("Pont", 50, null, 0, 1, new ImageIcon("Imports/Tiles/bridge.png").getImage());
         Item poisson =  new Item("Bar-commun", 4, null, 3,3,  new ImageIcon("Imports/fish/bar_commun.png").getImage());
         Item wormCollector = new Item("Pomme", 30, null, 0,2,  new ImageIcon("Imports/machine/pomme.png").getImage());
         player.addItemToInventory(poisson);
         player.addItemToInventory(wormCollector);
+        player.addItemToInventory(pont);
 
         sea = new  Sea(this, player);
 
@@ -74,14 +76,7 @@ public class Game {
         
         merch = new Merch(player);
         merch.addItemToInventory(wormCollector);
-        merch.addItemToInventory(wormCollector);
-        merch.addItemToInventory(wormCollector);
-        merch.addItemToInventory(wormCollector);
-        merch.addItemToInventory(wormCollector);
-        merch.addItemToInventory(wormCollector);
-        merch.addItemToInventory(wormCollector);
-        merch.addItemToInventory(wormCollector);
-        merch.addItemToInventory(wormCollector);
+        merch.addItemToInventory(pont);
         merch.addItemToInventory(poisson);
 
         merchDisplay = new MerchDisplay( merch);
@@ -90,11 +85,11 @@ public class Game {
         
         inventoryDisplay = new InventoryDisplay(player, merch);
         // Création de la vue du jeu
-        gameView = new GameView(this);  // Lier la vue à la logique du jeu
+        gameView = new GameView(this);  // Liere la vue à la logique du jeu
  
         wormhole = new Wormhole(gameView, this, player);
 
-        use = new Use(this, player, inventoryDisplay);
+        use = new Use(this, inventoryDisplay);
         
         select = new Select(player, inventoryDisplay,merchDisplay, merch);
 
