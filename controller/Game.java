@@ -12,7 +12,6 @@ import java.awt.Point;
 import java.io.File;
 import java.util.Arrays;
 
-
 public class Game {
 
     private static final int STAGE_WIDTH = 36;
@@ -21,7 +20,6 @@ public class Game {
     private int[][] tileMap;
     public static boolean[][] tileIsFree;
     private Select select;
-
 
     private Player player;
     private GameView gameView;
@@ -42,6 +40,11 @@ public class Game {
             Arrays.fill(tileIsFree[i], true);
         }
 
+        player = new Player(3, 3);
+        Item pont = new Item("pont", 50, null, 0, 1, new ImageIcon("Imports/item/pont.png").getImage());
+        Item poisson = new Item("bar_commun", 4, null, 3, 3,new ImageIcon("Imports/item/bar_commun.png").getImage());
+        Item wormCollector = new Item("pomme", 30, null, 0, 2,new ImageIcon("Imports/item/pomme.png").getImage());
+    
         // Vérification de l'existence d'une sauvegarde
         File saveFile = new File("Saves/MapSave.txt");
         if (!saveFile.exists()) {
@@ -50,58 +53,50 @@ public class Game {
             Map.generateMer(tileMap, tileIsFree, STAGE_HEIGHT, STAGE_WIDTH);
             Map.generateRiver(tileMap, tileIsFree, STAGE_HEIGHT, STAGE_WIDTH);
             Map.generateWormhole(tileMap, STAGE_HEIGHT, STAGE_WIDTH);
+            player.addItemToInventory(poisson);
+            player.addItemToInventory(wormCollector);
+            player.addItemToInventory(pont);
         } else {
             Save.loadMap("Saves/MapSave.txt", tileMap, STAGE_HEIGHT, STAGE_WIDTH);
             Save.loadMapInteract("Saves/MapSaveInteract.txt", tileIsFree, STAGE_HEIGHT, STAGE_WIDTH);
+            Save.loadInventory(player, "Saves/InventorySave.txt");
         }
-        Save.saveMap("Saves/MapSave.txt", tileMap ,STAGE_HEIGHT , STAGE_WIDTH);
-        Save.saveMapInteract("Saves/MapSaveInteract.txt", tileIsFree ,STAGE_HEIGHT , STAGE_WIDTH);
+        Save.saveMap("Saves/MapSave.txt", tileMap, STAGE_HEIGHT, STAGE_WIDTH);
+        Save.saveMapInteract("Saves/MapSaveInteract.txt", tileIsFree, STAGE_HEIGHT, STAGE_WIDTH);
 
         // Création du joueur
-        player = new Player(3, 3);
 
-        Item pont = new Item("Pont", 50, null, 0, 1, new ImageIcon("Imports/Tiles/bridge.png").getImage());
-        Item poisson =  new Item("Bar-commun", 4, null, 3,3,  new ImageIcon("Imports/fish/bar_commun.png").getImage());
-        Item wormCollector = new Item("Pomme", 30, null, 0,2,  new ImageIcon("Imports/machine/pomme.png").getImage());
-        player.addItemToInventory(poisson);
-        player.addItemToInventory(wormCollector);
-        player.addItemToInventory(pont);
-
-        sea = new  Sea(this, player);
-
-        
+        sea = new Sea(this, player);
 
         movement = new Movement(player);
-        
-        
+
         merch = new Merch(player);
         merch.addItemToInventory(wormCollector);
         merch.addItemToInventory(pont);
         merch.addItemToInventory(poisson);
 
-        merchDisplay = new MerchDisplay( merch);
+        merchDisplay = new MerchDisplay(merch);
 
-        
-        
         inventoryDisplay = new InventoryDisplay(player, merch);
         // Création de la vue du jeu
-        gameView = new GameView(this);  // Liere la vue à la logique du jeu
- 
+        gameView = new GameView(this); // Liere la vue à la logique du jeu
+
         wormhole = new Wormhole(gameView, this, player);
 
         use = new Use(this, inventoryDisplay);
-        
-        select = new Select(player, inventoryDisplay,merchDisplay, merch);
 
+        select = new Select(player, inventoryDisplay, merchDisplay, merch);
 
-        playerInput = new PlayerInput(gameView, this, player,select, use);
+        playerInput = new PlayerInput(gameView, this, player, select, use);
+
+        Save.saveInventory(player, "Saves/InventorySave.txt");
     }
 
     public void startGame() {
         JFrame frame = new JFrame("Game");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setExtendedState(JFrame.MAXIMIZED_BOTH); // Maximiser la fenêtre pour occuper tout l'écran
-        frame.add(gameView);  // Ajouter la vue du jeu
+        frame.add(gameView); // Ajouter la vue du jeu
         frame.setVisible(true);
     }
 
@@ -126,39 +121,38 @@ public class Game {
     public Player getPlayer() {
         return player;
     }
-    
-    public Movement getMovement(){
+
+    public Movement getMovement() {
         return movement;
     }
 
-    public Sea getSea(){
+    public Sea getSea() {
         return sea;
     }
 
-    public InventoryDisplay getInventoryDisplay(){
+    public InventoryDisplay getInventoryDisplay() {
         return inventoryDisplay;
     }
 
-    public Merch getMerch(){
+    public Merch getMerch() {
         return merch;
     }
 
-    public PlayerInput getPlayerInput(){
+    public PlayerInput getPlayerInput() {
         return playerInput;
     }
-
 
     public MerchDisplay getMerchDisplay() {
         return merchDisplay;
     }
 
-    public Wormhole getWormhole(){
+    public Wormhole getWormhole() {
         return wormhole;
 
     }
-    public Use getUse(){
+
+    public Use getUse() {
         return use;
 
     }
 }
-

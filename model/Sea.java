@@ -68,11 +68,11 @@ public class Sea {
 
         switch(rnd.nextInt(5)){
             case 0: 
-            Image bar = new ImageIcon("Imports/fish/bar_commun.png").getImage();    // Créer l'image du poisson
-            Item common_bar = new Item("Bar-commun", 3, "Fish", 20, 1, bar);        // Créer le poisson
+            Image bar = new ImageIcon("Imports/item/bar_commun.png").getImage();    // Créer l'image du poisson
+            Item common_bar = new Item("bar_commun", 3, "Fish", 20, 1, bar);        // Créer le poisson
             
             // Recherche l'item
-            Item existingBar = player.getItemByName("Bar-commun");
+            Item existingBar = player.getItemByName("bar_commun");
             
             if (existingBar != null) {
                 // Augmente l'argument number de l'item en question si il est deja dans l'inventaire
@@ -85,7 +85,7 @@ public class Sea {
                 System.out.println("FISHFISHFISHFISHFISH");
             break;
             case 1: 
-                Image sal = new ImageIcon("Imports/fish/saumon.png").getImage();   
+                Image sal = new ImageIcon("Imports/item/saumon.png").getImage();   
                 Item salmon = new Item("Saumon",5, "Fish", 20,1,  sal);   
                 Item existingSaumon = player.getItemByName("Saumon");
             
@@ -98,9 +98,9 @@ public class Sea {
                 }
             break;
             case 2: 
-                Image puf = new ImageIcon("Imports/fish/puffer.png").getImage();   
-                Item puffer = new Item("Poisson-globe",10, "Fish", 20,1,  puf);        
-                Item existingPuffer = player.getItemByName("Poisson-globe");
+                Image puf = new ImageIcon("Imports/item/puffer.png").getImage();   
+                Item puffer = new Item("puffer",10, "Fish", 20,1,  puf);        
+                Item existingPuffer = player.getItemByName("puffer");
             
                 if (existingPuffer != null) {
                     // Augmente l'argument number de l'item en question si il est deja dans l'inventaire
@@ -111,9 +111,9 @@ public class Sea {
                 }
             break;
             case 3: 
-                Image sch = new ImageIcon("Imports/fish/crevette.png").getImage();   
-                Item schrimp = new Item("Crevette",1, "Fish", 20,1,  sch);   
-                Item existingSchrimp = player.getItemByName("Crevette");
+                Image sch = new ImageIcon("Imports/item/crevette.png").getImage();   
+                Item schrimp = new Item("crevette",1, "Fish", 20,1,  sch);   
+                Item existingSchrimp = player.getItemByName("crevette");
             
                 if (existingSchrimp != null) {
                     // Augmente l'argument number de l'item en question si il est deja dans l'inventaire
@@ -124,9 +124,9 @@ public class Sea {
                 }
             break;
             case 4: 
-                Image est = new ImageIcon("Imports/fish/esturgeon.png").getImage();   
-                Item esturgeon = new Item("Esturgeon",30, "Fish", 20,1,  est);   
-                Item existingEsturgeon = player.getItemByName("Esturgeon");
+                Image est = new ImageIcon("Imports/item/esturgeon.png").getImage();   
+                Item esturgeon = new Item("esturgeon",30, "Fish", 20,1,  est);   
+                Item existingEsturgeon = player.getItemByName("esturgeon");
             
                 if (existingEsturgeon != null) {
                     // Augmente l'argument number de l'item en question si il est deja dans l'inventaire

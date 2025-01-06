@@ -107,7 +107,6 @@ public class Select {
     }
 
     public void selectMerchInventory(MouseEvent e, GameView gameView) {
-        System.out.println("mfbmebf eiug ");
         int[][] hitboxItemBuy = merchDisplay.getHitboxItemBuy(); // Obtenez toujours la hitbox actuelle
         int mouseX = e.getX();
         int mouseY = e.getY();
@@ -129,7 +128,6 @@ public class Select {
                     merchDisplay.setSelectedItemWidth(hitboxItemBuy[current][2]);
                     merchDisplay.setSelectedItemHeight(hitboxItemBuy[current][3]);
                     merchDisplay.setSelectedItemHeight(hitboxItemBuy[current][3]);
-                    System.out.println("testestfesioh");
                     gameView.repaint();
                     return;
                 }
