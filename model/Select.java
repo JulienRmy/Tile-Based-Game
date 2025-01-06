@@ -80,8 +80,7 @@ public class Select {
                 gameView.repaint();
                 return;
             }
-        }
-        if (merchDisplay.getSelectedItem() != null) {
+        } else if (merchDisplay.getSelectedItem() != null) {
 
             int[] hitboxBuy = merchDisplay.getHitboxBuy();
             int mouseX = e.getX();
@@ -96,6 +95,7 @@ public class Select {
                     if (existing != null) {
                         existing.setNumber(existing.getNumber() + 1);
                     } else {
+                        merchDisplay.getSelectedItem().setNumber(1);
                         player.addItemToInventory(merchDisplay.getSelectedItem());
                     }
                 }
