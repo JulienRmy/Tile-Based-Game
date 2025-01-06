@@ -111,23 +111,6 @@ public class MerchDisplay {
                 g.setColor(Color.RED);
                 g.drawRect(selectedItemX, selectedItemY, selectedItemWidth, selectedItemHeight);
     
-                // Afficher l'image sélectionnée dans une zone dédiée
-                int previewX = 20;
-                int previewY = gameView.getHeight() - selectedItemHeight - 20;
-                g.drawImage(selectedImage, previewX, previewY, selectedItemWidth, selectedItemHeight, null);
-    
-                // Afficher le nom de l'item
-                Font pixelFont = null;
-                try {
-                    pixelFont = Font.createFont(Font.TRUETYPE_FONT,
-                            new File("Imports/Fonts/Pixelify_Sans/PixelifySans-VariableFont_wght.ttf"));
-                    pixelFont = pixelFont.deriveFont(Font.PLAIN); // Taille adaptée à l'écran
-                } catch (FontFormatException | IOException e) {
-                    e.printStackTrace();
-                    pixelFont = new Font("Arial", Font.BOLD, 10); // Police par défaut si erreur
-                }
-                g.setColor(Color.WHITE);
-                g.drawString(selectedItemName, previewX + selectedItemWidth + 15, previewY + selectedItemHeight / 2);
             }
         }
     public int[] getHitboxBuy() {
