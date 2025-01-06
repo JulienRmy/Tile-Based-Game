@@ -14,6 +14,7 @@ public abstract class Machine {
     protected boolean[][] tileIsFree;
     protected List<Item> machineInvent;
     protected List<Item> playerInvent;
+    private static List<Machine> machines = new ArrayList<Machine>();
 
 
     public Machine(Game game, Player player){  //machine créer depuis uin if candig et click on use
@@ -26,6 +27,8 @@ public abstract class Machine {
 
         this.machineInvent = new ArrayList<Item>();
         this.playerInvent = player.getInventory();   //worm collector
+
+        machines.add(this);
     }
 
     abstract void poseTile();
@@ -47,6 +50,10 @@ public abstract class Machine {
         }
     };
 
+    public List<Item> getInventory(){
+        return machineInvent;
+    }
+
     public Item getItemByName(String itemName) {
         for (Item item : machineInvent) {
             if (item.getName().equalsIgnoreCase(itemName)) {
@@ -54,6 +61,18 @@ public abstract class Machine {
             }
         }
         return null;
+    }
+
+    public static List<Machine> getMachines(){
+        return machines;
+    }
+
+    public int getX(){
+        return posx;
+    }
+
+    public int getY(){
+        return posy;
     }
     
 }

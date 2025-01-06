@@ -83,7 +83,7 @@ public class Game {
 
         
         
-        inventoryDisplay = new InventoryDisplay(player, merch);
+        inventoryDisplay = new InventoryDisplay(player, player.getInventory(), merch);
         // Création de la vue du jeu
         gameView = new GameView(this);  // Liere la vue à la logique du jeu
  

@@ -74,9 +74,16 @@ public class Use {
             } else if (mouseX >= hitboxUse[0] && mouseX <= hitboxUse[0] + hitboxUse[2] &&
                     mouseY >= hitboxUse[1] && mouseY <= hitboxUse[1] + hitboxUse[3]) {
 
-                    if (inventoryDisplay.getSelectedItem()==player.getItemByName("Pomme")) {
+                    if ((inventoryDisplay.getSelectedItem()==player.getItemByName("Pomme")) && wormhole.canDig()) {
                             wormhole.placeWormCollector(inventoryDisplay);
-                            inventoryDisplay.getSelectedItem().setNumber(inventoryDisplay.getSelectedItem().getNumber() - 1);
+                            if (inventoryDisplay.getSelectedItem().getNumber() > 1) {
+                                inventoryDisplay.getSelectedItem().setNumber(inventoryDisplay.getSelectedItem().getNumber() - 1);
+                            } else {
+                                player.removeItemFromInventory(inventoryDisplay.getSelectedItem());
+                            }
+                            inventoryDisplay.clearSelection();
+                            gameView.repaint();
+
                     }else if(inventoryDisplay.getSelectedItem()==player.getItemByName("Pont")){   
                         
                         int posy=player.getPosY();
