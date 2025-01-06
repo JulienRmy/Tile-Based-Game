@@ -52,6 +52,7 @@ public class GameView extends JPanel {
     private Image Wormhole = new ImageIcon("Imports/tiles/worm.png").getImage();
     private Image Nowormhole = new ImageIcon("Imports/tiles/noworm.png").getImage();
     private Image Pomme = new ImageIcon("Imports/tiles/machine.png").getImage();
+    private Image Bridge = new ImageIcon("Imports/tiles/bridge.png").getImage();
 
     public GameView(Game game) {
         this.tileMap = game.getTileMap();
@@ -152,6 +153,9 @@ public class GameView extends JPanel {
                         break;
                     case 23:
                         tileImage = Pomme;
+                        break;
+                    case 24:
+                        tileImage = Bridge;
                         break;
                     default:
                         tileImage = VoidTile;
