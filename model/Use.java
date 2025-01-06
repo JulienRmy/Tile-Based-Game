@@ -74,7 +74,7 @@ public class Use {
                             wormhole.placeWormCollector(inventoryDisplay);
                             inventoryDisplay.getSelectedItem().setNumber(inventoryDisplay.getSelectedItem().getNumber() - 1);
                     }else {
-                    // Affiche un message indiquant que l'item ne peut pas être utilisé
+                    // Affifche un message indiquant que l'item ne peut pas être utilisé
                     JOptionPane.showMessageDialog(null, "Cet item ne peut pas être utilisé", "Erreur", JOptionPane.WARNING_MESSAGE);
                 }
             } 

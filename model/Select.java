@@ -11,11 +11,13 @@ public class Select {
     private InventoryDisplay inventoryDisplay;
     private MerchDisplay merchDisplay;
     private Player player;
+    private Merch merch;
 
-    public Select(Player player, InventoryDisplay inventoryDisplay, MerchDisplay merchDisplay) {
+    public Select(Player player, InventoryDisplay inventoryDisplay, MerchDisplay merchDisplay,Merch merch) {
         this.player = player;
         this.inventoryDisplay = inventoryDisplay;
         this.merchDisplay = merchDisplay;
+        this.merch =merch;
     }
 
     public void selectInventory(MouseEvent e, GameView gameView) {
@@ -82,6 +84,36 @@ public class Select {
                 inventoryDisplay.clearSelection();
                 gameView.repaint();
                 return;
+            }
+        }
+    }
+
+    public void selectMerchInventory(MouseEvent e, GameView gameView) {
+        System.out.println("mfbmebf eiug ");
+        int[][] hitboxItemBuy = merchDisplay.getHitboxItemBuy(); // Obtenez toujours la hitbox actuelle
+        int mouseX = e.getX();
+        int mouseY = e.getY();
+
+        int count = merch.getInventory().size(); // objets de l'inventaire
+        int current = 0; // pointeur
+        for (int i = 0; i < 2 && current < count; i++) { // colonnes
+            for (int j = 0; j < 5 && current < count; j++) { // lignes
+                if (mouseX >= hitboxItemBuy[current][0] && mouseX <= hitboxItemBuy[current][0] + hitboxItemBuy[current][2] &&
+                        mouseY >= hitboxItemBuy[current][1] && mouseY <= hitboxItemBuy[current][1] + hitboxItemBuy[current][3]) {
+                    Item clickedItem = merch.getInventory().get(current);
+                    merchDisplay.setSelectedItem(clickedItem);
+                    merchDisplay.setSelectedImage(clickedItem.getPicture());
+                    merchDisplay.setSelectedItemName(clickedItem.getName());
+                    merchDisplay.setSelectedItemX(hitboxItemBuy[current][0]);
+                    merchDisplay.setSelectedItemY(hitboxItemBuy[current][1]);
+                    merchDisplay.setSelectedItemWidth(hitboxItemBuy[current][2]);
+                    merchDisplay.setSelectedItemHeight(hitboxItemBuy[current][3]);
+                    merchDisplay.setSelectedItemHeight(hitboxItemBuy[current][3]);
+                    System.out.println("testestfesioh");
+                    gameView.repaint();
+                    return;
+                }
+                current++;
             }
         }
     }

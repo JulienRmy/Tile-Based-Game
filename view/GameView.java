@@ -201,6 +201,7 @@ public class GameView extends JPanel {
     public void openmerch(Graphics g, int width, int height) {
         // Dessiner l'image du marché
         merchDisplay.generateShop(g, width, height);
+        merchDisplay.generateShopBuy(g, getWidth()/4 , getHeight()/20 , getWidth()/2, getHeight() /2);
         merchDisplay.setIsMeerchVisible(true);
         
     
@@ -215,6 +216,10 @@ public class GameView extends JPanel {
         // Dessiner l'élément sélectionné si applicable
         if (inventoryDisplay.selectedImage != null) {
             inventoryDisplay.drawSelectedImage(this, g);
+        }
+
+        if (merchDisplay.selectedImage != null) {
+            merchDisplay.drawSelectedImage(this, g);
         }
     }
 }

@@ -70,10 +70,23 @@ public class Game {
         
 
         movement = new Movement(player);
-
-        merchDisplay = new MerchDisplay();
-
+        
+        
         merch = new Merch(player);
+        merch.addItemToInventory(wormCollector);
+        merch.addItemToInventory(wormCollector);
+        merch.addItemToInventory(wormCollector);
+        merch.addItemToInventory(wormCollector);
+        merch.addItemToInventory(wormCollector);
+        merch.addItemToInventory(wormCollector);
+        merch.addItemToInventory(wormCollector);
+        merch.addItemToInventory(wormCollector);
+        merch.addItemToInventory(wormCollector);
+        merch.addItemToInventory(poisson);
+
+        merchDisplay = new MerchDisplay( merch);
+
+        
         
         inventoryDisplay = new InventoryDisplay(player, merch);
         // Création de la vue du jeu
@@ -83,7 +96,7 @@ public class Game {
 
         use = new Use(this, player, inventoryDisplay);
         
-        select = new Select(player, inventoryDisplay,merchDisplay);
+        select = new Select(player, inventoryDisplay,merchDisplay, merch);
 
 
         playerInput = new PlayerInput(gameView, this, player,select, use);
