@@ -51,7 +51,7 @@ public class Wormhole {
         Hole hole = new Hole(posx, posy);   //crée et ajoute le trou a la liste
         activeHoles.add(hole);
 
-        Image wor = new ImageIcon("Imports/Bait/worm.png").getImage();
+        Image wor = new ImageIcon("Imports/item/vers-de-terre.png").getImage();
         Item worm = new Item("vers-de-terre", 1, "Bait", 0,1,  wor);
         Item existingItem = player.getItemByName("vers-de-terre");
             

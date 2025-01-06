@@ -5,6 +5,9 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.ArrayList;
+
+import javax.swing.ImageIcon;
 
 public class Save {
 
@@ -99,4 +102,49 @@ public class Save {
             e.printStackTrace();
         }
     }
+
+    public static void saveInventory(Player player, String filePath) {
+        try (FileWriter file = new FileWriter(filePath)) {
+            // Parcours de l'inventaire et sauvegarde ligne par ligne
+            for (Item item : player.getInventory()) {
+                String itemData = item.getName() + "," +
+                                  item.getPrice() + "," +
+                                  item.getType() + "," +
+                                  item.getRarity() + "," +
+                                  item.getNumber() + "," +
+                                  item.getImagePath();
+                file.write(itemData + System.lineSeparator());  // Ajouter chaque objet dans une nouvelle ligne
+            }
+            System.out.println("Inventory saved to " + filePath);
+        } catch (IOException e) {
+            System.err.println("Error saving inventory: " + e.getMessage());
+        }
+    }
+    public static void loadInventory(Player player, String filePath) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
+            String line;
+            player.setInventory(new ArrayList<>());  // Réinitialiser l'inventaire
+
+            // Lire chaque ligne et créer un objet Item
+            while ((line = reader.readLine()) != null) {
+                String[] itemData = line.split(",");
+                if (itemData.length == 6) {
+                    String name = itemData[0];
+                    int price = Integer.parseInt(itemData[1]);
+                    String type = itemData[2];
+                    int rarity = Integer.parseInt(itemData[3]);
+                    int number = Integer.parseInt(itemData[4]);
+                    String imagePath = itemData[5];
+
+                    // Créer l'objet Item et l'ajouter à l'inventaire du joueur
+                    Item item = new Item(name, price, type, rarity, number, new ImageIcon(imagePath).getImage());
+                    player.addItemToInventory(item);
+                }
+            }
+            System.out.println("Inventory loaded from " + filePath);
+        } catch (IOException e) {
+            System.err.println("Error reading the file: " + e.getMessage());
+        }
+    }
 }
+

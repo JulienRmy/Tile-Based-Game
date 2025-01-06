@@ -74,7 +74,8 @@ public class Use {
             } else if (mouseX >= hitboxUse[0] && mouseX <= hitboxUse[0] + hitboxUse[2] &&
                     mouseY >= hitboxUse[1] && mouseY <= hitboxUse[1] + hitboxUse[3]) {
 
-                    if ((inventoryDisplay.getSelectedItem()==player.getItemByName("Pomme")) && wormhole.canDig()) {
+
+                    if ((inventoryDisplay.getSelectedItem()==player.getItemByName("pomme")) && wormhole.canDig()) {
                             wormhole.placeWormCollector(inventoryDisplay);
                             if (inventoryDisplay.getSelectedItem().getNumber() > 1) {
                                 inventoryDisplay.getSelectedItem().setNumber(inventoryDisplay.getSelectedItem().getNumber() - 1);
@@ -84,8 +85,8 @@ public class Use {
                             inventoryDisplay.clearSelection();
                             gameView.repaint();
 
-                    }else if(inventoryDisplay.getSelectedItem()==player.getItemByName("Pont")){   
-                        
+                    }else if(inventoryDisplay.getSelectedItem()==player.getItemByName("pont")){   
+
                         int posy=player.getPosY();
                         int posx=player.getPosX()+1;    
                         System.out.println(posy+" "+posx);   
