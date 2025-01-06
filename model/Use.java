@@ -9,10 +9,13 @@ import java.security.PrivateKey;
 
 import javax.swing.JOptionPane;
 
+import controller.Game;
+
 public class Use {
 
     private InventoryDisplay inventoryDisplay;
     private Player player;
+    private Wormhole wormhole;
 
 
     public InventoryDisplay getInventoryDisplay() {
@@ -36,12 +39,14 @@ public class Use {
    
     
 
-    public Use(Player player, InventoryDisplay inventoryDisplay) {
+    public Use(Game game,Player player, InventoryDisplay inventoryDisplay) {
         this.player = player;
         this.inventoryDisplay = inventoryDisplay;
+        this.wormhole = game.getWormhole();
     }
 
     public void UseMergeButton(MouseEvent e, GameView gameView) {
+
         if (inventoryDisplay.getSelectedItem() != null) {
             
             int[] hitboxMerge = inventoryDisplay.getHitboxMerge();
@@ -65,8 +70,9 @@ public class Use {
             } else if (mouseX >= hitboxUse[0] && mouseX <= hitboxUse[0] + hitboxUse[2] &&
                     mouseY >= hitboxUse[1] && mouseY <= hitboxUse[1] + hitboxUse[3]) {
 
-                    if (inventoryDisplay.getSelectedItem()==player.getItemByName("wormeCollector")) {
-                            //Fonction qui place un whorme generateur
+                    if (inventoryDisplay.getSelectedItem()==player.getItemByName("Pomme")) {
+                            wormhole.placeWormCollector(inventoryDisplay);
+                            inventoryDisplay.getSelectedItem().setNumber(inventoryDisplay.getSelectedItem().getNumber() - 1);
                     }else {
                     // Affiche un message indiquant que l'item ne peut pas être utilisé
                     JOptionPane.showMessageDialog(null, "Cet item ne peut pas être utilisé", "Erreur", JOptionPane.WARNING_MESSAGE);

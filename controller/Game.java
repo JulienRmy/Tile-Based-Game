@@ -78,12 +78,12 @@ public class Game {
         inventoryDisplay = new InventoryDisplay(player, merch);
         // Création de la vue du jeu
         gameView = new GameView(this);  // Lier la vue à la logique du jeu
+ 
+        wormhole = new Wormhole(gameView, this, player);
 
-        use = new Use(player, inventoryDisplay);
+        use = new Use(this, player, inventoryDisplay);
         
         select = new Select(player, inventoryDisplay,merchDisplay);
-
-        wormhole = new Wormhole(gameView, this, player);
 
 
         playerInput = new PlayerInput(gameView, this, player,select, use);
