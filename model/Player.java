@@ -11,6 +11,12 @@ public class Player {
     private List<Item> inventory;
     private boolean isallowedtomove = true;
 
+    public Player(int startX, int startY) {
+        this.posX = startX;
+        this.posY = startY;
+        inventory = new ArrayList<Item>();
+    }
+    
     public Item getItemByName(String itemName) {
         for (Item item : inventory) {
             if (item.getName().equalsIgnoreCase(itemName)) {
@@ -58,11 +64,7 @@ public class Player {
         return inventory.contains(item);
     }
 
-    public Player(int startX, int startY) {
-        this.posX = startX;
-        this.posY = startY;
-        inventory = new ArrayList<Item>();
-    }
+    
 
     public int getPosX() {
         return posX;

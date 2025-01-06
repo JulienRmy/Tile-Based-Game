@@ -108,6 +108,7 @@ public class PlayerInput extends MouseInputAdapter implements KeyListener {
             System.out.println(inventoryDisplay.getIsSmallInventoryVisible());
         }else if(inventoryDisplay.getIsSmallInventoryVisible())
             select.selectInventory(e, gameView);
+            select.selectMerchInventory(e, gameView);
         if (merchDisplay.getIsMeerchVisible()) {
             select.selectMerch(e, gameView);
         }

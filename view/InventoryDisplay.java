@@ -152,7 +152,7 @@ public class InventoryDisplay {
     public void generateSelectMerge(Graphics g){
         System.out.println("Merge3");
         g.setColor(Color.GREEN);
-        g.drawRect(mergeItemX+5, mergeItemY+5, selectedItemWidth+5, selectedItemHeight+5);
+        g.drawRect(mergeItemX+1, mergeItemY+1, selectedItemWidth, selectedItemHeight);
     }
 
 

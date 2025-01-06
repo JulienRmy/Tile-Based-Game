@@ -1,5 +1,8 @@
 package model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import view.InventoryDisplay;
 
 public class Merch{
@@ -9,12 +12,56 @@ public class Merch{
     private int nbrPieces;
     private InventoryDisplay inventoryDisplay;
     private boolean isMerchVisible = false;
+    private List<Item> inventory; 
 
-    
+
     public Merch( Player player){
         this.player = player;
-        this.nbrPieces = player.getMoney();
+        inventory = new ArrayList<Item>();
     }
+
+    public void addItemToInventory(Item item) {
+        inventory.add(item);
+    }
+    
+    public Player getPlayer() {
+        return this.player;
+    }
+
+    public void setPlayer(Player player) {
+        this.player = player;
+    }
+
+    public int getNbrPieces() {
+        return this.nbrPieces;
+    }
+
+    public void setNbrPieces(int nbrPieces) {
+        this.nbrPieces = nbrPieces;
+    }
+
+    public InventoryDisplay getInventoryDisplay() {
+        return this.inventoryDisplay;
+    }
+
+    public void setInventoryDisplay(InventoryDisplay inventoryDisplay) {
+        this.inventoryDisplay = inventoryDisplay;
+    }
+
+    public boolean isIsMerchVisible() {
+        return this.isMerchVisible;
+    }
+
+    public List<Item> getInventory() {
+        return this.inventory;
+    }
+
+    public void setInventory(List<Item> inventory) {
+        this.inventory = inventory;
+    }
+
+    
+    
 
     public boolean getIsMerchVisible() {
         return isMerchVisible;
